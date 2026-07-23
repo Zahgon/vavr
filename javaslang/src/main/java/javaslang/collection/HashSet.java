@@ -7,7 +7,6 @@ package javaslang.collection;
 
 import javaslang.*;
 import javaslang.control.Option;
-
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -37,849 +36,426 @@ public final class HashSet<T> implements Kind1<HashSet<?>, T>, Set<T>, Serializa
 
     @SuppressWarnings("unchecked")
     public static <T> HashSet<T> empty() {
-        return (HashSet<T>) EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a {@link java.util.stream.Collector} which may be used in conjunction with
-     * {@link java.util.stream.Stream#collect(java.util.stream.Collector)} to obtain a {@link javaslang.collection.HashSet}.
-     *
-     * @param <T> Component type of the HashSet.
-     * @return A javaslang.collection.HashSet Collector.
-     */
     public static <T> Collector<T, ArrayList<T>, HashSet<T>> collector() {
-        final Supplier<ArrayList<T>> supplier = ArrayList::new;
-        final BiConsumer<ArrayList<T>, T> accumulator = ArrayList::add;
-        final BinaryOperator<ArrayList<T>> combiner = (left, right) -> {
-            left.addAll(right);
-            return left;
-        };
-        final Function<ArrayList<T>, HashSet<T>> finisher = HashSet::ofAll;
-        return Collector.of(supplier, accumulator, combiner, finisher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Narrows a widened {@code HashSet<? extends T>} to {@code HashSet<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param hashSet A {@code HashSet}.
-     * @param <T>     Component type of the {@code HashSet}.
-     * @return the given {@code hashSet} instance as narrowed type {@code HashSet<T>}.
-     */
     @SuppressWarnings("unchecked")
     public static <T> HashSet<T> narrow(HashSet<? extends T> hashSet) {
-        return (HashSet<T>) hashSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a singleton {@code HashSet}, i.e. a {@code HashSet} of one element.
-     *
-     * @param element An element.
-     * @param <T>     The component type
-     * @return A new HashSet instance containing the given element
-     */
     public static <T> HashSet<T> of(T element) {
-        return HashSet.<T> empty().add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of the given elements.
-     *
-     * <pre><code>HashSet.of(1, 2, 3, 4)</code></pre>
-     *
-     * @param <T>      Component type of the HashSet.
-     * @param elements Zero or more elements.
-     * @return A set containing the given elements.
-     * @throws NullPointerException if {@code elements} is null
-     */
     @SafeVarargs
     public static <T> HashSet<T> of(T... elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        HashArrayMappedTrie<T, T> tree = HashArrayMappedTrie.empty();
-        for (T element : elements) {
-            tree = tree.put(element, element);
-        }
-        return tree.isEmpty() ? empty() : new HashSet<>(tree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an HashSet containing {@code n} values of a given Function {@code f}
-     * over a range of integer values from 0 to {@code n - 1}.
-     *
-     * @param <T> Component type of the HashSet
-     * @param n   The number of elements in the HashSet
-     * @param f   The Function computing element values
-     * @return An HashSet consisting of elements {@code f(0),f(1), ..., f(n - 1)}
-     * @throws NullPointerException if {@code f} is null
-     */
     public static <T> HashSet<T> tabulate(int n, Function<? super Integer, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        return Collections.tabulate(n, f, HashSet.empty(), HashSet::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an HashSet containing {@code n} values supplied by a given Supplier {@code s}.
-     *
-     * @param <T> Component type of the HashSet
-     * @param n   The number of elements in the HashSet
-     * @param s   The Supplier computing element values
-     * @return An HashSet of size {@code n}, where each element contains the result supplied by {@code s}.
-     * @throws NullPointerException if {@code s} is null
-     */
     public static <T> HashSet<T> fill(int n, Supplier<? extends T> s) {
-        Objects.requireNonNull(s, "s is null");
-        return Collections.fill(n, s, HashSet.empty(), HashSet::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of the given elements.
-     *
-     * @param elements Set elements
-     * @param <T>      The value type
-     * @return A new HashSet containing the given entries
-     */
     @SuppressWarnings("unchecked")
     public static <T> HashSet<T> ofAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (elements instanceof HashSet) {
-            return (HashSet<T>) elements;
-        } else {
-            final HashArrayMappedTrie<T, T> tree = addAll(HashArrayMappedTrie.empty(), elements);
-            return tree.isEmpty() ? empty() : new HashSet<>(tree);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a boolean array.
-     *
-     * @param array a boolean array
-     * @return A new HashSet of Boolean values
-     */
     public static HashSet<Boolean> ofAll(boolean[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a byte array.
-     *
-     * @param array a byte array
-     * @return A new HashSet of Byte values
-     */
     public static HashSet<Byte> ofAll(byte[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a char array.
-     *
-     * @param array a char array
-     * @return A new HashSet of Character values
-     */
     public static HashSet<Character> ofAll(char[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a double array.
-     *
-     * @param array a double array
-     * @return A new HashSet of Double values
-     */
     public static HashSet<Double> ofAll(double[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a float array.
-     *
-     * @param array a float array
-     * @return A new HashSet of Float values
-     */
     public static HashSet<Float> ofAll(float[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of an int array.
-     *
-     * @param array an int array
-     * @return A new HashSet of Integer values
-     */
     public static HashSet<Integer> ofAll(int[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a long array.
-     *
-     * @param array a long array
-     * @return A new HashSet of Long values
-     */
     public static HashSet<Long> ofAll(long[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet based on the elements of a short array.
-     *
-     * @param array a short array
-     * @return A new HashSet of Short values
-     */
     public static HashSet<Short> ofAll(short[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return HashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of int numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.range(0, 0)  // = HashSet()
-     * HashSet.range(2, 0)  // = HashSet()
-     * HashSet.range(-2, 2) // = HashSet(-2, -1, 0, 1)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of int values as specified or the empty range if {@code from >= toExclusive}
-     */
     public static HashSet<Integer> range(int from, int toExclusive) {
-        return HashSet.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HashSet<Character> range(char from, char toExclusive) {
-        return HashSet.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of int numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.rangeBy(1, 3, 1)  // = HashSet(1, 2)
-     * HashSet.rangeBy(1, 4, 2)  // = HashSet(1, 3)
-     * HashSet.rangeBy(4, 1, -2) // = HashSet(4, 2)
-     * HashSet.rangeBy(4, 1, 2)  // = HashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or the empty range if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static HashSet<Integer> rangeBy(int from, int toExclusive, int step) {
-        return HashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HashSet<Character> rangeBy(char from, char toExclusive, int step) {
-        return HashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HashSet<Double> rangeBy(double from, double toExclusive, double step) {
-        return HashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of long numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.range(0L, 0L)  // = HashSet()
-     * HashSet.range(2L, 0L)  // = HashSet()
-     * HashSet.range(-2L, 2L) // = HashSet(-2L, -1L, 0L, 1L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of long values as specified or the empty range if {@code from >= toExclusive}
-     */
     public static HashSet<Long> range(long from, long toExclusive) {
-        return HashSet.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of long numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.rangeBy(1L, 3L, 1L)  // = HashSet(1L, 2L)
-     * HashSet.rangeBy(1L, 4L, 2L)  // = HashSet(1L, 3L)
-     * HashSet.rangeBy(4L, 1L, -2L) // = HashSet(4L, 2L)
-     * HashSet.rangeBy(4L, 1L, 2L)  // = HashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or the empty range if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static HashSet<Long> rangeBy(long from, long toExclusive, long step) {
-        return HashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of int numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.rangeClosed(0, 0)  // = HashSet(0)
-     * HashSet.rangeClosed(2, 0)  // = HashSet()
-     * HashSet.rangeClosed(-2, 2) // = HashSet(-2, -1, 0, 1, 2)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of int values as specified or the empty range if {@code from > toInclusive}
-     */
     public static HashSet<Integer> rangeClosed(int from, int toInclusive) {
-        return HashSet.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HashSet<Character> rangeClosed(char from, char toInclusive) {
-        return HashSet.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of int numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.rangeClosedBy(1, 3, 1)  // = HashSet(1, 2, 3)
-     * HashSet.rangeClosedBy(1, 4, 2)  // = HashSet(1, 3)
-     * HashSet.rangeClosedBy(4, 1, -2) // = HashSet(4, 2)
-     * HashSet.rangeClosedBy(4, 1, 2)  // = HashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or the empty range if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static HashSet<Integer> rangeClosedBy(int from, int toInclusive, int step) {
-        return HashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HashSet<Character> rangeClosedBy(char from, char toInclusive, int step) {
-        return HashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static HashSet<Double> rangeClosedBy(double from, double toInclusive, double step) {
-        return HashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of long numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.rangeClosed(0L, 0L)  // = HashSet(0L)
-     * HashSet.rangeClosed(2L, 0L)  // = HashSet()
-     * HashSet.rangeClosed(-2L, 2L) // = HashSet(-2L, -1L, 0L, 1L, 2L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of long values as specified or the empty range if {@code from > toInclusive}
-     */
     public static HashSet<Long> rangeClosed(long from, long toInclusive) {
-        return HashSet.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a HashSet of long numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * HashSet.rangeClosedBy(1L, 3L, 1L)  // = HashSet(1L, 2L, 3L)
-     * HashSet.rangeClosedBy(1L, 4L, 2L)  // = HashSet(1L, 3L)
-     * HashSet.rangeClosedBy(4L, 1L, -2L) // = HashSet(4L, 2L)
-     * HashSet.rangeClosedBy(4L, 1L, 2L)  // = HashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or the empty range if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static HashSet<Long> rangeClosedBy(long from, long toInclusive, long step) {
-        return HashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> add(T element) {
-        return contains(element) ? this : new HashSet<>(tree.put(element, element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> addAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final HashArrayMappedTrie<T, T> that = addAll(tree, elements);
-        if (that.size() == tree.size()) {
-            return this;
-        } else {
-            return new HashSet<>(that);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(T element) {
-        return tree.get(element).isDefined();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> diff(Set<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty() || elements.isEmpty()) {
-            return this;
-        } else {
-            return removeAll(elements);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> distinct() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> distinctBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        return HashSet.ofAll(iterator().distinctBy(comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<T> distinctBy(Function<? super T, ? extends U> keyExtractor) {
-        Objects.requireNonNull(keyExtractor, "keyExtractor is null");
-        return HashSet.ofAll(iterator().distinctBy(keyExtractor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> drop(long n) {
-        if (n <= 0) {
-            return this;
-        } else {
-            return HashSet.ofAll(iterator().drop(n));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> dropRight(long n) {
-        return drop(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> dropUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return dropWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> dropWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final HashSet<T> dropped = HashSet.ofAll(iterator().dropWhile(predicate));
-        return dropped.length() == length() ? this : dropped;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> filter(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final HashSet<T> filtered = HashSet.ofAll(iterator().filter(predicate));
-        return filtered.length() == length() ? this : filtered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<U> flatMap(Function<? super T, ? extends Iterable<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isEmpty()) {
-            return empty();
-        } else {
-            final HashArrayMappedTrie<U, U> that = foldLeft(HashArrayMappedTrie.empty(),
-                    (tree, t) -> addAll(tree, mapper.apply(t)));
-            return new HashSet<>(that);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> U foldRight(U zero, BiFunction<? super T, ? super U, ? extends U> f) {
-        return foldLeft(zero, (u, t) -> f.apply(t, u));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <C> Map<C, HashSet<T>> groupBy(Function<? super T, ? extends C> classifier) {
-        return foldLeft(HashMap.empty(), (map, t) -> {
-            final C key = classifier.apply(t);
-            final HashSet<T> values = map.get(key).map(ts -> ts.add(t)).getOrElse(HashSet.of(t));
-            return map.put(key, values);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<HashSet<T>> grouped(long size) {
-        return sliding(size, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDefiniteSize() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T head() {
-        if (tree.isEmpty()) {
-            throw new NoSuchElementException("head of empty set");
-        }
-        return iterator().next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<T> headOption() {
-        return iterator().headOption();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> init() {
-        return tail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<HashSet<T>> initOption() {
-        return tailOption();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> intersect(Set<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty() || elements.isEmpty()) {
-            return empty();
-        } else {
-            return retainAll(elements);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return tree.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTraversableAgain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<T> iterator() {
-        return tree.keysIterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int length() {
-        return tree.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<U> map(Function<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isEmpty()) {
-            return empty();
-        } else {
-            final HashArrayMappedTrie<U, U> that = foldLeft(HashArrayMappedTrie.empty(), (tree, t) -> {
-                final U u = mapper.apply(t);
-                return tree.put(u, u);
-            });
-            return new HashSet<>(that);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String mkString(CharSequence prefix, CharSequence delimiter, CharSequence suffix) {
-        return iterator().mkString(prefix, delimiter, suffix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuple2<HashSet<T>, HashSet<T>> partition(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final Tuple2<Iterator<T>, Iterator<T>> p = iterator().partition(predicate);
-        return Tuple.of(HashSet.ofAll(p._1), HashSet.ofAll(p._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> peek(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (!isEmpty()) {
-            action.accept(iterator().head());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> remove(T element) {
-        final HashArrayMappedTrie<T, T> newTree = tree.remove(element);
-        return (newTree == tree) ? this : new HashSet<>(newTree);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> removeAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        HashArrayMappedTrie<T, T> trie = tree;
-        for (T element : elements) {
-            trie = trie.remove(element);
-        }
-        return (trie == tree) ? this : new HashSet<>(trie);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> replace(T currentElement, T newElement) {
-        if (tree.containsKey(currentElement)) {
-            return remove(currentElement).add(newElement);
-        } else {
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> replaceAll(T currentElement, T newElement) {
-        return replace(currentElement, newElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> retainAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final HashArrayMappedTrie<T, T> kept = addAll(HashArrayMappedTrie.empty(), elements);
-        HashArrayMappedTrie<T, T> that = HashArrayMappedTrie.empty();
-        for (T element : this) {
-            if (kept.containsKey(element)) {
-                that = that.put(element, element);
-            }
-        }
-        return that.isEmpty() ? empty() : that.size() == size() ? this : new HashSet<>(that);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> scan(T zero, BiFunction<? super T, ? super T, ? extends T> operation) {
-        return scanLeft(zero, operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<U> scanLeft(U zero, BiFunction<? super U, ? super T, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanLeft(this, zero, operation, new java.util.ArrayList<>(), (c, u) -> {
-            c.add(u);
-            return c;
-        }, HashSet::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<U> scanRight(U zero, BiFunction<? super T, ? super U, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanRight(this, zero, operation, HashSet.empty(), HashSet::add, Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<HashSet<T>> sliding(long size) {
-        return sliding(size, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<HashSet<T>> sliding(long size, long step) {
-        return iterator().sliding(size, step).map(HashSet::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuple2<HashSet<T>, HashSet<T>> span(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final Tuple2<Iterator<T>, Iterator<T>> t = iterator().span(predicate);
-        return Tuple.of(HashSet.ofAll(t._1), HashSet.ofAll(t._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> tail() {
-        if (tree.isEmpty()) {
-            throw new UnsupportedOperationException("tail of empty set");
-        }
-        return remove(head());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<HashSet<T>> tailOption() {
-        if (tree.isEmpty()) {
-            return Option.none();
-        } else {
-            return Option.some(tail());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> take(long n) {
-        if (tree.size() <= n) {
-            return this;
-        }
-        return HashSet.ofAll(() -> iterator().take(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> takeRight(long n) {
-        return take(n);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> takeUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return takeWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<T> takeWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        HashSet<T> taken = HashSet.ofAll(iterator().takeWhile(predicate));
-        return taken.length() == length() ? this : taken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Transforms this {@code HashSet}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     public <U> U transform(Function<? super HashSet<T>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public java.util.HashSet<T> toJavaSet() {
-        return toJavaSet(java.util.HashSet::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public HashSet<T> union(Set<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty()) {
-            if (elements instanceof HashSet) {
-                return (HashSet<T>) elements;
-            } else {
-                return HashSet.ofAll(elements);
-            }
-        } else if (elements.isEmpty()) {
-            return this;
-        } else {
-            final HashArrayMappedTrie<T, T> that = addAll(tree, elements);
-            if (that.size() == tree.size()) {
-                return this;
-            } else {
-                return new HashSet<>(that);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T1, T2> Tuple2<HashSet<T1>, HashSet<T2>> unzip(
-            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        Tuple2<Iterator<T1>, Iterator<T2>> t = iterator().unzip(unzipper);
-        return Tuple.of(HashSet.ofAll(t._1), HashSet.ofAll(t._2));
+    public <T1, T2> Tuple2<HashSet<T1>, HashSet<T2>> unzip(Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T1, T2, T3> Tuple3<HashSet<T1>, HashSet<T2>, HashSet<T3>> unzip3(
-            Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        Tuple3<Iterator<T1>, Iterator<T2>, Iterator<T3>> t = iterator().unzip3(unzipper);
-        return Tuple.of(HashSet.ofAll(t._1), HashSet.ofAll(t._2), HashSet.ofAll(t._3));
+    public <T1, T2, T3> Tuple3<HashSet<T1>, HashSet<T2>, HashSet<T3>> unzip3(Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<Tuple2<T, U>> zip(Iterable<? extends U> that) {
-        Objects.requireNonNull(that, "that is null");
-        return HashSet.ofAll(iterator().zip(that));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> HashSet<Tuple2<T, U>> zipAll(Iterable<? extends U> that, T thisElem, U thatElem) {
-        Objects.requireNonNull(that, "that is null");
-        return HashSet.ofAll(iterator().zipAll(that, thisElem, thatElem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public HashSet<Tuple2<T, Long>> zipWithIndex() {
-        return HashSet.ofAll(iterator().zipWithIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- Object
-
     @Override
     public int hashCode() {
-        return tree.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public boolean equals(Object o) {
-        if (o == this) {
-            return true;
-        } else if (o instanceof HashSet) {
-            final HashSet<?> that = (HashSet<?>) o;
-            return this.tree.equals(that.tree);
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String stringPrefix() {
-        return "HashSet";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return mkString(stringPrefix() + "(", ", ", ")");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <T> HashArrayMappedTrie<T, T> addAll(HashArrayMappedTrie<T, T> initial,
-                                                        Iterable<? extends T> additional) {
+    private static <T> HashArrayMappedTrie<T, T> addAll(HashArrayMappedTrie<T, T> initial, Iterable<? extends T> additional) {
         HashArrayMappedTrie<T, T> that = initial;
         for (T t : additional) {
             that = that.put(t, t);
@@ -888,7 +464,6 @@ public final class HashSet<T> implements Kind1<HashSet<?>, T>, Set<T>, Serializa
     }
 
     // -- Serialization
-
     /**
      * {@code writeReplace} method for the serialization proxy pattern.
      * <p>

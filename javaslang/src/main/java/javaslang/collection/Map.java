@@ -9,7 +9,6 @@ import javaslang.Function1;
 import javaslang.Tuple2;
 import javaslang.Tuple3;
 import javaslang.control.Option;
-
 import java.io.Serializable;
 import java.util.*;
 import java.util.function.*;
@@ -26,24 +25,14 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
 
     long serialVersionUID = 1L;
 
-    /**
-     * Narrows a widened {@code Map<? extends K, ? extends V>} to {@code Map<K, V>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param map A {@code Map}.
-     * @param <K> Key type
-     * @param <V> Value type
-     * @return the given {@code map} instance as narrowed type {@code Map<K, V>}.
-     */
     @SuppressWarnings("unchecked")
     static <K, V> Map<K, V> narrow(Map<? extends K, ? extends V> map) {
-        return (Map<K, V>) map;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default V apply(K key) {
-        return get(key).getOrElseThrow(NoSuchElementException::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,16 +55,8 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
      */
     boolean containsKey(K key);
 
-    /**
-     * Returns <code>true</code> if this map maps one or more keys to the
-     * specified value. This operation will require time linear in the map size.
-     *
-     * @param value value whose presence in this map is to be tested
-     * @return <code>true</code> if this map maps one or more keys to the
-     * specified value
-     */
     default boolean containsValue(V value) {
-        return iterator().map(Tuple2::_2).contains(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,41 +157,28 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
      */
     java.util.Map<K, V> toJavaMap();
 
-    /**
-     * Transforms this {@code Map}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     default <U> U transform(Function<? super Map<K, V>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <U> Seq<U> traverse(BiFunction<K, V, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return foldLeft(Vector.empty(), (acc, entry) -> acc.append(mapper.apply(entry._1, entry._2)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T1, T2> Tuple2<Seq<T1>, Seq<T2>> unzip(BiFunction<? super K, ? super V, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        return unzip(entry -> unzipper.apply(entry._1, entry._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <T1, T2, T3> Tuple3<Seq<T1>, Seq<T2>, Seq<T3>> unzip3(BiFunction<? super K, ? super V, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        return unzip3(entry -> unzipper.apply(entry._1, entry._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Seq<V> values();
 
     // -- Adjusted return types of Traversable methods
-
     @Override
     default boolean contains(Tuple2<K, V> element) {
-        return get(element._1).map(v -> Objects.equals(v, element._2)).getOrElse(false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -237,27 +205,15 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
     @Override
     Map<K, V> filter(Predicate<? super Tuple2<K, V>> predicate);
 
-    /**
-     * Flat-maps this entries to a sequence of values.
-     * <p>
-     * Please use {@link #flatMap(BiFunction)} if the result should be a {@code Map}
-     *
-     * @param mapper A mapper
-     * @param <U>    Component type
-     * @return A sequence of flat-mapped values.
-     */
     @SuppressWarnings("unchecked")
     @Override
     default <U> Seq<U> flatMap(Function<? super Tuple2<K, V>, ? extends Iterable<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        // don't remove cast, doesn't compile in Eclipse without it
-        return (Seq<U>) iterator().flatMap(mapper).toStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> U foldRight(U zero, BiFunction<? super Tuple2<K, V>, ? super U, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return iterator().foldRight(zero, f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -268,7 +224,7 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
 
     @Override
     default boolean hasDefiniteSize() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -279,7 +235,7 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
 
     @Override
     default boolean isTraversableAgain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -287,24 +243,13 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
 
     @Override
     default int length() {
-        return size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Maps the {@code Map} entries to a sequence of values.
-     * <p>
-     * Please use {@link #map(BiFunction)} if the result has to be of type {@code Map}.
-     *
-     * @param mapper A mapper
-     * @param <U>    Component type
-     * @return A sequence of mapped values.
-     */
     @SuppressWarnings("unchecked")
     @Override
     default <U> Seq<U> map(Function<? super Tuple2<K, V>, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        // don't remove cast, doesn't compile in Eclipse without it
-        return (Seq<U>) iterator().map(mapper).toStream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,19 +294,16 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
     Map<K, V> retainAll(Iterable<? extends Tuple2<K, V>> elements);
 
     @Override
-    Map<K, V> scan(Tuple2<K, V> zero,
-                   BiFunction<? super Tuple2<K, V>, ? super Tuple2<K, V>, ? extends Tuple2<K, V>> operation);
+    Map<K, V> scan(Tuple2<K, V> zero, BiFunction<? super Tuple2<K, V>, ? super Tuple2<K, V>, ? extends Tuple2<K, V>> operation);
 
     @Override
     default <U> Seq<U> scanLeft(U zero, BiFunction<? super U, ? super Tuple2<K, V>, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanLeft(this, zero, operation, List.empty(), List::prepend, List::reverse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Seq<U> scanRight(U zero, BiFunction<? super Tuple2<K, V>, ? super U, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanRight(this, zero, operation, List.empty(), List::prepend, Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -375,7 +317,7 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
 
     @Override
     default Spliterator<Tuple2<K, V>> spliterator() {
-        return Spliterators.spliterator(iterator(), length(), Spliterator.ORDERED | Spliterator.IMMUTABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -398,45 +340,30 @@ public interface Map<K, V> extends Traversable<Tuple2<K, V>>, Function1<K, V>, S
 
     @Override
     default <T1, T2> Tuple2<Seq<T1>, Seq<T2>> unzip(Function<? super Tuple2<K, V>, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        return iterator().unzip(unzipper).map(Stream::ofAll, Stream::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default <T1, T2, T3> Tuple3<Seq<T1>, Seq<T2>, Seq<T3>> unzip3(
-            Function<? super Tuple2<K, V>, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        return iterator().unzip3(unzipper).map(Stream::ofAll, Stream::ofAll, Stream::ofAll);
+    default <T1, T2, T3> Tuple3<Seq<T1>, Seq<T2>, Seq<T3>> unzip3(Function<? super Tuple2<K, V>, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Seq<Tuple2<Tuple2<K, V>, U>> zip(Iterable<? extends U> that) {
-        Objects.requireNonNull(that, "that is null");
-        return Stream.ofAll(iterator().zip(that));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Seq<Tuple2<Tuple2<K, V>, U>> zipAll(Iterable<? extends U> that, Tuple2<K, V> thisElem, U thatElem) {
-        Objects.requireNonNull(that, "that is null");
-        return Stream.ofAll(iterator().zipAll(that, thisElem, thatElem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<Tuple2<Tuple2<K, V>, Long>> zipWithIndex() {
-        return Stream.ofAll(iterator().zipWithIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs an action on key, value pair.
-     *
-     * @param action A {@code BiConsumer}
-     * @throws NullPointerException if {@code action} is null
-     */
     default void forEach(BiConsumer<K, V> action) {
-        Objects.requireNonNull(action, "action is null");
-        for (Tuple2<K, V> t : this) {
-            action.accept(t._1, t._2);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

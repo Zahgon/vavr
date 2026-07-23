@@ -10,7 +10,6 @@ import javaslang.Value;
 import javaslang.collection.Iterator;
 import javaslang.collection.List;
 import javaslang.collection.*;
-
 import java.io.Serializable;
 import java.util.*;
 import java.util.function.*;
@@ -26,287 +25,66 @@ public interface Try<T> extends Value<T>, Serializable {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Creates a Try of a CheckedSupplier.
-     *
-     * @param supplier A checked supplier
-     * @param <T>      Component type
-     * @return {@code Success(supplier.get())} if no exception occurs, otherwise {@code Failure(throwable)} if an
-     * exception occurs calling {@code supplier.get()}.
-     */
     static <T> Try<T> of(CheckedSupplier<? extends T> supplier) {
-        try {
-            return new Success<>(supplier.get());
-        } catch (Throwable t) {
-            return new Failure<>(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Try of a CheckedRunnable.
-     *
-     * @param runnable A checked runnable
-     * @return {@code Success(null)} if no exception occurs, otherwise {@code Failure(throwable)} if an exception occurs
-     * calling {@code runnable.run()}.
-     */
     static Try<Void> run(CheckedRunnable runnable) {
-        try {
-            runnable.run();
-            return new Success<>(null); // null represents the absence of an value, i.e. Void
-        } catch (Throwable t) {
-            return new Failure<>(t);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Reduces many {@code Try}s into a single {@code Try} by transforming an
-     * {@code Iterable<Try<? extends T>>} into a {@code Try<Seq<T>>}. If any of
-     * the {@code Try}s are {@link Try.Failure}, then this returns a {@link Try.Failure}.
-     *
-     * @param values An {@link Iterable} of {@code Try}s
-     * @param <T>    type of the Trys
-     * @return A {@code Try} of a {@link Seq} of results
-     * @throws NullPointerException if {@code values} is null
-     */
     static <T> Try<Seq<T>> sequence(Iterable<? extends Try<? extends T>> values) {
-        Objects.requireNonNull(values, "values is null");
-        List<T> list = List.empty();
-        for (Try<? extends T> value : values) {
-            if (value.isFailure()) {
-                return Try.failure(value.getCause());
-            }
-            list = list.prepend(value.get());
-        }
-
-        return Try.success(list.reverse());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link Success} that contains the given {@code value}. Shortcut for {@code new Success<>(value)}.
-     *
-     * @param value A value.
-     * @param <T>   Type of the given {@code value}.
-     * @return A new {@code Success}.
-     */
     static <T> Try<T> success(T value) {
-        return new Success<>(value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@link Failure} that contains the given {@code exception}. Shortcut for {@code new Failure<>(exception)}.
-     *
-     * @param exception An exception.
-     * @param <T>       Component type of the {@code Try}.
-     * @return A new {@code Failure}.
-     */
     static <T> Try<T> failure(Throwable exception) {
-        return new Failure<>(exception);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Narrows a widened {@code Try<? extends T>} to {@code Try<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param t   A {@code Try}.
-     * @param <T> Component type of the {@code Try}.
-     * @return the given {@code t} instance as narrowed type {@code Try<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Try<T> narrow(Try<? extends T> t) {
-        return (Try<T>) t;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code andThenTry(consumer::accept)}, see {@link #andThenTry(CheckedConsumer)}.
-     *
-     * @param consumer A consumer
-     * @return this {@code Try} if this is a {@code Failure} or the consumer succeeded, otherwise the
-     * {@code Failure} of the consumption.
-     * @throws NullPointerException if {@code consumer} is null
-     */
     default Try<T> andThen(Consumer<? super T> consumer) {
-        Objects.requireNonNull(consumer, "consumer is null");
-        return andThenTry(consumer::accept);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Passes the result to the given {@code consumer} if this is a {@code Success}.
-     * <p>
-     * The main use case is chaining checked functions using method references:
-     *
-     * <pre>
-     * <code>
-     * Try.of(() -&gt; 100)
-     *    .andThen(i -&gt; System.out.println(i));
-     *
-     * </code>
-     * </pre>
-     *
-     * @param consumer A checked consumer
-     * @return this {@code Try} if this is a {@code Failure} or the consumer succeeded, otherwise the
-     * {@code Failure} of the consumption.
-     * @throws NullPointerException if {@code consumer} is null
-     */
     default Try<T> andThenTry(CheckedConsumer<? super T> consumer) {
-        Objects.requireNonNull(consumer, "consumer is null");
-        if (isFailure()) {
-            return this;
-        } else {
-            try {
-                consumer.accept(get());
-                return this;
-            } catch (Throwable t) {
-                return new Failure<>(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code andThenTry(runnable::run)}, see {@link #andThenTry(CheckedRunnable)}.
-     *
-     * @param runnable A runnable
-     * @return this {@code Try} if this is a {@code Failure} or the runnable succeeded, otherwise the
-     * {@code Failure} of the run.
-     * @throws NullPointerException if {@code runnable} is null
-     */
     default Try<T> andThen(Runnable runnable) {
-        Objects.requireNonNull(runnable, "runnable is null");
-        return andThenTry(runnable::run);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Runs the given runnable if this is a {@code Success}, otherwise returns this {@code Failure}.
-     * <p>
-     * The main use case is chaining runnables using method references:
-     *
-     * <pre>
-     * <code>
-     * Try.run(A::methodRef).andThen(B::methodRef).andThen(C::methodRef);
-     * </code>
-     * </pre>
-     * <p>
-     * Please note that these lines are semantically the same:
-     *
-     * <pre>
-     * <code>
-     * Try.run(this::doStuff)
-     *    .andThen(this::doMoreStuff)
-     *    .andThen(this::doEvenMoreStuff);
-     *
-     * Try.run(() -&gt; {
-     *     doStuff();
-     *     doMoreStuff();
-     *     doEvenMoreStuff();
-     * });
-     * </code>
-     * </pre>
-     *
-     * @param runnable A checked runnable
-     * @return this {@code Try} if this is a {@code Failure} or the runnable succeeded, otherwise the
-     * {@code Failure} of the run.
-     * @throws NullPointerException if {@code runnable} is null
-     */
     default Try<T> andThenTry(CheckedRunnable runnable) {
-        Objects.requireNonNull(runnable, "runnable is null");
-        if (isFailure()) {
-            return this;
-        } else {
-            try {
-                runnable.run();
-                return this;
-            } catch (Throwable t) {
-                return new Failure<>(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code Success(throwable)} if this is a {@code Failure(throwable)}, otherwise
-     * a {@code Failure(new NoSuchElementException("Success.failed()"))} if this is a Success.
-     *
-     * @return a new Try
-     */
     default Try<Throwable> failed() {
-        if (isFailure()) {
-            return new Success<>(getCause());
-        } else {
-            return new Failure<>(new NoSuchElementException("Success.failed()"));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code filterTry(predicate::test)}, see {@link #filterTry(CheckedPredicate)}}.
-     *
-     * @param predicate A predicate
-     * @return a {@code Try} instance
-     * @throws NullPointerException if {@code predicate} is null
-     */
     default Try<T> filter(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return filterTry(predicate::test);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code this} if this is a Failure or this is a Success and the value satisfies the predicate.
-     * <p>
-     * Returns a new Failure, if this is a Success and the value does not satisfy the Predicate or an exception
-     * occurs testing the predicate.
-     *
-     * @param predicate A checked predicate
-     * @return a {@code Try} instance
-     * @throws NullPointerException if {@code predicate} is null
-     */
     default Try<T> filterTry(CheckedPredicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isFailure()) {
-            return this;
-        } else {
-            try {
-                if (predicate.test(get())) {
-                    return this;
-                } else {
-                    return new Failure<>(new NoSuchElementException("Predicate does not hold for " + get()));
-                }
-            } catch (Throwable t) {
-                return new Failure<>(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code flatMapTry(mapper::apply)}, see {@link #flatMapTry(CheckedFunction)}.
-     *
-     * @param mapper A mapper
-     * @param <U>    The new component type
-     * @return a {@code Try}
-     * @throws NullPointerException if {@code mapper} is null
-     */
     default <U> Try<U> flatMap(Function<? super T, ? extends Try<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return flatMapTry((CheckedFunction<T, Try<? extends U>>) mapper::apply);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * FlatMaps the value of a Success or returns a Failure.
-     *
-     * @param mapper A mapper
-     * @param <U>    The new component type
-     * @return a {@code Try}
-     * @throws NullPointerException if {@code mapper} is null
-     */
     @SuppressWarnings("unchecked")
     default <U> Try<U> flatMapTry(CheckedFunction<? super T, ? extends Try<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isFailure()) {
-            return (Failure<U>) this;
-        } else {
-            try {
-                return (Try<U>) mapper.apply(get());
-            } catch (Throwable t) {
-                return new Failure<>(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -341,14 +119,9 @@ public interface Try<T> extends Value<T>, Serializable {
      */
     boolean isFailure();
 
-    /**
-     * A {@code Try} is a single-valued.
-     *
-     * @return {@code true}
-     */
     @Override
     default boolean isSingleValued() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -360,204 +133,69 @@ public interface Try<T> extends Value<T>, Serializable {
 
     @Override
     default Iterator<T> iterator() {
-        return isSuccess() ? Iterator.of(get()) : Iterator.empty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code mapTry(mapper::apply)}, see {@link #mapTry(CheckedFunction)}.
-     *
-     * @param <U>    The new component type
-     * @param mapper A checked function
-     * @return a {@code Try}
-     * @throws NullPointerException if {@code mapper} is null
-     */
     @Override
     default <U> Try<U> map(Function<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return mapTry(mapper::apply);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Runs the given checked function if this is a {@code Success},
-     * passing the result of the current expression to it.
-     * If this expression is a {@code Failure} then it'll return a new
-     * {@code Failure} of type R with the original exception.
-     * <p>
-     * The main use case is chaining checked functions using method references:
-     *
-     * <pre>
-     * <code>
-     * Try.of(() -&gt; 0)
-     *    .map(x -&gt; 1 / x); // division by zero
-     * </code>
-     * </pre>
-     *
-     * @param <U>    The new component type
-     * @param mapper A checked function
-     * @return a {@code Try}
-     * @throws NullPointerException if {@code mapper} is null
-     */
     @SuppressWarnings("unchecked")
     default <U> Try<U> mapTry(CheckedFunction<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isFailure()) {
-            return (Failure<U>) this;
-        } else {
-            try {
-                return new Success<>(mapper.apply(get()));
-            } catch (Throwable t) {
-                return new Failure<>(t);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Consumes the throwable if this is a Failure.
-     *
-     * @param action An exception consumer
-     * @return this
-     * @throws NullPointerException if {@code action} is null
-     */
     default Try<T> onFailure(Consumer<? super Throwable> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (isFailure()) {
-            action.accept(getCause());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Consumes the value if this is a Success.
-     *
-     * @param action A value consumer
-     * @return this
-     * @throws NullPointerException if {@code action} is null
-     */
     default Try<T> onSuccess(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (isSuccess()) {
-            action.accept(get());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default Try<T> orElse(Try<? extends T> other) {
-        Objects.requireNonNull(other, "other is null");
-        return isSuccess() ? this : (Try<T>) other;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     default Try<T> orElse(Supplier<? extends Try<? extends T>> supplier) {
-        Objects.requireNonNull(supplier, "supplier is null");
-        return isSuccess() ? this : (Try<T>) supplier.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default T getOrElseGet(Function<? super Throwable, ? extends T> other) {
-        Objects.requireNonNull(other, "other is null");
-        if (isFailure()) {
-            return other.apply(getCause());
-        } else {
-            return get();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default void orElseRun(Consumer<? super Throwable> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (isFailure()) {
-            action.accept(getCause());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     default <X extends Throwable> T getOrElseThrow(Function<? super Throwable, X> exceptionProvider) throws X {
-        Objects.requireNonNull(exceptionProvider, "exceptionProvider is null");
-        if (isFailure()) {
-            throw exceptionProvider.apply(getCause());
-        } else {
-            return get();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Applies the action to the value of a Success or does nothing in the case of a Failure.
-     *
-     * @param action A Consumer
-     * @return this {@code Try}
-     * @throws NullPointerException if {@code action} is null
-     */
     @Override
     default Try<T> peek(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (isSuccess()) {
-            action.accept(get());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code this}, if this is a {@code Success}, otherwise tries to recover the exception of the failure with {@code f},
-     * i.e. calling {@code Try.of(() -> f.apply(throwable))}.
-     *
-     * @param f A recovery function taking a Throwable
-     * @return a {@code Try}
-     * @throws NullPointerException if {@code f} is null
-     */
     default Try<T> recover(Function<? super Throwable, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        if (isFailure()) {
-            return Try.of(() -> f.apply(getCause()));
-        } else {
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns {@code this}, if this is a Success, otherwise tries to recover the exception of the failure with {@code f},
-     * i.e. calling {@code f.apply(cause.getCause())}. If an error occurs recovering a Failure, then the new Failure is
-     * returned.
-     *
-     * @param f A recovery function taking a Throwable
-     * @return a {@code Try}
-     * @throws NullPointerException if {@code f} is null
-     */
     @SuppressWarnings("unchecked")
     default Try<T> recoverWith(Function<? super Throwable, ? extends Try<? extends T>> f) {
-        Objects.requireNonNull(f, "f is null");
-        if (isFailure()) {
-            try {
-                return (Try<T>) f.apply(getCause());
-            } catch (Throwable t) {
-                return new Failure<>(t);
-            }
-        } else {
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Converts this {@code Try} to an {@link Either}.
-     *
-     * @return A new {@code Either}
-     */
     default Either<Throwable, T> toEither() {
-        if (isFailure()) {
-            return Either.left(getCause());
-        } else {
-            return Either.right(get());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Transforms this {@code Try}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     default <U> U transform(Function<? super Try<T>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -622,13 +260,8 @@ public interface Try<T> extends Value<T>, Serializable {
          */
         boolean test(T t) throws Throwable;
 
-        /**
-         * Negates this predicate.
-         *
-         * @return A new CheckedPredicate.
-         */
         default CheckedPredicate<T> negate() {
-            return t -> !test(t);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -687,47 +320,47 @@ public interface Try<T> extends Value<T>, Serializable {
 
         @Override
         public T get() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Throwable getCause() {
-            throw new UnsupportedOperationException("getCause on Success");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isFailure() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isSuccess() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object obj) {
-            return (obj == this) || (obj instanceof Success && Objects.equals(value, ((Success<?>) obj).value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hashCode(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String stringPrefix() {
-            return "Success";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return stringPrefix() + "(" + value + ")";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -759,49 +392,48 @@ public interface Try<T> extends Value<T>, Serializable {
         // Throws NonFatal instead of Throwable because it is a RuntimeException which does not need to be checked.
         @Override
         public T get() throws NonFatalException {
-            throw cause;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Throwable getCause() {
-            return cause.getCause();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isFailure() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isSuccess() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object obj) {
-            return (obj == this) || (obj instanceof Failure && Objects.equals(cause, ((Failure<?>) obj).cause));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String stringPrefix() {
-            return "Failure";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hashCode(cause.getCause());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return stringPrefix() + "(" + cause.getCause() + ")";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -817,26 +449,19 @@ public interface Try<T> extends Value<T>, Serializable {
             super(exception);
         }
 
-        /**
-         * Two Fatal exceptions are equal, if they have the same stack trace.
-         *
-         * @param o An object
-         * @return true, if o equals this, false otherwise.
-         */
         @Override
         public boolean equals(Object o) {
-            return (o == this) || (o instanceof FatalException
-                                   && Arrays.deepEquals(getCause().getStackTrace(), ((FatalException) o).getCause().getStackTrace()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hashCode(getCause());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "Fatal(" + getCause() + ")";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -860,57 +485,23 @@ public interface Try<T> extends Value<T>, Serializable {
             super(exception);
         }
 
-        /**
-         * Wraps the given exception in a {@code NonFatal} or throws an {@link Error} if the given exception is fatal.
-         * <p>
-         * Note: InterruptedException is not considered to be fatal. It should be handled explicitly but we cannot
-         * throw it directly because it is not an Error. If we would wrap it in an Error, we couldn't handle it
-         * directly. Therefore it is not thrown as fatal exception.
-         *
-         * @param exception A Throwable
-         * @return A new {@code NonFatal} if the given exception is recoverable
-         * @throws Error                if the given exception is fatal, i.e. not recoverable
-         * @throws NullPointerException if exception is null
-         */
         static NonFatalException of(Throwable exception) {
-            Objects.requireNonNull(exception, "exception is null");
-            if (exception instanceof NonFatalException) {
-                return (NonFatalException) exception;
-            } else if (exception instanceof FatalException) {
-                throw (FatalException) exception;
-            } else {
-                final boolean isFatal = exception instanceof InterruptedException
-                                        || exception instanceof LinkageError
-                                        || exception instanceof ThreadDeath
-                                        || exception instanceof VirtualMachineError;
-                if (isFatal) {
-                    throw new FatalException(exception);
-                } else {
-                    return new NonFatalException(exception);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Two NonFatal exceptions are equal, if they have the same stack trace.
-         *
-         * @param o An object
-         * @return true, if o equals this, false otherwise.
-         */
         @Override
         public boolean equals(Object o) {
-            return (o == this) || (o instanceof NonFatalException
-                                   && Arrays.deepEquals(getCause().getStackTrace(), ((NonFatalException) o).getCause().getStackTrace()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hashCode(getCause());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "NonFatal(" + getCause() + ")";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

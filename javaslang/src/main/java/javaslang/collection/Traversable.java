@@ -9,7 +9,6 @@ import javaslang.Tuple2;
 import javaslang.Tuple3;
 import javaslang.Value;
 import javaslang.control.Option;
-
 import java.io.Serializable;
 import java.math.BigInteger;
 import java.util.*;
@@ -153,64 +152,14 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
         return hashCode;
     }
 
-    /**
-     * Narrows a widened {@code Traversable<? extends T>} to {@code Traversable<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param traversable An {@code Traversable}.
-     * @param <T>         Component type of the {@code Traversable}.
-     * @return the given {@code traversable} instance as narrowed type {@code Traversable<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Traversable<T> narrow(Traversable<? extends T> traversable) {
-        return (Traversable<T>) traversable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the average of this elements. Returns {@code None} if this is empty, otherwise {@code Some(average)}.
-     * Supported component types are {@code Byte}, {@code Double}, {@code Float}, {@code Integer}, {@code Long},
-     * {@code Short}, {@code BigInteger} and {@code BigDecimal}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.empty().average()              // = None
-     * List.of(1, 2, 3).average()          // = Some(2.0)
-     * List.of(0.1, 0.2, 0.3).average()    // = Some(0.2)
-     * List.of("apple", "pear").average()  // throws
-     * </code>
-     * </pre>
-     *
-     * @return {@code Some(average)} or {@code None}, if there are no elements
-     * @throws UnsupportedOperationException if this elements are not numeric
-     */
     @SuppressWarnings("unchecked")
     default Option<Double> average() {
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            final Traversable<?> objects = isTraversableAgain() ? this : toStream();
-            final Object o = objects.head();
-            if (o instanceof Number) {
-                final Traversable<Number> numbers = (Traversable<Number>) objects;
-                final double d;
-                if (o instanceof Integer || o instanceof Long || o instanceof Byte || o instanceof BigInteger || o instanceof Short) {
-                    d = numbers.toJavaStream()
-                            .mapToLong(Number::longValue)
-                            .average()
-                            .getAsDouble();
-                } else {
-                    d = numbers.toJavaStream()
-                            .mapToDouble(Number::doubleValue)
-                            .average()
-                            .getAsDouble();
-                }
-                return Option.some(d);
-            } else {
-                throw new UnsupportedOperationException("not numeric");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -224,27 +173,12 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      * @return true, if this List contains all given elements, false otherwise.
      * @throws NullPointerException if {@code elements} is null
      */
-
     default boolean containsAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        for (T element : elements) {
-            if (!contains(element)) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Counts the elements which satisfy the given predicate.
-     *
-     * @param predicate A predicate
-     * @return A number {@code >= 0}
-     * @throws NullPointerException if {@code predicate} is null.
-     */
     default int count(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return foldLeft(0, (i, t) -> predicate.test(t) ? i + 1 : i);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -318,26 +252,8 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     Traversable<T> dropWhile(Predicate<? super T> predicate);
 
-    /**
-     * Checks, if a unique elements exists such that the predicate holds.
-     *
-     * @param predicate A Predicate
-     * @return true, if predicate holds for a unique element, false otherwise
-     * @throws NullPointerException if {@code predicate} is null
-     */
     default boolean existsUnique(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        boolean exists = false;
-        for (T t : this) {
-            if (predicate.test(t)) {
-                if (exists) {
-                    return false;
-                } else {
-                    exists = true;
-                }
-            }
-        }
-        return exists;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -349,35 +265,12 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     Traversable<T> filter(Predicate<? super T> predicate);
 
-    /**
-     * Returns the first element of this which satisfies the given predicate.
-     *
-     * @param predicate A predicate.
-     * @return Some(element) or None, where element may be null (i.e. {@code List.of(null).find(e -> e == null)}).
-     * @throws NullPointerException if {@code predicate} is null
-     */
     default Option<T> find(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        for (T a : this) {
-            if (predicate.test(a)) {
-                return Option.some(a); // may be Some(null)
-            }
-        }
-        return Option.none();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the last element of this which satisfies the given predicate.
-     * <p>
-     * Same as {@code reverse().find(predicate)}.
-     *
-     * @param predicate A predicate.
-     * @return Some(element) or None, where element may be null (i.e. {@code List.of(null).find(e -> e == null)}).
-     * @throws NullPointerException if {@code predicate} is null
-     */
     default Option<T> findLast(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return iterator().findLast(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -389,30 +282,9 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     <U> Traversable<U> flatMap(Function<? super T, ? extends Iterable<? extends U>> mapper);
 
-    /**
-     * Accumulates the elements of this Traversable by successively calling the given function {@code f} from the left,
-     * starting with a value {@code zero} of type B.
-     * <p>
-     * Example: Reverse and map a Traversable in one pass
-     * <pre><code>
-     * List.of("a", "b", "c").foldLeft(List.empty(), (xs, x) -&gt; xs.prepend(x.toUpperCase()))
-     * // = List("C", "B", "A")
-     * </code></pre>
-     *
-     * @param zero Value to start the accumulation with.
-     * @param f    The accumulator function.
-     * @param <U>  Result type of the accumulator.
-     * @return an accumulated version of this.
-     * @throws NullPointerException if {@code f} is null
-     */
     @Override
     default <U> U foldLeft(U zero, BiFunction<? super U, ? super T, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        U xs = zero;
-        for (T x : this) {
-            xs = f.apply(xs, x);
-        }
-        return xs;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -432,7 +304,7 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
 
     @Override
     default T get() {
-        return iterator().next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -493,13 +365,8 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     T head();
 
-    /**
-     * Returns the first element of a non-empty Traversable as {@code Option}.
-     *
-     * @return {@code Some(element)} or {@code None} if this is empty.
-     */
     default Option<T> headOption() {
-        return isEmpty() ? Option.none() : Option.some(head());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -510,33 +377,18 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     Traversable<T> init();
 
-    /**
-     * Dual of {@linkplain #tailOption()}, returning all elements except the last as {@code Option}.
-     *
-     * @return {@code Some(traversable)} or {@code None} if this is empty.
-     */
     default Option<? extends Traversable<T>> initOption() {
-        return isEmpty() ? Option.none() : Option.some(init());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks if this Traversable is empty.
-     *
-     * @return true, if this Traversable contains no elements, false otherwise.
-     */
     @Override
     default boolean isEmpty() {
-        return length() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Each of Javaslang's collections may contain more than one element.
-     *
-     * @return {@code false}
-     */
     @Override
     default boolean isSingleValued() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -548,58 +400,17 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     boolean isTraversableAgain();
 
-    /**
-     * An iterator by means of head() and tail(). Subclasses may want to override this method.
-     *
-     * @return A new Iterator of this Traversable elements.
-     */
     @Override
     default Iterator<T> iterator() {
-        final Traversable<T> that = this;
-        return new AbstractIterator<T>() {
-
-            Traversable<T> traversable = that;
-
-            @Override
-            public boolean hasNext() {
-                return !traversable.isEmpty();
-            }
-
-            @Override
-            public T getNext() {
-                final T result = traversable.head();
-                traversable = traversable.tail();
-                return result;
-            }
-        };
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Dual of {@linkplain #head()}, returning the last element.
-     *
-     * @return the last element.
-     * @throws NoSuchElementException is this is empty
-     */
     default T last() {
-        if (isEmpty()) {
-            throw new NoSuchElementException("last of empty Traversable");
-        } else {
-            final Iterator<T> it = iterator();
-            T result = null;
-            while (it.hasNext()) {
-                result = it.next();
-            }
-            return result;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Dual of {@linkplain #headOption()}, returning the last element as {@code Opiton}.
-     *
-     * @return {@code Some(element)} or {@code None} if this is empty.
-     */
     default Option<T> lastOption() {
-        return isEmpty() ? Option.none() : Option.some(last());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -622,178 +433,46 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
     @Override
     <U> Traversable<U> map(Function<? super T, ? extends U> mapper);
 
-    /**
-     * Calculates the maximum of this elements according to their natural order.
-     *
-     * @return {@code Some(maximum)} of this elements or {@code None} if this is empty
-     * @throws NullPointerException if an element is null
-     * @throws ClassCastException if the elements do not have a natural order, i.e. they do not implement Comparable
-     */
     @SuppressWarnings("unchecked")
     default Option<T> max() {
-        final Traversable<T> ts = isTraversableAgain() ? this : toStream();
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            return ts.maxBy(Comparators.naturalComparator());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the maximum of this elements using a specific comparator.
-     *
-     * @param comparator A non-null element comparator
-     * @return {@code Some(maximum)} of this elements or {@code None} if this is empty
-     * @throws NullPointerException if {@code comparator} is null
-     */
     default Option<T> maxBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            final T value = reduce((t1, t2) -> comparator.compare(t1, t2) >= 0 ? t1 : t2);
-            return Option.some(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the maximum of this elements within the co-domain of a specific function.
-     *
-     * @param f   A function that maps this elements to comparable elements
-     * @param <U> The type where elements are compared
-     * @return The element of type T which is the maximum within U
-     * @throws NullPointerException if {@code f} is null.
-     */
     default <U extends Comparable<? super U>> Option<T> maxBy(Function<? super T, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            final Iterator<T> iter = iterator();
-            T tm = iter.next();
-            U um = f.apply(tm);
-            while (iter.hasNext()) {
-                final T t = iter.next();
-                final U u = f.apply(t);
-                if (u.compareTo(um) > 0) {
-                    um = u;
-                    tm = t;
-                }
-            }
-            return Option.some(tm);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the minimum of this elements according to their natural order.
-     *
-     * @return {@code Some(minimum)} of this elements or {@code None} if this is empty
-     * @throws NullPointerException if an element is null
-     * @throws ClassCastException if the elements do not have a natural order, i.e. they do not implement Comparable
-     */
     @SuppressWarnings("unchecked")
     default Option<T> min() {
-        final Traversable<T> ts = isTraversableAgain() ? this : toStream();
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            return ts.minBy(Comparators.naturalComparator());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the minimum of this elements using a specific comparator.
-     *
-     * @param comparator A non-null element comparator
-     * @return {@code Some(minimum)} of this elements or {@code None} if this is empty
-     * @throws NullPointerException if {@code comparator} is null
-     */
     default Option<T> minBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            final T value = reduce((t1, t2) -> comparator.compare(t1, t2) <= 0 ? t1 : t2);
-            return Option.some(value);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the minimum of this elements within the co-domain of a specific function.
-     *
-     * @param f   A function that maps this elements to comparable elements
-     * @param <U> The type where elements are compared
-     * @return The element of type T which is the minimum within U
-     * @throws NullPointerException if {@code f} is null.
-     */
     default <U extends Comparable<? super U>> Option<T> minBy(Function<? super T, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        if (isEmpty()) {
-            return Option.none();
-        } else {
-            final Iterator<T> iter = iterator();
-            T tm = iter.next();
-            U um = f.apply(tm);
-            while (iter.hasNext()) {
-                final T t = iter.next();
-                final U u = f.apply(t);
-                if (u.compareTo(um) < 0) {
-                    um = u;
-                    tm = t;
-                }
-            }
-            return Option.some(tm);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins the elements of this by concatenating their string representations.
-     * <p>
-     * This has the same effect as calling {@code mkString("", "", "")}.
-     *
-     * @return a new String
-     */
     default String mkString() {
-        return mkString("", "", "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins the string representations of this elements using a specific delimiter.
-     * <p>
-     * This has the same effect as calling {@code mkString("", delimiter, "")}.
-     *
-     * @param delimiter A delimiter string put between string representations of elements of this
-     * @return A new String
-     */
     default String mkString(CharSequence delimiter) {
-        return mkString("", delimiter, "");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Joins the string representations of this elements using a specific delimiter, prefix and suffix.
-     * <p>
-     * Example: {@code List.of("a", "b", "c").mkString("Chars(", ", ", ")") = "Chars(a, b, c)"}
-     *
-     * @param prefix    prefix of the resulting string
-     * @param delimiter A delimiter string put between string representations of elements of this
-     * @param suffix    suffix of the resulting string
-     * @return a new String
-     */
     default String mkString(CharSequence prefix, CharSequence delimiter, CharSequence suffix) {
-        final StringBuilder builder = new StringBuilder(prefix);
-        iterator().map(String::valueOf).intersperse(String.valueOf(delimiter)).forEach(builder::append);
-        return builder.append(suffix).toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Checks, this {@code Traversable} is not empty.
-     * <p>
-     * The call is equivalent to {@code !isEmpty()}.
-     *
-     * @return true, if an underlying value is present, false otherwise.
-     */
     default boolean nonEmpty() {
-        return !isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -809,104 +488,29 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
     @Override
     Traversable<T> peek(Consumer<? super T> action);
 
-    /**
-     * Calculates the product of this elements. Supported component types are {@code Byte}, {@code Double}, {@code Float},
-     * {@code Integer}, {@code Long}, {@code Short}, {@code BigInteger} and {@code BigDecimal}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.empty().product()              // = 1
-     * List.of(1, 2, 3).product()          // = 6L
-     * List.of(0.1, 0.2, 0.3).product()    // = 0.006
-     * List.of("apple", "pear").product()  // throws
-     * </code>
-     * </pre>
-     *
-     * @return a {@code Number} representing the sum of this elements
-     * @throws UnsupportedOperationException if this elements are not numeric
-     */
     @SuppressWarnings("unchecked")
     default Number product() {
-        if (isEmpty()) {
-            return 1;
-        } else {
-            final Iterator<?> iter = iterator();
-            final Object o = iter.next();
-            if (o instanceof Number) {
-                final Number head = (Number) o;
-                final Iterator<Number> numbers = (Iterator<Number>) iter;
-                if (head instanceof Integer || head instanceof Long || head instanceof Byte || head instanceof BigInteger || head instanceof Short) {
-                    return numbers.toJavaStream().mapToLong(Number::longValue).reduce(head.longValue(), (l1, l2) -> l1 * l2);
-                } else {
-                    return numbers.toJavaStream().mapToDouble(Number::doubleValue).reduce(head.doubleValue(), (d1, d2) -> d1 * d2);
-                }
-            } else {
-                throw new UnsupportedOperationException("not numeric");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Accumulates the elements of this Traversable by successively calling the given operation {@code op} from the left.
-     *
-     * @param op A BiFunction of type T
-     * @return the reduced value.
-     * @throws NoSuchElementException if this is empty
-     * @throws NullPointerException   if {@code op} is null
-     */
     @Override
     default T reduceLeft(BiFunction<? super T, ? super T, ? extends T> op) {
-        Objects.requireNonNull(op, "op is null");
-        if (isEmpty()) {
-            throw new NoSuchElementException("reduceLeft on Nil");
-        } else {
-            return tail().foldLeft(head(), op);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code isEmpty() ? Option.none() : Option.some(reduceLeft(op))}.
-     *
-     * @param op A BiFunction of type T
-     * @return a reduced value
-     * @throws NullPointerException if {@code op} is null
-     */
     @Override
     default Option<T> reduceLeftOption(BiFunction<? super T, ? super T, ? extends T> op) {
-        Objects.requireNonNull(op, "op is null");
-        return isEmpty() ? Option.none() : Option.some(reduceLeft(op));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Accumulates the elements of this Traversable by successively calling the given operation {@code op} from the right.
-     *
-     * @param op An operation of type T
-     * @return the reduced value.
-     * @throws NoSuchElementException if this is empty
-     * @throws NullPointerException   if {@code op} is null
-     */
     @Override
     default T reduceRight(BiFunction<? super T, ? super T, ? extends T> op) {
-        Objects.requireNonNull(op, "op is null");
-        if (isEmpty()) {
-            throw new NoSuchElementException("reduceRight on empty");
-        } else {
-            return iterator().reduceRight(op);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Shortcut for {@code isEmpty() ? Option.none() : Option.some(reduceRight(op))}.
-     *
-     * @param op An operation of type T
-     * @return a reduced value
-     * @throws NullPointerException if {@code op} is null
-     */
     @Override
     default Option<T> reduceRightOption(BiFunction<? super T, ? super T, ? extends T> op) {
-        Objects.requireNonNull(op, "op is null");
-        return isEmpty() ? Option.none() : Option.some(reduceRight(op));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -983,15 +587,8 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     <U> Traversable<U> scanRight(U zero, BiFunction<? super T, ? super U, ? extends U> operation);
 
-    /**
-     * Computes the number of elements of this Traversable.
-     * <p>
-     * Same as {@link #length()}.
-     *
-     * @return the number of elements
-     */
     default int size() {
-        return length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1035,42 +632,9 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      */
     Tuple2<? extends Traversable<T>, ? extends Traversable<T>> span(Predicate<? super T> predicate);
 
-    /**
-     * Calculates the sum of this elements. Supported component types are {@code Byte}, {@code Double}, {@code Float},
-     * {@code Integer}, {@code Long}, {@code Short}, {@code BigInteger} and {@code BigDecimal}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.empty().sum()              // = 0
-     * List.of(1, 2, 3).sum()          // = 6L
-     * List.of(0.1, 0.2, 0.3).sum()    // = 0.6
-     * List.of("apple", "pear").sum()  // throws
-     * </code>
-     * </pre>
-     *
-     * @return a {@code Number} representing the sum of this elements
-     * @throws UnsupportedOperationException if this elements are not numeric
-     */
     @SuppressWarnings("unchecked")
     default Number sum() {
-        if (isEmpty()) {
-            return 0;
-        } else {
-            final Iterator<?> iter = iterator();
-            final Object o = iter.next();
-            if (o instanceof Number) {
-                final Number head = (Number) o;
-                final Iterator<Number> numbers = (Iterator<Number>) iter;
-                if (head instanceof Integer || head instanceof Long || head instanceof Byte || head instanceof BigInteger || head instanceof Short) {
-                    return numbers.foldLeft(head.longValue(), (n1, n2) -> n1 + n2.longValue());
-                } else {
-                    return numbers.foldLeft(head.doubleValue(), (n1, n2) -> n1 + n2.doubleValue());
-                }
-            } else {
-                throw new UnsupportedOperationException("not numeric");
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1145,8 +709,7 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      * @return A pair of set containing elements split by unzipper
      * @throws NullPointerException if {@code unzipper} is null
      */
-    <T1, T2> Tuple2<? extends Traversable<T1>, ? extends Traversable<T2>> unzip(
-            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper);
+    <T1, T2> Tuple2<? extends Traversable<T1>, ? extends Traversable<T2>> unzip(Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper);
 
     /**
      * Unzips this elements by mapping this elements to triples which are subsequently split into three distinct
@@ -1159,8 +722,7 @@ public interface Traversable<T> extends Foldable<T>, Value<T> {
      * @return A triplet of set containing elements split by unzipper
      * @throws NullPointerException if {@code unzipper} is null
      */
-    <T1, T2, T3> Tuple3<? extends Traversable<T1>, ? extends Traversable<T2>, ? extends Traversable<T3>> unzip3(
-            Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper);
+    <T1, T2, T3> Tuple3<? extends Traversable<T1>, ? extends Traversable<T2>, ? extends Traversable<T3>> unzip3(Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper);
 
     /**
      * Returns a traversable formed from this traversable and another Iterable collection by combining

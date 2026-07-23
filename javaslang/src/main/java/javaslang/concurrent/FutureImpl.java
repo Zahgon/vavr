@@ -9,7 +9,6 @@ import javaslang.collection.Queue;
 import javaslang.control.Option;
 import javaslang.control.Try;
 import javaslang.control.Try.CheckedSupplier;
-
 import java.util.Objects;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutorService;
@@ -97,139 +96,45 @@ final class FutureImpl<T> implements Future<T> {
 
     @Override
     public void await() {
-        final Object monitor = new Object();
-        onComplete(ignored -> {
-            synchronized (monitor) {
-                monitor.notify();
-            }
-        });
-        synchronized (monitor) {
-            if (!isCompleted()) {
-                Try.run(monitor::wait);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean cancel(boolean mayInterruptIfRunning) {
-        synchronized (lock) {
-            if (isCompleted()) {
-                return false;
-            } else {
-                return Try.of(() -> job == null || job.cancel(mayInterruptIfRunning)).onSuccess(cancelled -> {
-                    if (cancelled) {
-                        value = Option.some(Try.failure(new CancellationException()));
-                        actions = null;
-                        job = null;
-                    }
-                }).getOrElse(false);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public ExecutorService executorService() {
-        return executorService;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<Try<T>> getValue() {
-        return value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isCompleted() {
-        return value.isDefined();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Future<T> onComplete(Consumer<? super Try<T>> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (isCompleted()) {
-            perform(action);
-        } else {
-            synchronized (lock) {
-                if (isCompleted()) {
-                    perform(action);
-                } else {
-                    actions = actions.enqueue(action);
-                }
-            }
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Runs a computation using the underlying ExecutorService.
-     * <p>
-     * DEV-NOTE: Internally this method is called by the static {@code Future} factory methods.
-     *
-     * @throws IllegalStateException if the Future is pending, completed or cancelled
-     * @throws NullPointerException  if {@code computation} is null.
-     */
     void run(CheckedSupplier<? extends T> computation) {
-        Objects.requireNonNull(computation, "computation is null");
-        synchronized (lock) {
-            if (job != null) {
-                throw new IllegalStateException("The Future is already running.");
-            }
-            if (isCompleted()) {
-                throw new IllegalStateException("The Future is completed.");
-            }
-            // if the ExecutorService runs the computation
-            // - in a different thread, the lock ensures that the job is assigned before the computation completes
-            // - in the current thread, the job is already completed and the `job` variable remains null
-            try {
-                final java.util.concurrent.Future<Try<T>> tmpJob = executorService.submit(() -> complete(Try.of(computation)));
-                if (!isCompleted()) {
-                    job = tmpJob;
-                }
-            } catch (Throwable t) {
-                if (!isCompleted()) {
-                    complete(Try.failure(t));
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Completes this Future with a value.
-     * <p>
-     * DEV-NOTE: Internally this method is called by the {@code Future.run()} method and by {@code Promise}.
-     *
-     * @param value A Success containing a result or a Failure containing an Exception.
-     * @return The given {@code value} for convenience purpose.
-     * @throws IllegalStateException if the Future is already completed or cancelled.
-     * @throws NullPointerException  if the given {@code value} is null.
-     */
     @SuppressWarnings("unchecked")
     Try<T> complete(Try<? extends T> value) {
-        Objects.requireNonNull(value, "value is null");
-        final Queue<Consumer<? super Try<T>>> actions;
-        // it is essential to make the completed state public *before* performing the actions
-        synchronized (lock) {
-            if (isCompleted()) {
-                throw new IllegalStateException("The Future is completed.");
-            }
-            actions = this.actions;
-            this.value = Option.some((Try<T>) value);
-            this.actions = null;
-            this.job = null;
-        }
-        actions.forEach(this::perform);
-        return (Try<T>) value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean tryComplete(Try<? extends T> value) {
-        Objects.requireNonNull(value, "value is null");
-        synchronized (lock) {
-            if (isCompleted()) {
-                return false;
-            } else {
-                complete(value);
-                return true;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void perform(Consumer<? super Try<T>> action) {
@@ -238,9 +143,8 @@ final class FutureImpl<T> implements Future<T> {
 
     // This class is MUTABLE and therefore CANNOT CHANGE DEFAULT equals() and hashCode() behavior.
     // See http://stackoverflow.com/questions/4718009/mutable-objects-and-hashcode
-
     @Override
     public String toString() {
-        return stringPrefix() + "(" + value.map(String::valueOf).getOrElse("?") + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

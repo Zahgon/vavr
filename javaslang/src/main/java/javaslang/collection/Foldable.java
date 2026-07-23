@@ -6,7 +6,6 @@
 package javaslang.collection;
 
 import javaslang.control.Option;
-
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.function.BiFunction;
@@ -27,17 +26,8 @@ import java.util.function.BiFunction;
  */
 public interface Foldable<T> {
 
-    /**
-     * Folds this elements from the left, starting with {@code zero} and successively calling {@code combine}.
-     *
-     * @param zero    A zero element to start with.
-     * @param combine A function which combines elements.
-     * @return a folded value
-     * @throws NullPointerException if {@code combine} is null
-     */
     default T fold(T zero, BiFunction<? super T, ? super T, ? extends T> combine) {
-        Objects.requireNonNull(combine, "fold combine is null");
-        return foldLeft(zero, combine);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -62,31 +52,12 @@ public interface Foldable<T> {
      */
     <U> U foldRight(U zero, BiFunction<? super T, ? super U, ? extends U> combine);
 
-    /**
-     * Accumulates the elements of this Foldable by successively calling the given operation {@code op}.
-     * The order of element iteration is undetermined.
-     *
-     * @param op A BiFunction of type T
-     * @return the reduced value.
-     * @throws NoSuchElementException if this is empty
-     * @throws NullPointerException   if {@code op} is null
-     */
     default T reduce(BiFunction<? super T, ? super T, ? extends T> op) {
-        Objects.requireNonNull(op, "op is null");
-        return reduceLeft(op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Accumulates the elements of this Foldable by successively calling the given operation {@code op}.
-     * The order of element iteration is undetermined.
-     *
-     * @param op A BiFunction of type T
-     * @return Some of reduced value or None if the Foldable is empty.
-     * @throws NullPointerException if {@code op} is null
-     */
     default Option<T> reduceOption(BiFunction<? super T, ? super T, ? extends T> op) {
-        Objects.requireNonNull(op, "op is null");
-        return reduceLeftOption(op);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -126,5 +97,4 @@ public interface Foldable<T> {
      * @throws NullPointerException if {@code op} is null
      */
     Option<T> reduceRightOption(BiFunction<? super T, ? super T, ? extends T> op);
-
 }

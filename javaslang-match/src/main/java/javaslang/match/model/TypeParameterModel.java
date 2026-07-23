@@ -9,7 +9,6 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.type.TypeKind;
 import javax.lang.model.type.TypeMirror;
 import javax.lang.model.util.Elements;
-
 import static javax.lang.model.type.TypeKind.DECLARED;
 import static javax.lang.model.type.TypeKind.TYPEVAR;
 
@@ -22,6 +21,7 @@ import static javax.lang.model.type.TypeKind.TYPEVAR;
 public class TypeParameterModel {
 
     private final Elements elementUtils;
+
     private final TypeMirror typeMirror;
 
     public TypeParameterModel(Elements elementUtils, TypeMirror typeMirror) {
@@ -30,19 +30,19 @@ public class TypeParameterModel {
     }
 
     public ClassModel asType() {
-        return new ClassModel(elementUtils, (DeclaredType) typeMirror);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String asTypeVar() {
-        return typeMirror.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isType() {
-        return isTypeKind(DECLARED);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isTypeVar() {
-        return isTypeKind(TYPEVAR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean isTypeKind(TypeKind typeKind) {
@@ -51,16 +51,16 @@ public class TypeParameterModel {
 
     @Override
     public boolean equals(Object o) {
-        return (o == this) || (o instanceof TypeParameterModel && toString().equals(o.toString()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return toString().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return typeMirror.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

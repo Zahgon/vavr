@@ -9,7 +9,6 @@ import javaslang.Function1;
 import javaslang.Tuple2;
 import javaslang.Tuple3;
 import javaslang.control.Option;
-
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.Spliterator;
@@ -77,18 +76,9 @@ public interface Set<T> extends Traversable<T>, Function1<T, Boolean>, Serializa
 
     long serialVersionUID = 1L;
 
-    /**
-     * Narrows a widened {@code Set<? extends T>} to {@code Set<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param set A {@code Set}.
-     * @param <T> Component type of the {@code Set}.
-     * @return the given {@code set} instance as narrowed type {@code Set<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Set<T> narrow(Set<? extends T> set) {
-        return (Set<T>) set;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -107,17 +97,9 @@ public interface Set<T> extends Traversable<T>, Function1<T, Boolean>, Serializa
      */
     Set<T> addAll(Iterable<? extends T> elements);
 
-    /**
-     * Tests if a given {@code element} is contained in this {@code Set}.
-     * <p>
-     * This method is equivalent to {@link #contains(Object)}.
-     *
-     * @param element the element to test for membership.
-     * @return {@code true} if the given {@code element} is contained, {@code false} otherwise.
-     */
     @Override
     default Boolean apply(T element) {
-        return contains(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -176,7 +158,6 @@ public interface Set<T> extends Traversable<T>, Function1<T, Boolean>, Serializa
     Set<T> union(Set<? extends T> that);
 
     // -- Adjusted return types of Traversable methods
-
     @Override
     boolean contains(T element);
 
@@ -263,7 +244,7 @@ public interface Set<T> extends Traversable<T>, Function1<T, Boolean>, Serializa
 
     @Override
     default Spliterator<T> spliterator() {
-        return Spliterators.spliterator(iterator(), length(), Spliterator.ORDERED | Spliterator.IMMUTABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -298,5 +279,4 @@ public interface Set<T> extends Traversable<T>, Function1<T, Boolean>, Serializa
 
     @Override
     Set<Tuple2<T, Long>> zipWithIndex();
-
 }

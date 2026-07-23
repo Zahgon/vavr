@@ -8,7 +8,6 @@ package javaslang.collection;
 import javaslang.Tuple;
 import javaslang.Tuple2;
 import javaslang.control.Option;
-
 import java.util.Comparator;
 import java.util.Objects;
 import java.util.function.BiFunction;
@@ -30,22 +29,12 @@ public interface LinearSeq<T> extends Seq<T> {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Narrows a widened {@code LinearSeq<? extends T>} to {@code LinearSeq<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param linearSeq A {@code LinearSeq}.
-     * @param <T>       Component type of the {@code LinearSeq}.
-     * @return the given {@code linearSeq} instance as narrowed type {@code LinearSeq<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> LinearSeq<T> narrow(LinearSeq<? extends T> linearSeq) {
-        return (LinearSeq<T>) linearSeq;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- Adjusted return types of Seq methods
-
     @Override
     LinearSeq<T> append(T element);
 
@@ -96,17 +85,7 @@ public interface LinearSeq<T> extends Seq<T> {
 
     @Override
     default int indexWhere(Predicate<? super T> predicate, int from) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        int i = from;
-        LinearSeq<T> these = drop(from);
-        while (!these.isEmpty()) {
-            if (predicate.test(these.head())) {
-                return i;
-            }
-            i++;
-            these = these.tail();
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -126,23 +105,12 @@ public interface LinearSeq<T> extends Seq<T> {
 
     @Override
     default int lastIndexOfSlice(Iterable<? extends T> that, int end) {
-        return LinearSeqModule.LastIndexOfSlice.lastIndexOfSlice(this, unit(that), end);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int lastIndexWhere(Predicate<? super T> predicate, int end) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        int i = 0;
-        LinearSeq<T> these = this;
-        int last = -1;
-        while (!these.isEmpty() && i <= end) {
-            if (predicate.test(these.head())) {
-                last = i;
-            }
-            these = these.tail();
-            i++;
-        }
-        return last;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -201,7 +169,7 @@ public interface LinearSeq<T> extends Seq<T> {
 
     @Override
     default Iterator<T> reverseIterator() {
-        return reverse().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -215,14 +183,7 @@ public interface LinearSeq<T> extends Seq<T> {
 
     @Override
     default int segmentLength(Predicate<? super T> predicate, int from) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        int i = 0;
-        LinearSeq<T> these = this.drop(from);
-        while (!these.isEmpty() && predicate.test(these.head())) {
-            i++;
-            these = these.tail();
-        }
-        return i;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -291,107 +252,35 @@ public interface LinearSeq<T> extends Seq<T> {
     @Override
     LinearSeq<Tuple2<T, Long>> zipWithIndex();
 
-    /**
-     * Searches this sequence for a specific element using a linear search. The sequence must already be sorted into
-     * ascending natural order. If it is not sorted, the results are undefined.
-     *
-     * @param element the element to find
-     * @return the index of the search element, if it is contained in the sequence;
-     * otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>. The
-     * <i>insertion point</i> is defined as the point at which the
-     * element would be inserted into the sequence. Note that this guarantees that
-     * the return value will be &gt;= 0 if and only if the element is found.
-     * @throws ClassCastException if T cannot be cast to {@code Comparable<? super T>}
-     */
     @Override
     @SuppressWarnings("unchecked")
     default int search(T element) {
-        ToIntFunction<T> comparison = current -> {
-            Comparable<T> comparable = (Comparable<T>) element;
-            return comparable.compareTo(current);
-        };
-        return LinearSeqModule.Search.linearSearch(this, comparison);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Searches this sequence for a specific element using a linear search. The sequence must already be sorted into
-     * ascending order according to the specified comparator. If it is not sorted, the results are undefined.
-     *
-     * @param element    the element to find
-     * @param comparator the comparator by which this sequence is ordered
-     * @return the index of the search element, if it is contained in the sequence;
-     * otherwise, <tt>(-(<i>insertion point</i>) - 1)</tt>. The
-     * <i>insertion point</i> is defined as the point at which the
-     * element would be inserted into the sequence. Note that this guarantees that
-     * the return value will be &gt;= 0 if and only if the element is found.
-     */
     @Override
     default int search(T element, Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        ToIntFunction<T> comparison = current -> comparator.compare(element, current);
-        return LinearSeqModule.Search.linearSearch(this, comparison);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
 
 interface LinearSeqModule {
+
     interface LastIndexOfSlice {
+
         static <T> int lastIndexOfSlice(LinearSeq<T> t, LinearSeq<T> slice, int end) {
-            if (end < 0) {
-                return -1;
-            }
-            if (t.isEmpty()) {
-                return slice.isEmpty() ? 0 : -1;
-            }
-            if (slice.isEmpty()) {
-                int len = t.length();
-                return len < end ? len : end;
-            }
-            int p = 0;
-            int result = -1;
-            while (t.length() >= slice.length()) {
-                Tuple2<LinearSeq<T>, Integer> r = findSlice(t, slice);
-                if (r == null) {
-                    return result;
-                }
-                if (p + r._2 <= end) {
-                    result = p + r._2;
-                    p += r._2 + 1;
-                    t = r._1.tail();
-                } else {
-                    return result;
-                }
-            }
-            return result;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static <T> Tuple2<LinearSeq<T>, Integer> findSlice(LinearSeq<T> t, LinearSeq<T> slice) {
-            int p = 0;
-            while (t.length() >= slice.length()) {
-                if (t.startsWith(slice)) {
-                    return Tuple.of(t, p);
-                }
-                p++;
-                t = t.tail();
-            }
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     interface Search {
+
         static <T> int linearSearch(LinearSeq<T> seq, ToIntFunction<T> comparison) {
-            int idx = 0;
-            for (T current : seq) {
-                int cmp = comparison.applyAsInt(current);
-                if (cmp == 0) {
-                    return idx;
-                } else if (cmp < 0) {
-                    return -(idx + 1);
-                }
-                idx += 1;
-            }
-            return -(idx + 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 }

@@ -16,20 +16,10 @@ final class Comparators {
     private Comparators() {
     }
 
-    /**
-     * Returns the natural comparator for type U, i.e. treating it as {@code Comparable<U>}.
-     * The returned comparator is also {@code java.io.Serializable}.
-     * <p>
-     * Please note that this will lead to runtime exceptions, if U is not Comparable.
-     *
-     * @param <U> The type
-     * @return The natural Comparator of type U
-     */
     @SuppressWarnings("unchecked")
     static <U> Comparator<U> naturalComparator() {
-        return NaturalComparator.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }
 
 final class NaturalComparator<T> implements Comparator<T>, Serializable {
@@ -43,13 +33,13 @@ final class NaturalComparator<T> implements Comparator<T>, Serializable {
 
     @SuppressWarnings("unchecked")
     static <T> NaturalComparator<T> instance() {
-        return (NaturalComparator<T>) INSTANCE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public int compare(T o1, T o2) {
-        return ((Comparable<T>) o1).compareTo(o2);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -61,5 +51,4 @@ final class NaturalComparator<T> implements Comparator<T>, Serializable {
     private Object readResolve() {
         return INSTANCE;
     }
-
 }

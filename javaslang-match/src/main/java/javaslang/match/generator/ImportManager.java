@@ -6,9 +6,7 @@
 package javaslang.match.generator;
 
 import javaslang.match.model.ClassModel;
-
 import java.util.*;
-
 import static java.util.stream.Collectors.joining;
 
 /**
@@ -21,6 +19,7 @@ class ImportManager {
 
     // properties
     private final String packageNameOfClass;
+
     private List<String> directImports;
 
     // mutable state
@@ -34,23 +33,21 @@ class ImportManager {
     // directImport FQN("javaslang", "Match.API") will import "javaslang.Match.API.Pattern0"
     // otherwise "javaslang.Match" is imported and "Match.API.Pattern0" is qualified
     public static ImportManager forClass(ClassModel classModel, String... directImports) {
-        return new ImportManager(classModel.getPackageName(), reverseSort(directImports));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // used by generator to register non-static imports
     public String getType(ClassModel classModel) {
-        final FQN fqn = new FQN(classModel.getPackageName(), classModel.getClassName());
-        return getType(fqn, imports, packageNameOfClass, directImports);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getType(String packageName, String className) {
-        final FQN fqn = new FQN(packageName, className);
-        return getType(fqn, imports, packageNameOfClass, directImports);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // finally used by generator to get the import section
     public String getImports() {
-        return optimizeImports(imports.values());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static String getType(FQN fqn, Map<FQN, Import> imports, String packageNameOfClass, List<String> directImports) {
@@ -75,9 +72,7 @@ class ImportManager {
 
     private static Import createImport(FQN fqn, List<String> directImports) {
         final String qualifiedName = fqn.qualifiedName();
-        final Optional<String> directImportOption = directImports.stream()
-                .filter(directImport -> qualifiedName.equals(directImport) || qualifiedName.startsWith(directImport + "."))
-                .findFirst();
+        final Optional<String> directImportOption = directImports.stream().filter(directImport -> qualifiedName.equals(directImport) || qualifiedName.startsWith(directImport + ".")).findFirst();
         if (directImportOption.isPresent()) {
             final String directImport = directImportOption.get();
             if (qualifiedName.equals(directImport)) {
@@ -97,18 +92,7 @@ class ImportManager {
     }
 
     private static String optimizeImports(Collection<Import> imports) {
-        return imports.stream()
-                .filter(currentImport -> !currentImport.name.startsWith("java.lang.") ||
-                        imports.stream()
-                                .filter(otherImport -> !otherImport.equals(currentImport))
-                                .map(otherImport -> otherImport.type)
-                                .filter(otherType -> otherType.equals(currentImport.type))
-                                .findFirst().isPresent())
-                .map(_import -> _import.name)
-                .distinct()
-                .sorted()
-                .map(s -> "import " + s + ";")
-                .collect(joining("\n"));
+        return imports.stream().filter(currentImport -> !currentImport.name.startsWith("java.lang.") || imports.stream().filter(otherImport -> !otherImport.equals(currentImport)).map(otherImport -> otherImport.type).filter(otherType -> otherType.equals(currentImport.type)).findFirst().isPresent()).map(_import -> _import.name).distinct().sorted().map(s -> "import " + s + ";").collect(joining("\n"));
     }
 
     private static List<String> reverseSort(String[] strings) {
@@ -121,6 +105,7 @@ class ImportManager {
     private static class FQN {
 
         private final String packageName;
+
         private final String className;
 
         FQN(String packageName, String className) {
@@ -129,28 +114,29 @@ class ImportManager {
         }
 
         String qualifiedName() {
-            return packageName.isEmpty() ? className : packageName + "." + className;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            return (o == this) || (o instanceof FQN && qualifiedName().equals(((FQN) o).qualifiedName()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return qualifiedName().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "FQN(" + packageName + ", " + className + ")";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     private static class Import {
 
         final String name;
+
         final String type;
 
         Import(String name, String type) {
@@ -160,17 +146,17 @@ class ImportManager {
 
         @Override
         public boolean equals(Object o) {
-            return (o == this) || (o instanceof Import && toString().equals(o.toString()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return toString().hashCode();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return "Import(" + name + ", " + type + ")";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

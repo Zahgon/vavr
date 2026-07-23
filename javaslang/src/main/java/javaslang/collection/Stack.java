@@ -35,18 +35,9 @@ import javaslang.control.Option;
  */
 public interface Stack<T> {
 
-    /**
-     * Narrows a widened {@code Stack<? extends T>} to {@code Stack<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param stack A {@code Stack}.
-     * @param <T>   Component type of the {@code Stack}.
-     * @return the given {@code stack} instance as narrowed type {@code Stack<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Stack<T> narrow(Stack<? extends T> stack) {
-        return (Stack<T>) stack;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -129,5 +120,4 @@ public interface Stack<T> {
      * @throws NullPointerException if elements is null
      */
     Stack<T> pushAll(Iterable<T> elements);
-
 }

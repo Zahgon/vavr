@@ -9,7 +9,6 @@ import javaslang.*;
 import javaslang.collection.Stream.*;
 import javaslang.collection.StreamModule.*;
 import javaslang.control.Option;
-
 import java.io.*;
 import java.util.*;
 import java.util.function.*;
@@ -96,1169 +95,492 @@ public interface Stream<T> extends Kind1<Stream<?>, T>, LinearSeq<T> {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Returns a {@link java.util.stream.Collector} which may be used in conjunction with
-     * {@link java.util.stream.Stream#collect(java.util.stream.Collector)} to obtain a {@link javaslang.collection.Stream}.
-     *
-     * @param <T> Component type of the Stream.
-     * @return A javaslang.collection.Stream Collector.
-     */
     static <T> Collector<T, ArrayList<T>, Stream<T>> collector() {
-        final Supplier<ArrayList<T>> supplier = ArrayList::new;
-        final BiConsumer<ArrayList<T>, T> accumulator = ArrayList::add;
-        final BinaryOperator<ArrayList<T>> combiner = (left, right) -> {
-            left.addAll(right);
-            return left;
-        };
-        final Function<ArrayList<T>, Stream<T>> finisher = Stream::ofAll;
-        return Collector.of(supplier, accumulator, combiner, finisher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an infinitely long Stream of {@code int} values starting from {@code from}.
-     * <p>
-     * The {@code Stream} extends to {@code Integer.MIN_VALUE} when passing {@code Integer.MAX_VALUE}.
-     *
-     * @param value a start int value
-     * @return a new Stream of int values starting from {@code from}
-     */
     static Stream<Integer> from(int value) {
-        return Stream.ofAll(Iterator.from(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an infinite long Stream of {@code int} values starting from {@code value} and spaced by {@code step}.
-     * <p>
-     * The {@code Stream} extends to {@code Integer.MIN_VALUE} when passing {@code Integer.MAX_VALUE}.
-     *
-     * @param value a start int value
-     * @param step  the step by which to advance on each next value
-     * @return a new {@code Stream} of int values starting from {@code from}
-     */
     static Stream<Integer> from(int value, int step) {
-        return Stream.ofAll(Iterator.from(value, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an infinitely long Stream of {@code long} values starting from {@code from}.
-     * <p>
-     * The {@code Stream} extends to {@code Integer.MIN_VALUE} when passing {@code Long.MAX_VALUE}.
-     *
-     * @param value a start long value
-     * @return a new Stream of long values starting from {@code from}
-     */
     static Stream<Long> from(long value) {
-        return Stream.ofAll(Iterator.from(value));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns an infinite long Stream of {@code long} values starting from {@code value} and spaced by {@code step}.
-     * <p>
-     * The {@code Stream} extends to {@code Long.MIN_VALUE} when passing {@code Long.MAX_VALUE}.
-     *
-     * @param value a start long value
-     * @param step  the step by which to advance on each next value
-     * @return a new {@code Stream} of long values starting from {@code from}
-     */
     static Stream<Long> from(long value, long step) {
-        return Stream.ofAll(Iterator.from(value, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Generates an (theoretically) infinitely long Stream using a value Supplier.
-     *
-     * @param supplier A Supplier of Stream values
-     * @param <T>      value type
-     * @return A new Stream
-     */
     static <T> Stream<T> continually(Supplier<? extends T> supplier) {
-        Objects.requireNonNull(supplier, "supplier is null");
-        return Stream.ofAll(Iterator.continually(supplier));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Generates a (theoretically) infinitely long Stream using a function to calculate the next value
-     * based on the previous.
-     *
-     * @param seed The first value in the Stream
-     * @param f    A function to calculate the next value based on the previous
-     * @param <T>  value type
-     * @return A new Stream
-     */
     static <T> Stream<T> iterate(T seed, Function<? super T, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        return Stream.ofAll(Iterator.iterate(seed, f));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Constructs a Stream of a head element and a tail supplier.
-     *
-     * @param head         The head element of the Stream
-     * @param tailSupplier A supplier of the tail values. To end the stream, return {@link Stream#empty}.
-     * @param <T>          value type
-     * @return A new Stream
-     */
     @SuppressWarnings("unchecked")
     static <T> Stream<T> cons(T head, Supplier<? extends Stream<? extends T>> tailSupplier) {
-        Objects.requireNonNull(tailSupplier, "tailSupplier is null");
-        return new ConsImpl<>(head, (Supplier<Stream<T>>) tailSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the single instance of Nil. Convenience method for {@code Nil.instance()}.
-     * <p>
-     * Note: this method intentionally returns type {@code Stream} and not {@code Nil}. This comes handy when folding.
-     * If you explicitly need type {@code Nil} use {@linkplain Empty#instance()}.
-     *
-     * @param <T> Component type of Nil, determined by type inference in the particular context.
-     * @return The empty list.
-     */
     static <T> Stream<T> empty() {
-        return Empty.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Narrows a widened {@code Stream<? extends T>} to {@code Stream<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param stream A {@code Stream}.
-     * @param <T>    Component type of the {@code Stream}.
-     * @return the given {@code stream} instance as narrowed type {@code Stream<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Stream<T> narrow(Stream<? extends T> stream) {
-        return (Stream<T>) stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a singleton {@code Stream}, i.e. a {@code Stream} of one element.
-     *
-     * @param element An element.
-     * @param <T>     The component type
-     * @return A new Stream instance containing the given element
-     */
     static <T> Stream<T> of(T element) {
-        return cons(element, Empty::instance);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of the given elements.
-     *
-     * <pre><code>  Stream.of(1, 2, 3, 4)
-     * = Nil.instance().prepend(4).prepend(3).prepend(2).prepend(1)
-     * = new Cons(1, new Cons(2, new Cons(3, new Cons(4, Nil.instance()))))</code></pre>
-     *
-     * @param <T>      Component type of the Stream.
-     * @param elements Zero or more elements.
-     * @return A list containing the given elements in the same order.
-     */
     @SafeVarargs
     static <T> Stream<T> of(T... elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        return Stream.ofAll(new Iterator<T>() {
-            int i = 0;
-
-            @Override
-            public boolean hasNext() {
-                return i < elements.length;
-            }
-
-            @Override
-            public T next() {
-                return elements[i++];
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a Stream containing {@code n} values of a given Function {@code f}
-     * over a range of integer values from 0 to {@code n - 1}.
-     *
-     * @param <T> Component type of the Stream
-     * @param n   The number of elements in the Stream
-     * @param f   The Function computing element values
-     * @return A Stream consisting of elements {@code f(0),f(1), ..., f(n - 1)}
-     * @throws NullPointerException if {@code f} is null
-     */
     static <T> Stream<T> tabulate(int n, Function<? super Integer, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        return Stream.ofAll(Collections.tabulate(n, f));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a Stream containing {@code n} values supplied by a given Supplier {@code s}.
-     *
-     * @param <T> Component type of the Stream
-     * @param n   The number of elements in the Stream
-     * @param s   The Supplier computing element values
-     * @return A Stream of size {@code n}, where each element contains the result supplied by {@code s}.
-     * @throws NullPointerException if {@code s} is null
-     */
     static <T> Stream<T> fill(int n, Supplier<? extends T> s) {
-        Objects.requireNonNull(s, "s is null");
-        return Stream.ofAll(Collections.fill(n, s));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of the given elements.
-     *
-     * @param <T>      Component type of the Stream.
-     * @param elements An Iterable of elements.
-     * @return A list containing the given elements in the same order.
-     */
     @SuppressWarnings("unchecked")
     static <T> Stream<T> ofAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (elements instanceof Stream) {
-            return (Stream<T>) elements;
-        } else {
-            return StreamFactory.create(elements.iterator());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a boolean array.
-     *
-     * @param array a boolean array
-     * @return A new Stream of Boolean values
-     */
     static Stream<Boolean> ofAll(boolean[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a byte array.
-     *
-     * @param array a byte array
-     * @return A new Stream of Byte values
-     */
     static Stream<Byte> ofAll(byte[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a char array.
-     *
-     * @param array a char array
-     * @return A new Stream of Character values
-     */
     static Stream<Character> ofAll(char[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a double array.
-     *
-     * @param array a double array
-     * @return A new Stream of Double values
-     */
     static Stream<Double> ofAll(double[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a float array.
-     *
-     * @param array a float array
-     * @return A new Stream of Float values
-     */
     static Stream<Float> ofAll(float[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of an int array.
-     *
-     * @param array an int array
-     * @return A new Stream of Integer values
-     */
     static Stream<Integer> ofAll(int[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a long array.
-     *
-     * @param array a long array
-     * @return A new Stream of Long values
-     */
     static Stream<Long> ofAll(long[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream based on the elements of a short array.
-     *
-     * @param array a short array
-     * @return A new Stream of Short values
-     */
     static Stream<Short> ofAll(short[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return Stream.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stream<Character> range(char from, char toExclusive) {
-        return Stream.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stream<Character> rangeBy(char from, char toExclusive, int step) {
-        return Stream.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stream<Double> rangeBy(double from, double toExclusive, double step) {
-        return Stream.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of int numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.range(0, 0)  // = Stream()
-     * Stream.range(2, 0)  // = Stream()
-     * Stream.range(-2, 2) // = Stream(-2, -1, 0, 1)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of int values as specified or {@code Nil} if {@code from >= toExclusive}
-     */
     static Stream<Integer> range(int from, int toExclusive) {
-        return Stream.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of int numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.rangeBy(1, 3, 1)  // = Stream(1, 2)
-     * Stream.rangeBy(1, 4, 2)  // = Stream(1, 3)
-     * Stream.rangeBy(4, 1, -2) // = Stream(4, 2)
-     * Stream.rangeBy(4, 1, 2)  // = Stream()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or {@code Nil} if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static Stream<Integer> rangeBy(int from, int toExclusive, int step) {
-        return Stream.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of long numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.range(0L, 0L)  // = Stream()
-     * Stream.range(2L, 0L)  // = Stream()
-     * Stream.range(-2L, 2L) // = Stream(-2L, -1L, 0L, 1L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of long values as specified or {@code Nil} if {@code from >= toExclusive}
-     */
     static Stream<Long> range(long from, long toExclusive) {
-        return Stream.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of long numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.rangeBy(1L, 3L, 1L)  // = Stream(1L, 2L)
-     * Stream.rangeBy(1L, 4L, 2L)  // = Stream(1L, 3L)
-     * Stream.rangeBy(4L, 1L, -2L) // = Stream(4L, 2L)
-     * Stream.rangeBy(4L, 1L, 2L)  // = Stream()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or {@code Nil} if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static Stream<Long> rangeBy(long from, long toExclusive, long step) {
-        return Stream.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stream<Character> rangeClosed(char from, char toInclusive) {
-        return Stream.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stream<Character> rangeClosedBy(char from, char toInclusive, int step) {
-        return Stream.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Stream<Double> rangeClosedBy(double from, double toInclusive, double step) {
-        return Stream.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of int numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.rangeClosed(0, 0)  // = Stream(0)
-     * Stream.rangeClosed(2, 0)  // = Stream()
-     * Stream.rangeClosed(-2, 2) // = Stream(-2, -1, 0, 1, 2)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of int values as specified or {@code Nil} if {@code from > toInclusive}
-     */
     static Stream<Integer> rangeClosed(int from, int toInclusive) {
-        return Stream.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of int numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.rangeClosedBy(1, 3, 1)  // = Stream(1, 2, 3)
-     * Stream.rangeClosedBy(1, 4, 2)  // = Stream(1, 3)
-     * Stream.rangeClosedBy(4, 1, -2) // = Stream(4, 2)
-     * Stream.rangeClosedBy(4, 1, 2)  // = Stream()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or {@code Nil} if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static Stream<Integer> rangeClosedBy(int from, int toInclusive, int step) {
-        return Stream.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of long numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.rangeClosed(0L, 0L)  // = Stream(0L)
-     * Stream.rangeClosed(2L, 0L)  // = Stream()
-     * Stream.rangeClosed(-2L, 2L) // = Stream(-2L, -1L, 0L, 1L, 2L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of long values as specified or {@code Nil} if {@code from > toInclusive}
-     */
     static Stream<Long> rangeClosed(long from, long toInclusive) {
-        return Stream.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Stream of long numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * Stream.rangeClosedBy(1L, 3L, 1L)  // = Stream(1L, 2L, 3L)
-     * Stream.rangeClosedBy(1L, 4L, 2L)  // = Stream(1L, 3L)
-     * Stream.rangeClosedBy(4L, 1L, -2L) // = Stream(4L, 2L)
-     * Stream.rangeClosedBy(4L, 1L, 2L)  // = Stream()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or {@code Nil} if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static Stream<Long> rangeClosedBy(long from, long toInclusive, long step) {
-        return Stream.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Repeats an element infinitely often.
-     *
-     * @param t   An element
-     * @param <T> Element type
-     * @return A new Stream containing infinite {@code t}'s.
-     */
     static <T> Stream<T> continually(T t) {
-        return Stream.ofAll(Iterator.continually(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> append(T element) {
-        return isEmpty() ? Stream.of(element) : new AppendElements<>(head(), Queue.of(element), this::tail);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> appendAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        return Stream.ofAll(isEmpty() ? elements : Iterator.concat(this, elements));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Appends itself to the end of stream with {@code mapper} function.
-     * <p>
-     * <strong>Example:</strong>
-     * <p>
-     * Well known Scala code for Fibonacci infinite sequence
-     * <pre>
-     * <code>
-     * val fibs:Stream[Int] = 0 #:: 1 #:: (fibs zip fibs.tail).map{ t =&gt; t._1 + t._2 }
-     * </code>
-     * </pre>
-     * can be transformed to
-     * <pre>
-     * <code>
-     * Stream.of(0, 1).appendSelf(self -&gt; self.zip(self.tail()).map(t -&gt; t._1 + t._2));
-     * </code>
-     * </pre>
-     *
-     * @param mapper an mapper
-     * @return a new Stream
-     */
     default Stream<T> appendSelf(Function<? super Stream<T>, ? extends Stream<T>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return isEmpty() ? this : new AppendSelf<>((Cons<T>) this, mapper).stream();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     default Stream<Stream<T>> combinations() {
-        return Stream.rangeClosed(0, length()).map(this::combinations).flatMap(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<Stream<T>> combinations(int k) {
-        return Combinations.apply(this, Math.max(k, 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Stream<T>> crossProduct(int power) {
-        return Collections.crossProduct(Stream.empty(), this, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Repeat the elements of this Stream infinitely.
-     * <p>
-     * Example:
-     * <pre>
-     * <code>
-     * // = 1, 2, 3, 1, 2, 3, 1, 2, 3, ...
-     * Stream.of(1, 2, 3).cycle();
-     * </code>
-     * </pre>
-     *
-     * @return A new Stream containing this elements cycled.
-     */
     default Stream<T> cycle() {
-        return isEmpty() ? this : appendSelf(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Repeat the elements of this Stream {@code count} times.
-     * <p>
-     * Example:
-     * <pre>
-     * <code>
-     * // = empty
-     * Stream.of(1, 2, 3).cycle(0);
-     *
-     * // = 1, 2, 3
-     * Stream.of(1, 2, 3).cycle(1);
-     *
-     * // = 1, 2, 3, 1, 2, 3, 1, 2, 3
-     * Stream.of(1, 2, 3).cycle(3);
-     * </code>
-     * </pre>
-     *
-     * @param count the number of cycles to be performed
-     * @return A new Stream containing this elements cycled {@code count} times.
-     */
     default Stream<T> cycle(int count) {
-        if (count <= 0 || isEmpty()) {
-            return empty();
-        } else {
-            final Stream<T> self = this;
-            return Stream.ofAll(new Iterator<T>() {
-                Stream<T> stream = self;
-                int i = count - 1;
-
-                @Override
-                public boolean hasNext() {
-                    return !stream.isEmpty() || i > 0;
-                }
-
-                @Override
-                public T next() {
-                    if (stream.isEmpty()) {
-                        i--;
-                        stream = self;
-                    }
-                    final T result = stream.head();
-                    stream = stream.tail();
-                    return result;
-                }
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> distinct() {
-        return distinctBy(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> distinctBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        final java.util.Set<T> seen = new java.util.TreeSet<>(comparator);
-        return filter(seen::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<T> distinctBy(Function<? super T, ? extends U> keyExtractor) {
-        final java.util.Set<U> seen = new java.util.HashSet<>();
-        return filter(t -> seen.add(keyExtractor.apply(t)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> drop(long n) {
-        Stream<T> stream = this;
-        while (n-- > 0 && !stream.isEmpty()) {
-            stream = stream.tail();
-        }
-        return stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> dropRight(long n) {
-        if (n <= 0) {
-            return this;
-        } else {
-            return DropRight.apply(take(n).toList(), List.empty(), drop(n));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> dropUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return dropWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> dropWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        Stream<T> stream = this;
-        while (!stream.isEmpty() && predicate.test(stream.head())) {
-            stream = stream.tail();
-        }
-        return stream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> filter(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        Stream<T> stream = this;
-        while (!stream.isEmpty() && !predicate.test(stream.head())) {
-            stream = stream.tail();
-        }
-        final Stream<T> finalStream = stream;
-        return stream.isEmpty() ? stream : cons(stream.head(), () -> finalStream.tail().filter(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<U> flatMap(Function<? super T, ? extends Iterable<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return isEmpty() ? Empty.instance() : Stream.ofAll(new Iterator<U>() {
-
-            final Iterator<? extends T> inputs = Stream.this.iterator();
-            java.util.Iterator<? extends U> current = java.util.Collections.emptyIterator();
-
-            @Override
-            public boolean hasNext() {
-                boolean currentHasNext;
-                while (!(currentHasNext = current.hasNext()) && inputs.hasNext()) {
-                    current = mapper.apply(inputs.next()).iterator();
-                }
-                return currentHasNext;
-            }
-
-            @Override
-            public U next() {
-                return current.next();
-            }
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default T get(int index) {
-        if (isEmpty()) {
-            throw new IndexOutOfBoundsException("get(" + index + ") on Nil");
-        }
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("get(" + index + ")");
-        }
-        Stream<T> stream = this;
-        for (int i = index - 1; i >= 0; i--) {
-            stream = stream.tail();
-            if (stream.isEmpty()) {
-                throw new IndexOutOfBoundsException(String.format("get(%s) on Stream of size %s", index, index - i));
-            }
-        }
-        return stream.head();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <C> Map<C, Stream<T>> groupBy(Function<? super T, ? extends C> classifier) {
-        return Collections.groupBy(this, classifier, Stream::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Stream<T>> grouped(long size) {
-        return sliding(size, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean hasDefiniteSize() {
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int indexOf(T element, int from) {
-        int index = 0;
-        for (Stream<T> stream = this; !stream.isEmpty(); stream = stream.tail(), index++) {
-            if (index >= from && Objects.equals(stream.head(), element)) {
-                return index;
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> init() {
-        if (isEmpty()) {
-            throw new UnsupportedOperationException("init of empty stream");
-        } else {
-            final Stream<T> tail = tail();
-            if (tail.isEmpty()) {
-                return Empty.instance();
-            } else {
-                return cons(head(), tail::init);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<Stream<T>> initOption() {
-        return isEmpty() ? Option.none() : Option.some(init());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> insert(int index, T element) {
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("insert(" + index + ", e)");
-        } else if (index == 0) {
-            return cons(element, () -> this);
-        } else if (isEmpty()) {
-            throw new IndexOutOfBoundsException("insert(" + index + ", e) on Nil");
-        } else {
-            return cons(head(), () -> tail().insert(index - 1, element));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default Stream<T> insertAll(int index, Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("insertAll(" + index + ", elements)");
-        } else if (index == 0) {
-            return isEmpty() ? Stream.ofAll(elements) : Stream.ofAll((Iterable<T>) elements).appendAll(this);
-        } else if (isEmpty()) {
-            throw new IndexOutOfBoundsException("insertAll(" + index + ", elements) on Nil");
-        } else {
-            return cons(head(), () -> tail().insertAll(index - 1, elements));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> intersperse(T element) {
-        if (isEmpty()) {
-            return this;
-        } else {
-            return cons(head(), () -> {
-                final Stream<T> tail = tail();
-                return tail.isEmpty() ? tail : cons(element, () -> tail.intersperse(element));
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean isTraversableAgain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int lastIndexOf(T element, int end) {
-        int result = -1, index = 0;
-        for (Stream<T> stream = this; index <= end && !stream.isEmpty(); stream = stream.tail(), index++) {
-            if (Objects.equals(stream.head(), element)) {
-                result = index;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int length() {
-        return foldLeft(0, (n, ignored) -> n + 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<U> map(Function<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isEmpty()) {
-            return Empty.instance();
-        } else {
-            return cons(mapper.apply(head()), () -> tail().map(mapper));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> padTo(int length, T element) {
-        if (length <= 0) {
-            return this;
-        } else if (isEmpty()) {
-            return Stream.ofAll(Iterator.continually(element).take(length));
-        } else {
-            return cons(head(), () -> tail().padTo(length - 1, element));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> patch(int from, Iterable<? extends T> that, int replaced) {
-        from = from < 0 ? 0 : from;
-        replaced = replaced < 0 ? 0 : replaced;
-        Stream<T> result = take(from).appendAll(that);
-        from += replaced;
-        result = result.appendAll(drop(from));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<Stream<T>, Stream<T>> partition(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return Tuple.of(filter(predicate), filter(predicate.negate()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> peek(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (isEmpty()) {
-            return this;
-        } else {
-            final T head = head();
-            action.accept(head);
-            return cons(head, () -> tail().peek(action));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<Stream<T>> permutations() {
-        if (isEmpty()) {
-            return Empty.instance();
-        } else {
-            final Stream<T> tail = tail();
-            if (tail.isEmpty()) {
-                return Stream.of(this);
-            } else {
-                final Stream<Stream<T>> zero = Empty.instance();
-                return distinct().foldLeft(zero, (xs, x) -> {
-                    final Function<Stream<T>, Stream<T>> prepend = l -> l.prepend(x);
-                    return xs.appendAll(remove(x).permutations().map(prepend));
-                });
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> prepend(T element) {
-        return cons(element, () -> this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default Stream<T> prependAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        return Stream.ofAll((Iterable<T>) elements).appendAll(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> remove(T element) {
-        if (isEmpty()) {
-            return this;
-        } else {
-            final T head = head();
-            return Objects.equals(head, element) ? tail() : cons(head, () -> tail().remove(element));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> removeFirst(Predicate<T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isEmpty()) {
-            return this;
-        } else {
-            final T head = head();
-            return predicate.test(head) ? tail() : cons(head, () -> tail().removeFirst(predicate));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> removeLast(Predicate<T> predicate) {
-        return isEmpty() ? this : reverse().removeFirst(predicate).reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> removeAt(int index) {
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("removeAt(" + index + ")");
-        } else if (index == 0) {
-            return tail();
-        } else if (isEmpty()) {
-            throw new IndexOutOfBoundsException("removeAt() on Nil");
-        } else {
-            return cons(head(), () -> tail().removeAt(index - 1));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> removeAll(T removed) {
-        return filter(e -> !Objects.equals(e, removed));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default Stream<T> removeAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final Stream<T> distinct = Stream.ofAll((Iterable<T>) elements).distinct();
-        return filter(e -> !distinct.contains(e));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> replace(T currentElement, T newElement) {
-        if (isEmpty()) {
-            return this;
-        } else {
-            final T head = head();
-            if (Objects.equals(head, currentElement)) {
-                return cons(newElement, this::tail);
-            } else {
-                return cons(head, () -> tail().replace(currentElement, newElement));
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> replaceAll(T currentElement, T newElement) {
-        if (isEmpty()) {
-            return this;
-        } else {
-            final T head = head();
-            final T newHead = Objects.equals(head, currentElement) ? newElement : head;
-            return cons(newHead, () -> tail().replaceAll(currentElement, newElement));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default Stream<T> retainAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty()) {
-            return this;
-        } else {
-            final Stream<T> retained = Stream.ofAll((Iterable<T>) elements).distinct();
-            return filter(retained::contains);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> reverse() {
-        return isEmpty() ? this : foldLeft(Stream.empty(), Stream::prepend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> scan(T zero, BiFunction<? super T, ? super T, ? extends T> operation) {
-        return scanLeft(zero, operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<U> scanLeft(U zero, BiFunction<? super U, ? super T, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        // lazily streams the elements of an iterator
-        return Stream.ofAll(iterator().scanLeft(zero, operation));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // not lazy!
     @Override
     default <U> Stream<U> scanRight(U zero, BiFunction<? super T, ? super U, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanRight(this, zero, operation, Stream.empty(), Stream::prepend, Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> slice(long beginIndex, long endIndex) {
-        if (beginIndex >= endIndex || isEmpty()) {
-            return empty();
-        } else {
-            final long lowerBound = Math.max(beginIndex, 0);
-            if (lowerBound == 0) {
-                return cons(head(), () -> tail().slice(0, endIndex - 1));
-            } else {
-                return tail().slice(lowerBound - 1, endIndex - 1);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Stream<T>> sliding(long size) {
-        return sliding(size, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Stream<T>> sliding(long size, long step) {
-        return iterator().sliding(size, step).map(Stream::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> sorted() {
-        return isEmpty() ? this : toJavaStream().sorted().collect(Stream.collector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> sorted(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        return isEmpty() ? this : toJavaStream().sorted(comparator).collect(Stream.collector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U extends Comparable<? super U>> Stream<T> sortBy(Function<? super T, ? extends U> mapper) {
-        return sortBy(U::compareTo, mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<T> sortBy(Comparator<? super U> comparator, Function<? super T, ? extends U> mapper) {
-        final Function<? super T, ? extends U> domain = Function1.of(mapper::apply).memoized();
-        return toJavaStream()
-                .sorted((e1, e2) -> comparator.compare(domain.apply(e1), domain.apply(e2)))
-                .collect(collector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<Stream<T>, Stream<T>> span(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return Tuple.of(takeWhile(predicate), dropWhile(predicate));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<Stream<T>, Stream<T>> splitAt(long n) {
-        return Tuple.of(take(n), drop(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<Stream<T>, Stream<T>> splitAt(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return Tuple.of(takeWhile(predicate.negate()), dropWhile(predicate.negate()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<Stream<T>, Stream<T>> splitAtInclusive(Predicate<? super T> predicate) {
-        final Tuple2<Stream<T>, Stream<T>> split = splitAt(predicate);
-        if (split._2.isEmpty()) {
-            return split;
-        } else {
-            return Tuple.of(split._1.append(split._2.head()), split._2.tail());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Spliterator<T> spliterator() {
-        // the focus of the Stream API is on random-access collections of *known size*
-        return Spliterators.spliterator(iterator(), length(), Spliterator.ORDERED | Spliterator.IMMUTABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default String stringPrefix() {
-        return "Stream";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> subSequence(int beginIndex) {
-        if (beginIndex < 0) {
-            throw new IndexOutOfBoundsException("subSequence(" + beginIndex + ")");
-        }
-        Stream<T> result = this;
-        for (int i = 0; i < beginIndex; i++, result = result.tail()) {
-            if (result.isEmpty()) {
-                throw new IndexOutOfBoundsException(
-                        String.format("subSequence(%s) on Stream of size %s", beginIndex, i));
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> subSequence(int beginIndex, int endIndex) {
-        if (beginIndex < 0 || beginIndex > endIndex) {
-            throw new IndexOutOfBoundsException(String.format("subSequence(%s, %s)", beginIndex, endIndex));
-        }
-        if (beginIndex == endIndex) {
-            return Empty.instance();
-        } else if (isEmpty()) {
-            throw new IndexOutOfBoundsException("subSequence of Nil");
-        } else if (beginIndex == 0) {
-            return cons(head(), () -> tail().subSequence(0, endIndex - 1));
-        } else {
-            return tail().subSequence(beginIndex - 1, endIndex - 1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -1266,186 +588,78 @@ public interface Stream<T> extends Kind1<Stream<?>, T>, LinearSeq<T> {
 
     @Override
     default Option<Stream<T>> tailOption() {
-        return isEmpty() ? Option.none() : Option.some(tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> take(long n) {
-        if (n < 1 || isEmpty()) {
-            return Empty.instance();
-        } else if (n == 1) {
-            return cons(head(), Stream::empty);
-        } else {
-            return cons(head(), () -> tail().take(n - 1));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> takeRight(long n) {
-        Stream<T> right = this;
-        Stream<T> remaining = drop(n);
-        while (!remaining.isEmpty()) {
-            right = right.tail();
-            remaining = remaining.tail();
-        }
-        return right;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> takeUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return takeWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> takeWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isEmpty()) {
-            return Empty.instance();
-        } else {
-            final T head = head();
-            if (predicate.test(head)) {
-                return cons(head, () -> tail().takeWhile(predicate));
-            } else {
-                return Empty.instance();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Transforms this {@code Stream}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     default <U> U transform(Function<? super Stream<T>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<U> unit(Iterable<? extends U> iterable) {
-        return Stream.ofAll(iterable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default <T1, T2> Tuple2<Stream<T1>, Stream<T2>> unzip(
-            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        final Stream<Tuple2<? extends T1, ? extends T2>> stream = map(unzipper);
-        final Stream<T1> stream1 = stream.map(t -> t._1);
-        final Stream<T2> stream2 = stream.map(t -> t._2);
-        return Tuple.of(stream1, stream2);
+    default <T1, T2> Tuple2<Stream<T1>, Stream<T2>> unzip(Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default <T1, T2, T3> Tuple3<Stream<T1>, Stream<T2>, Stream<T3>> unzip3(
-            Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        final Stream<Tuple3<? extends T1, ? extends T2, ? extends T3>> stream = map(unzipper);
-        final Stream<T1> stream1 = stream.map(t -> t._1);
-        final Stream<T2> stream2 = stream.map(t -> t._2);
-        final Stream<T3> stream3 = stream.map(t -> t._3);
-        return Tuple.of(stream1, stream2, stream3);
+    default <T1, T2, T3> Tuple3<Stream<T1>, Stream<T2>, Stream<T3>> unzip3(Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<T> update(int index, T element) {
-        if (isEmpty()) {
-            throw new IndexOutOfBoundsException("update(" + index + ", e) on Nil");
-        }
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("update(" + index + ", e)");
-        }
-        Stream<T> preceding = Empty.instance();
-        Stream<T> tail = this;
-        for (int i = index; i > 0; i--, tail = tail.tail()) {
-            if (tail.isEmpty()) {
-                throw new IndexOutOfBoundsException("update at " + index);
-            }
-            preceding = preceding.prepend(tail.head());
-        }
-        if (tail.isEmpty()) {
-            throw new IndexOutOfBoundsException("update at " + index);
-        }
-        // skip the current head element because it is replaced
-        return preceding.reverse().appendAll(tail.tail().prepend(element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<Tuple2<T, U>> zip(Iterable<? extends U> iterable) {
-        Objects.requireNonNull(iterable, "iterable is null");
-        return Stream.ofAll(iterator().zip(iterable));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Stream<Tuple2<T, U>> zipAll(Iterable<? extends U> iterable, T thisElem, U thatElem) {
-        Objects.requireNonNull(iterable, "iterable is null");
-        return Stream.ofAll(iterator().zipAll(iterable, thisElem, thatElem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Stream<Tuple2<T, Long>> zipWithIndex() {
-        return Stream.ofAll(iterator().zipWithIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extends (continues) this {@code Stream} with a constantly repeated value.
-     *
-     * @param next value with which the stream should be extended
-     * @return new {@code Stream} composed from this stream extended with a Stream of provided value
-     */
     default Stream<T> extend(T next) {
-        return Stream.ofAll(this.appendAll(Stream.continually(next)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extends (continues) this {@code Stream} with values provided by a {@code Supplier}
-     *
-     * @param nextSupplier a supplier which will provide values for extending a stream
-     * @return new {@code Stream} composed from this stream extended with values provided by the supplier
-     */
     default Stream<T> extend(Supplier<? extends T> nextSupplier) {
-        Objects.requireNonNull(nextSupplier, "nextSupplier is null");
-        return Stream.ofAll(appendAll(Stream.continually(nextSupplier)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Extends (continues) this {@code Stream} with a Stream of values created by applying
-     * consecutively provided {@code Function} to the last element of the original Stream.
-     *
-     * @param nextFunction a function which calculates the next value basing on the previous value
-     * @return new {@code Stream} composed from this stream extended with values calculated by the provided function
-     */
     default Stream<T> extend(Function<? super T, ? extends T> nextFunction) {
-        Objects.requireNonNull(nextFunction, "nextFunction is null");
-        if (isEmpty()) {
-            return this;
-        } else {
-            final Stream<T> that = this;
-            return Stream.ofAll(new AbstractIterator<T>() {
-
-                Stream<T> stream = that;
-                T last = null;
-
-                @Override
-                protected T getNext() {
-                    if (stream.isEmpty()) {
-                        stream = Stream.iterate(nextFunction.apply(last), nextFunction);
-                    }
-                    last = stream.head();
-                    stream = stream.tail();
-                    return last;
-                }
-
-                @Override
-                public boolean hasNext() {
-                    return true;
-                }
-            });
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1466,50 +680,44 @@ public interface Stream<T> extends Kind1<Stream<?>, T>, LinearSeq<T> {
         private Empty() {
         }
 
-        /**
-         * Returns the singleton empty Stream instance.
-         *
-         * @param <T> Component type of the Stream
-         * @return The empty Stream
-         */
         @SuppressWarnings("unchecked")
         public static <T> Empty<T> instance() {
-            return (Empty<T>) INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public T head() {
-            throw new NoSuchElementException("head of empty stream");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<T> iterator() {
-            return Iterator.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Stream<T> tail() {
-            throw new UnsupportedOperationException("tail of empty stream");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            return o == this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return stringPrefix() + "()";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1534,6 +742,7 @@ public interface Stream<T> extends Kind1<Stream<?>, T>, LinearSeq<T> {
         private static final long serialVersionUID = 1L;
 
         final T head;
+
         final Lazy<Stream<T>> tail;
 
         Cons(T head, Supplier<Stream<T>> tail) {
@@ -1544,63 +753,32 @@ public interface Stream<T> extends Kind1<Stream<?>, T>, LinearSeq<T> {
 
         @Override
         public T head() {
-            return head;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<T> iterator() {
-            return new StreamIterator<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (o == this) {
-                return true;
-            } else if (o instanceof Stream) {
-                Stream<?> stream1 = this;
-                Stream<?> stream2 = (Stream<?>) o;
-                while (!stream1.isEmpty() && !stream2.isEmpty()) {
-                    final boolean isEqual = Objects.equals(stream1.head(), stream2.head());
-                    if (!isEqual) {
-                        return false;
-                    }
-                    stream1 = stream1.tail();
-                    stream2 = stream2.tail();
-                }
-                return stream1.isEmpty() && stream2.isEmpty();
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Collections.hash(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            final StringBuilder builder = new StringBuilder(stringPrefix()).append("(");
-            Stream<T> stream = this;
-            while (stream != null && !stream.isEmpty()) {
-                final Cons<T> cons = (Cons<T>) stream;
-                builder.append(cons.head);
-                if (cons.tail.isEvaluated()) {
-                    stream = stream.tail();
-                    if (!stream.isEmpty()) {
-                        builder.append(", ");
-                    }
-                } else {
-                    builder.append(", ?");
-                    stream = null;
-                }
-            }
-            return builder.append(")").toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }
@@ -1617,7 +795,7 @@ interface StreamModule {
 
         @Override
         public Stream<T> tail() {
-            return tail.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Object writeReplace() {
@@ -1642,29 +820,17 @@ interface StreamModule {
 
         @Override
         public Stream<T> append(T element) {
-            return new AppendElements<>(head, queue.append(element), tail);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Stream<T> appendAll(Iterable<? extends T> elements) {
-            Objects.requireNonNull(queue, "elements is null");
-            return isEmpty() ? Stream.ofAll(queue) : new AppendElements<>(head, queue.appendAll(elements), tail);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Stream<T> tail() {
-            final Stream<T> t = tail.get();
-            if (t.isEmpty()) {
-                return Stream.ofAll(queue);
-            } else {
-                if (t instanceof ConsImpl) {
-                    final ConsImpl<T> c = (ConsImpl<T>) t;
-                    return new AppendElements<>(c.head(), queue, c.tail);
-                } else {
-                    final AppendElements<T> a = (AppendElements<T>) t;
-                    return new AppendElements<>(a.head(), a.queue.appendAll(queue), a.tail);
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private Object writeReplace() {
@@ -1771,20 +937,14 @@ interface StreamModule {
         }
 
         Cons<T> stream() {
-            return self;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     interface Combinations {
 
         static <T> Stream<Stream<T>> apply(Stream<T> elements, int k) {
-            if (k == 0) {
-                return Stream.of(Stream.empty());
-            } else {
-                return elements.zipWithIndex().flatMap(
-                        t -> apply(elements.drop(t._2 + 1), (k - 1)).map((Stream<T> c) -> c.prepend(t._1))
-                );
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1792,21 +952,14 @@ interface StreamModule {
 
         // works with infinite streams by buffering elements
         static <T> Stream<T> apply(List<T> front, List<T> rear, Stream<T> remaining) {
-            if (remaining.isEmpty()) {
-                return remaining;
-            } else if (front.isEmpty()) {
-                return apply(rear.reverse(), List.empty(), remaining);
-            } else {
-                return Stream.cons(front.head(),
-                        () -> apply(front.tail(), rear.prepend(remaining.head()), remaining.tail()));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     interface StreamFactory {
 
         static <T> Stream<T> create(java.util.Iterator<? extends T> iterator) {
-            return iterator.hasNext() ? Stream.cons(iterator.next(), () -> create(iterator)) : Empty.instance();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1820,15 +973,12 @@ interface StreamModule {
 
         @Override
         public boolean hasNext() {
-            return !current.get().isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public T getNext() {
-            final Stream<T> stream = current.get();
-            // DEV-NOTE: we make the stream even more lazy because the next head must not be evaluated on hasNext()
-            current = stream::tail;
-            return stream.head();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

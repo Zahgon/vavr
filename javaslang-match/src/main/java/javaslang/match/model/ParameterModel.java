@@ -18,6 +18,7 @@ import javax.lang.model.util.Elements;
 public class ParameterModel {
 
     private final Elements elementUtils;
+
     private final VariableElement variableElement;
 
     public ParameterModel(Elements elementUtils, VariableElement variableElement) {
@@ -26,21 +27,21 @@ public class ParameterModel {
     }
 
     public ClassModel getType() {
-        return new ClassModel(elementUtils, (DeclaredType) variableElement.asType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        return (o == this) || (o instanceof ParameterModel && toString().equals(o.toString()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return toString().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return variableElement.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

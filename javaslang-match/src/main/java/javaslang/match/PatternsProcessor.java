@@ -10,7 +10,6 @@ import javaslang.match.annotation.Unapply;
 import javaslang.match.generator.Generator;
 import javaslang.match.model.ClassModel;
 import javaslang.match.model.MethodModel;
-
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.Filer;
 import javax.annotation.processing.Messager;
@@ -25,7 +24,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import static java.util.stream.Collectors.toList;
 
 /**
@@ -46,38 +44,17 @@ public class PatternsProcessor extends AbstractProcessor {
 
     @Override
     public Set<String> getSupportedAnnotationTypes() {
-        // we do not use @SupportedAnnotationTypes in order to be type-safe
-        return Collections.singleton(Patterns.class.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SourceVersion getSupportedSourceVersion() {
-        // intended to be used with Java 8+
-        return SourceVersion.latestSupported();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Gathers annotated elements, transforms elements to a generator model and generates the model to code.
-     *
-     * @param annotations the annotation types requested to be processed
-     * @param roundEnv    environment for information about the current and prior round
-     * @return whether or not the set of annotation types are claimed by this processor
-     */
     @Override
     public boolean process(Set<? extends TypeElement> annotations, RoundEnvironment roundEnv) {
-        if (!annotations.isEmpty()) {
-            final Set<TypeElement> typeElements = roundEnv.getElementsAnnotatedWith(Patterns.class).stream()
-                    .filter(element -> element instanceof TypeElement)
-                    .map(element -> (TypeElement) element)
-                    .collect(Collectors.toSet());
-            if (!typeElements.isEmpty()) {
-                final Set<ClassModel> classModels = transform(typeElements);
-                if (!classModels.isEmpty()) {
-                    generate(classModels);
-                }
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // Verify correct usage of annotations @Patterns and @Unapply
@@ -87,9 +64,7 @@ public class PatternsProcessor extends AbstractProcessor {
         final Messager messager = processingEnv.getMessager();
         for (TypeElement typeElement : typeElements) {
             final ClassModel classModel = ClassModel.of(elementUtils, typeElement);
-            final List<MethodModel> methodModels = classModel.getMethods().stream()
-                    .filter(method -> method.isAnnotatedWith(Unapply.class))
-                    .collect(toList());
+            final List<MethodModel> methodModels = classModel.getMethods().stream().filter(method -> method.isAnnotatedWith(Unapply.class)).collect(toList());
             if (methodModels.isEmpty()) {
                 messager.printMessage(Diagnostic.Kind.WARNING, "No @Unapply methods found.", classModel.typeElement());
             } else {
@@ -119,8 +94,6 @@ public class PatternsProcessor extends AbstractProcessor {
 
     private String deriveClassName(ClassModel classModel) {
         final String name = classModel.getClassName();
-        return ("$".equals(name) ? "" : name.endsWith(".$") ? name.substring(0, name.length() - 2) : name)
-                .replaceAll("\\.", "_")
-                + Patterns.class.getSimpleName();
+        return ("$".equals(name) ? "" : name.endsWith(".$") ? name.substring(0, name.length() - 2) : name).replaceAll("\\.", "_") + Patterns.class.getSimpleName();
     }
 }

@@ -8,7 +8,6 @@ package javaslang.collection;
 import javaslang.API;
 import javaslang.Tuple2;
 import javaslang.control.Option;
-
 import java.util.Comparator;
 import java.util.NoSuchElementException;
 import java.util.function.BiFunction;
@@ -28,21 +27,9 @@ public interface SortedMap<K, V> extends Map<K, V> {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Narrows a widened {@code SortedMap<? extends K, ? extends V>} to {@code SortedMap<K, V>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     * <p>
-     * CAUTION: If {@code K} is narrowed, the underlying {@code Comparator} might fail!
-     *
-     * @param sortedMap A {@code SortedMap}.
-     * @param <K>       Key type
-     * @param <V>       Value type
-     * @return the given {@code sortedMap} instance as narrowed type {@code SortedMap<K, V>}.
-     */
     @SuppressWarnings("unchecked")
     static <K, V> SortedMap<K, V> narrow(SortedMap<? extends K, ? extends V> sortedMap) {
-        return (SortedMap<K, V>) sortedMap;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -57,8 +44,7 @@ public interface SortedMap<K, V> extends Map<K, V> {
      * @return a new {@code SortedMap}
      * @throws NullPointerException if {@code keyMapper} or {@code valueMapper} is null
      */
-    <K2, V2> SortedMap<K2, V2> bimap(Comparator<? super K2> keyComparator,
-                                     Function<? super K, ? extends K2> keyMapper, Function<? super V, ? extends V2> valueMapper);
+    <K2, V2> SortedMap<K2, V2> bimap(Comparator<? super K2> keyComparator, Function<? super K, ? extends K2> keyMapper, Function<? super V, ? extends V2> valueMapper);
 
     /**
      * Same as {@link #flatMap(BiFunction)} but using a specific comparator for values of the codomain of the given
@@ -93,7 +79,6 @@ public interface SortedMap<K, V> extends Map<K, V> {
     <K2, V2> SortedMap<K2, V2> map(Comparator<? super K2> keyComparator, BiFunction<? super K, ? super V, Tuple2<K2, V2>> mapper);
 
     // -- Adjusted return types of Map methods
-
     @Override
     <K2, V2> SortedMap<K2, V2> bimap(Function<? super K, ? extends K2> keyMapper, Function<? super V, ? extends V2> valueMapper);
 
@@ -141,7 +126,7 @@ public interface SortedMap<K, V> extends Map<K, V> {
 
     @Override
     default Tuple2<K, V> last() {
-        return max().getOrElseThrow(() -> new NoSuchElementException("last on empty SortedMap"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -215,5 +200,4 @@ public interface SortedMap<K, V> extends Map<K, V> {
 
     @Override
     java.util.SortedMap<K, V> toJavaMap();
-
 }

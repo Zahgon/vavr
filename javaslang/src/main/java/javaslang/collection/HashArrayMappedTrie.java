@@ -9,11 +9,9 @@ import javaslang.Tuple;
 import javaslang.Tuple2;
 import javaslang.collection.HashArrayMappedTrieModule.EmptyNode;
 import javaslang.control.Option;
-
 import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Objects;
-
 import static javaslang.collection.HashArrayMappedTrieModule.Action.PUT;
 import static javaslang.collection.HashArrayMappedTrieModule.Action.REMOVE;
 
@@ -26,7 +24,7 @@ import static javaslang.collection.HashArrayMappedTrieModule.Action.REMOVE;
 interface HashArrayMappedTrie<K, V> extends Iterable<Tuple2<K, V>> {
 
     static <K, V> HashArrayMappedTrie<K, V> empty() {
-        return EmptyNode.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     boolean isEmpty();
@@ -50,6 +48,7 @@ interface HashArrayMappedTrie<K, V> extends Iterable<Tuple2<K, V>> {
 interface HashArrayMappedTrieModule {
 
     enum Action {
+
         PUT, REMOVE
     }
 
@@ -59,10 +58,13 @@ interface HashArrayMappedTrieModule {
         private final static int MAX_LEVELS = Integer.SIZE / AbstractNode.SIZE + 2;
 
         private final int total;
+
         private final Object[] nodes = new Object[MAX_LEVELS];
+
         private final int[] indexes = new int[MAX_LEVELS];
 
         private int level;
+
         private int ptr = 0;
 
         LeafNodeIterator(AbstractNode<K, V> root) {
@@ -72,25 +74,13 @@ interface HashArrayMappedTrieModule {
 
         @Override
         public boolean hasNext() {
-            return ptr < total;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         protected LeafNode<K, V> getNext() {
-            Object node = nodes[level];
-            while (!(node instanceof LeafNode)) {
-                node = findNextLeaf();
-            }
-            ptr++;
-            if (node instanceof LeafList) {
-                LeafList<K, V> leaf = (LeafList<K, V>) node;
-                nodes[level] = leaf.tail;
-                return leaf;
-            } else {
-                nodes[level] = EmptyNode.instance();
-                return (LeafSingleton<K, V>) node;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
@@ -144,54 +134,45 @@ interface HashArrayMappedTrieModule {
     abstract class AbstractNode<K, V> implements HashArrayMappedTrie<K, V> {
 
         static final int SIZE = 5;
+
         static final int BUCKET_SIZE = 1 << SIZE;
+
         static final int MAX_INDEX_NODE = BUCKET_SIZE / 2;
+
         static final int MIN_ARRAY_NODE = BUCKET_SIZE / 4;
 
         private static final int M1 = 0x55555555;
+
         private static final int M2 = 0x33333333;
+
         private static final int M4 = 0x0f0f0f0f;
 
         static int bitCount(int x) {
-            x = x - ((x >> 1) & M1);
-            x = (x & M2) + ((x >> 2) & M2);
-            x = (x + (x >> 4)) & M4;
-            x = x + (x >> 8);
-            x = x + (x >> 16);
-            return x & 0x7f;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static int hashFragment(int shift, int hash) {
-            return (hash >>> shift) & (BUCKET_SIZE - 1);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static int toBitmap(int hash) {
-            return 1 << hash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static int fromBitmap(int bitmap, int bit) {
-            return bitCount(bitmap & (bit - 1));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static Object[] update(Object[] arr, int index, Object newElement) {
-            Object[] newArr = Arrays.copyOf(arr, arr.length);
-            newArr[index] = newElement;
-            return newArr;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static Object[] remove(Object[] arr, int index) {
-            Object[] newArr = new Object[arr.length - 1];
-            System.arraycopy(arr, 0, newArr, 0, index);
-            System.arraycopy(arr, index + 1, newArr, index, arr.length - index - 1);
-            return newArr;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static Object[] insert(Object[] arr, int index, Object newElem) {
-            Object[] newArr = new Object[arr.length + 1];
-            System.arraycopy(arr, 0, newArr, 0, index);
-            newArr[index] = newElem;
-            System.arraycopy(arr, index, newArr, index + 1, arr.length - index);
-            return newArr;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         abstract Option<V> lookup(int shift, int keyHashCode, K key);
@@ -199,62 +180,43 @@ interface HashArrayMappedTrieModule {
         abstract AbstractNode<K, V> modify(int shift, int keyHashCode, K key, V value, Action action);
 
         Iterator<LeafNode<K, V>> nodes() {
-            return new LeafNodeIterator<>(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<Tuple2<K, V>> iterator() {
-            return nodes().map(node -> Tuple.of(node.key(), node.value()));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<K> keysIterator() {
-            return nodes().map(LeafNode::key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Option<V> get(K key) {
-            return lookup(0, Objects.hashCode(key), key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean containsKey(K key) {
-            return get(key).isDefined();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public HashArrayMappedTrie<K, V> put(K key, V value) {
-            return modify(0, Objects.hashCode(key), key, value, PUT);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public HashArrayMappedTrie<K, V> remove(K key) {
-            return modify(0, Objects.hashCode(key), key, null, REMOVE);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         public final boolean equals(Object o) {
-            if (o == this) {
-                return true;
-            } else if (o instanceof HashArrayMappedTrie) {
-                final HashArrayMappedTrie<Object, ?> that = (HashArrayMappedTrie<Object, ?>) o;
-                if (this.size() == that.size()) {
-                    final java.util.Iterator<Tuple2<K, V>> it = iterator();
-                    while (it.hasNext()) {
-                        Tuple2<K, V> thisEntry = it.next();
-                        Option<?> thatValue = that.get(thisEntry._1);
-                        if (!thatValue.isDefined() || !thatValue.get().equals(thisEntry._2)) {
-                            return false;
-                        }
-                    }
-                    return true;
-                } else {
-                    return false;
-                }
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
@@ -262,7 +224,7 @@ interface HashArrayMappedTrieModule {
 
         @Override
         public final String toString() {
-            return iterator().map(t -> t._1 + " -> " + t._2).mkString("HashArrayMappedTrie(", ", ", ")");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -283,37 +245,37 @@ interface HashArrayMappedTrieModule {
 
         @SuppressWarnings("unchecked")
         static <K, V> EmptyNode<K, V> instance() {
-            return (EmptyNode<K, V>) INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         Option<V> lookup(int shift, int keyHashCode, K key) {
-            return Option.none();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         AbstractNode<K, V> modify(int shift, int keyHashCode, K key, V value, Action action) {
-            return (action == REMOVE) ? this : new LeafSingleton<>(keyHashCode, key, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<LeafNode<K, V>> nodes() {
-            return Iterator.empty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -342,26 +304,12 @@ interface HashArrayMappedTrieModule {
         abstract int hash();
 
         static <K, V> AbstractNode<K, V> mergeLeaves(int shift, LeafNode<K, V> leaf1, LeafSingleton<K, V> leaf2) {
-            final int h1 = leaf1.hash();
-            final int h2 = leaf2.hash();
-            if (h1 == h2) {
-                return new LeafList<>(h1, leaf2.key(), leaf2.value(), leaf1);
-            }
-            final int subH1 = hashFragment(shift, h1);
-            final int subH2 = hashFragment(shift, h2);
-            final int newBitmap = toBitmap(subH1) | toBitmap(subH2);
-            if (subH1 == subH2) {
-                AbstractNode<K, V> newLeaves = mergeLeaves(shift + SIZE, leaf1, leaf2);
-                return new IndexedNode<>(newBitmap, newLeaves.size(), new Object[] { newLeaves });
-            } else {
-                return new IndexedNode<>(newBitmap, leaf1.size() + leaf2.size(),
-                        subH1 < subH2 ? new Object[] { leaf1, leaf2 } : new Object[] { leaf2, leaf1 });
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -376,7 +324,9 @@ interface HashArrayMappedTrieModule {
         private static final long serialVersionUID = 1L;
 
         private final int hash;
+
         private final K key;
+
         private final V value;
 
         LeafSingleton(int hash, K key, V value) {
@@ -387,50 +337,42 @@ interface HashArrayMappedTrieModule {
 
         @Override
         Option<V> lookup(int shift, int keyHashCode, K key) {
-            if (keyHashCode == hash && Objects.equals(key, this.key)) {
-                return Option.some(value);
-            } else {
-                return Option.none();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         AbstractNode<K, V> modify(int shift, int keyHashCode, K key, V value, Action action) {
-            if (keyHashCode == hash && Objects.equals(key, this.key)) {
-                return (action == REMOVE) ? EmptyNode.instance() : new LeafSingleton<>(hash, key, value);
-            } else {
-                return (action == REMOVE) ? this : mergeLeaves(shift, this, new LeafSingleton<>(keyHashCode, key, value));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<LeafNode<K, V>> nodes() {
-            return Iterator.of(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(hash, value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         int hash() {
-            return hash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         K key() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         V value() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -445,9 +387,13 @@ interface HashArrayMappedTrieModule {
         private static final long serialVersionUID = 1L;
 
         private final int hash;
+
         private final K key;
+
         private final V value;
+
         private final int size;
+
         private final LeafNode<K, V> tail;
 
         LeafList(int hash, K key, V value, LeafNode<K, V> tail) {
@@ -460,34 +406,22 @@ interface HashArrayMappedTrieModule {
 
         @Override
         Option<V> lookup(int shift, int keyHashCode, K key) {
-            if (hash != keyHashCode) {
-                return Option.none();
-            }
-            return iterator().find(t -> Objects.equals(t._1, key)).map(t -> t._2);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         AbstractNode<K, V> modify(int shift, int keyHashCode, K key, V value, Action action) {
-            if (keyHashCode == hash) {
-                AbstractNode<K, V> filtered = removeElement(key);
-                if (action == REMOVE) {
-                    return filtered;
-                } else {
-                    return new LeafList<>(hash, key, value, (LeafNode<K, V>) filtered);
-                }
-            } else {
-                return (action == REMOVE) ? this : mergeLeaves(shift, this, new LeafSingleton<>(keyHashCode, key, value));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private static <K, V> AbstractNode<K, V> mergeNodes(LeafNode<K, V> leaf1, LeafNode<K, V> leaf2) {
-            if(leaf2 == null) {
+            if (leaf2 == null) {
                 return leaf1;
             }
-            if(leaf1 instanceof LeafSingleton) {
+            if (leaf1 instanceof LeafSingleton) {
                 return new LeafList<>(leaf1.hash(), leaf1.key(), leaf1.value(), leaf2);
             }
-            if(leaf2 instanceof LeafSingleton) {
+            if (leaf2 instanceof LeafSingleton) {
                 return new LeafList<>(leaf2.hash(), leaf2.key(), leaf2.value(), leaf1);
             }
             LeafNode<K, V> result = leaf1;
@@ -520,56 +454,32 @@ interface HashArrayMappedTrieModule {
 
         @Override
         public int size() {
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Iterator<LeafNode<K, V>> nodes() {
-            return new AbstractIterator<LeafNode<K, V>>() {
-                LeafNode<K, V> node = LeafList.this;
-
-                @Override
-                public boolean hasNext() {
-                    return node != null;
-                }
-
-                @Override
-                public LeafNode<K, V> getNext() {
-                    LeafNode<K, V> result = node;
-                    if (node instanceof LeafSingleton) {
-                        node = null;
-                    } else {
-                        node = ((LeafList<K, V>) node).tail;
-                    }
-                    return result;
-                }
-            };
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            Iterator<LeafNode<K, V>> it = nodes();
-            int hashCode = 0;
-            while (it.hasNext()) {
-                final LeafNode<K, V> node = it.next();
-                hashCode += Objects.hash(node.key(), node.value());
-            }
-            return hashCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         int hash() {
-            return hash;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         K key() {
-            return key;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         V value() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -584,7 +494,9 @@ interface HashArrayMappedTrieModule {
         private static final long serialVersionUID = 1L;
 
         private final int bitmap;
+
         private final int size;
+
         private final Object[] subNodes;
 
         IndexedNode(int bitmap, int size, Object[] subNodes) {
@@ -596,51 +508,13 @@ interface HashArrayMappedTrieModule {
         @SuppressWarnings("unchecked")
         @Override
         Option<V> lookup(int shift, int keyHashCode, K key) {
-            int frag = hashFragment(shift, keyHashCode);
-            int bit = toBitmap(frag);
-            if ((bitmap & bit) != 0) {
-                AbstractNode<K, V> n = (AbstractNode<K, V>) subNodes[fromBitmap(bitmap, bit)];
-                return n.lookup(shift + SIZE, keyHashCode, key);
-            } else {
-                return Option.none();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         AbstractNode<K, V> modify(int shift, int keyHashCode, K key, V value, Action action) {
-            final int frag = hashFragment(shift, keyHashCode);
-            final int bit = toBitmap(frag);
-            final int index = fromBitmap(bitmap, bit);
-            final int mask = bitmap;
-            final boolean exists = (mask & bit) != 0;
-            final AbstractNode<K, V> atIndx = exists ? (AbstractNode<K, V>) subNodes[index] : null;
-            AbstractNode<K, V> child = exists ? atIndx.modify(shift + SIZE, keyHashCode, key, value, action)
-                    : EmptyNode.<K, V> instance().modify(shift + SIZE, keyHashCode, key, value, action);
-            boolean removed = exists && child.isEmpty();
-            boolean added = !exists && !child.isEmpty();
-            int newBitmap = removed ? mask & ~bit : added ? mask | bit : mask;
-            if (newBitmap == 0) {
-                return EmptyNode.instance();
-            } else if (removed) {
-                if (subNodes.length <= 2 && subNodes[index ^ 1] instanceof LeafNode) {
-                    return (AbstractNode<K, V>) subNodes[index ^ 1]; // collapse
-                } else {
-                    return new IndexedNode<>(newBitmap, size - atIndx.size(), remove(subNodes, index));
-                }
-            } else if (added) {
-                if (subNodes.length >= MAX_INDEX_NODE) {
-                    return expand(frag, child, mask, subNodes);
-                } else {
-                    return new IndexedNode<>(newBitmap, size + child.size(), insert(subNodes, index, child));
-                }
-            } else {
-                if (!exists) {
-                    return this;
-                } else {
-                    return new IndexedNode<>(newBitmap, size - atIndx.size() + child.size(), update(subNodes, index, child));
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private ArrayNode<K, V> expand(int frag, AbstractNode<K, V> child, int mask, Object[] subNodes) {
@@ -665,17 +539,17 @@ interface HashArrayMappedTrieModule {
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(subNodes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -690,7 +564,9 @@ interface HashArrayMappedTrieModule {
         private static final long serialVersionUID = 1L;
 
         private final Object[] subNodes;
+
         private final int count;
+
         private final int size;
 
         ArrayNode(int count, int size, Object[] subNodes) {
@@ -702,28 +578,13 @@ interface HashArrayMappedTrieModule {
         @SuppressWarnings("unchecked")
         @Override
         Option<V> lookup(int shift, int keyHashCode, K key) {
-            int frag = hashFragment(shift, keyHashCode);
-            AbstractNode<K, V> child = (AbstractNode<K, V>) subNodes[frag];
-            return child.lookup(shift + SIZE, keyHashCode, key);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
         @Override
         AbstractNode<K, V> modify(int shift, int keyHashCode, K key, V value, Action action) {
-            int frag = hashFragment(shift, keyHashCode);
-            AbstractNode<K, V> child = (AbstractNode<K, V>) subNodes[frag];
-            AbstractNode<K, V> newChild = child.modify(shift + SIZE, keyHashCode, key, value, action);
-            if (child.isEmpty() && !newChild.isEmpty()) {
-                return new ArrayNode<>(count + 1, size + newChild.size(), update(subNodes, frag, newChild));
-            } else if (!child.isEmpty() && newChild.isEmpty()) {
-                if (count - 1 <= MIN_ARRAY_NODE) {
-                    return pack(frag, subNodes);
-                } else {
-                    return new ArrayNode<>(count - 1, size - child.size(), update(subNodes, frag, EmptyNode.instance()));
-                }
-            } else {
-                return new ArrayNode<>(count, size - child.size() + newChild.size(), update(subNodes, frag, newChild));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @SuppressWarnings("unchecked")
@@ -745,17 +606,17 @@ interface HashArrayMappedTrieModule {
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return size;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(subNodes);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -10,7 +10,6 @@ import javaslang.Tuple;
 import javaslang.Tuple2;
 import javaslang.Tuple3;
 import javaslang.control.Option;
-
 import java.io.Serializable;
 import java.util.Comparator;
 import java.util.Objects;
@@ -96,31 +95,14 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
 
     long serialVersionUID = 1L;
 
-    /**
-     * Narrows a widened {@code Seq<? extends T>} to {@code Seq<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param seq A {@code Seq}.
-     * @param <T> Component type of the {@code Seq}.
-     * @return the given {@code seq} instance as narrowed type {@code Seq<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Seq<T> narrow(Seq<? extends T> seq) {
-        return (Seq<T>) seq;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * A {@code Seq} is a partial function which returns the element at the specified index by calling
-     * {@linkplain #get(int)}.
-     *
-     * @param index an index
-     * @return the element at the given index
-     * @throws IndexOutOfBoundsException if this is empty, index &lt; 0 or index &gt;= length()
-     */
     @Override
     default T apply(Integer index) {
-        return get(index);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -170,35 +152,12 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     Seq<? extends Seq<T>> combinations(int k);
 
-    /**
-     * Tests whether this sequence contains a given sequence as a slice.
-     * <p>
-     * Note: may not terminate for infinite-sized collections.
-     *
-     * @param that the sequence to test
-     * @return true if this sequence contains a slice with the same elements as that, otherwise false.
-     * @throws NullPointerException if {@code that} is null.
-     */
     default boolean containsSlice(Iterable<? extends T> that) {
-        Objects.requireNonNull(that, "that is null");
-        return indexOfSlice(that) >= 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Calculates the cross product (, i.e. square) of {@code this x this}.
-     * <p>
-     * Example:
-     * <pre>
-     * <code>
-     * // = List of Tuples (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)
-     * List.of(1, 2, 3).crossProduct();
-     * </code>
-     * </pre>
-     *
-     * @return a new Iterator containing the square of {@code this}
-     */
     default Iterator<Tuple2<T, T>> crossProduct() {
-        return crossProduct(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -217,46 +176,12 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     Iterator<? extends Seq<T>> crossProduct(int power);
 
-    /**
-     * Calculates the cross product {@code this x that}.
-     * <p>
-     * Example:
-     * <pre>
-     * <code>
-     * // = List of Tuples (1, 'a'), (1, 'b'), (2, 'a'), (2, 'b'), (3, 'a'), (3, 'b')
-     * List.of(1, 2, 3).crossProduct(List.of('a', 'b');
-     * </code>
-     * </pre>
-     *
-     * @param that Another iterable
-     * @param <U>  Component type
-     * @return a new Iterator containing the cross product {@code this x that}
-     * @throws NullPointerException if that is null
-     */
     default <U> Iterator<Tuple2<T, U>> crossProduct(Iterable<? extends U> that) {
-        Objects.requireNonNull(that, "that is null");
-        final Stream<U> other = Stream.ofAll(that);
-        return Iterator.ofAll(this).flatMap(a -> other.map((Function<U, Tuple2<T, U>>) b -> Tuple.of(a, b)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Tests whether this sequence ends with the given sequence.
-     * <p>
-     * Note: If the both the receiver object this and the argument that are infinite sequences this method may not terminate.
-     *
-     * @param that the sequence to test
-     * @return true if this sequence has that as a suffix, false otherwise..
-     */
     default boolean endsWith(Seq<? extends T> that) {
-        Objects.requireNonNull(that, "that is null");
-        Iterator<T> i = this.iterator().drop(length() - that.length());
-        Iterator<? extends T> j = that.iterator();
-        while (i.hasNext() && j.hasNext()) {
-            if (!Objects.equals(i.next(), j.next())) {
-                return false;
-            }
-        }
-        return !j.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -268,14 +193,8 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     T get(int index);
 
-    /**
-     * Returns the index of the first occurrence of the given element or -1 if this does not contain the given element.
-     *
-     * @param element an element
-     * @return the index of the first occurrence of the given element
-     */
     default int indexOf(T element) {
-        return indexOf(element, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -288,64 +207,16 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     int indexOf(T element, int from);
 
-    /**
-     * Finds first index where this sequence contains a given sequence as a slice.
-     * <p>
-     * Note: may not terminate for infinite-sized collections.
-     *
-     * @param that the sequence to test
-     * @return the first index such that the elements of this sequence starting at this index match
-     * the elements of sequence that, or -1 of no such slice exists.
-     * @throws NullPointerException if {@code that} is null.
-     */
     default int indexOfSlice(Iterable<? extends T> that) {
-        Objects.requireNonNull(that, "that is null");
-        return indexOfSlice(that, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds first index after or at a start index where this sequence contains a given sequence as a slice.
-     * <p>
-     * Note: may not terminate for infinite-sized collections.
-     *
-     * @param that the sequence to test
-     * @param from the start index
-     * @return the first index &gt;= from such that the elements of this sequence starting at this index match
-     * the elements of sequence that, or -1 of no such slice exists.
-     * @throws NullPointerException if {@code that} is null.
-     */
     default int indexOfSlice(Iterable<? extends T> that, int from) {
-        Objects.requireNonNull(that, "that is null");
-        class Util {
-            int indexOfSlice(Seq<T> t, Seq<T> slice, int from) {
-                if (t.isEmpty()) {
-                    return from == 0 && slice.isEmpty() ? 0 : -1;
-                }
-                if (from <= 0 && checkPrefix(t, slice)) {
-                    return 0;
-                }
-                int idx = indexOfSlice(t.tail(), slice, from - 1);
-                return idx >= 0 ? idx + 1 : -1;
-            }
-
-            private boolean checkPrefix(Seq<T> t, Seq<T> prefix) {
-                return prefix.isEmpty() ||
-                        (!t.isEmpty() && Objects.equals(t.head(), prefix.head()) && checkPrefix(t.tail(), prefix.tail()));
-            }
-        }
-
-        return new Util().indexOfSlice(this, unit(that), from);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds index of first element satisfying some predicate.
-     *
-     * @param p the predicate used to test elements.
-     * @return the index of the first element of this Seq that satisfies the given
-     * {@code predicate}, or {@code -1}, if none exists.
-     */
     default int indexWhere(Predicate<? super T> p) {
-        return indexWhere(p, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -387,37 +258,16 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     Seq<T> intersperse(T element);
 
-    /**
-     * Returns an iterator of this elements starting at the given index.
-     * The result is equivalent to {@code this.subSequence(index).iterator()}.
-     *
-     * @param index an index
-     * @return a new Iterator, starting with the element at the given index or the empty Iterator, if index = length()
-     * @throws IndexOutOfBoundsException if index &lt; 0 or index &gt; length()
-     */
     default Iterator<T> iterator(int index) {
-        return subSequence(index).iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the index of the last occurrence of the given element or -1 if this does not contain the given element.
-     *
-     * @param element an element
-     * @return the index of the last occurrence of the given element
-     */
     default int lastIndexOf(T element) {
-        return lastIndexOf(element, Integer.MAX_VALUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Finds index of last element satisfying some predicate.
-     *
-     * @param predicate the predicate used to test elements.
-     * @return the index of the last element of this Seq that satisfies the given {@code predicate}, or {@code -1},
-     * if none exists.
-     */
     default int lastIndexWhere(Predicate<? super T> predicate) {
-        return lastIndexWhere(predicate, length() - 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -441,19 +291,8 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     int lastIndexOf(T element, int end);
 
-    /**
-     * Finds last index where this sequence contains a given sequence as a slice.
-     * <p>
-     * Note: will not terminate for infinite-sized collections.
-     *
-     * @param that the sequence to test
-     * @return the last index such that the elements of this sequence starting a this index match the elements
-     * of sequence that, or -1 of no such slice exists.
-     * @throws NullPointerException if {@code that} is null.
-     */
     default int lastIndexOfSlice(Iterable<? extends T> that) {
-        Objects.requireNonNull(that, "that is null");
-        return lastIndexOfSlice(that, Integer.MAX_VALUE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -510,17 +349,8 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     Seq<? extends Seq<T>> permutations();
 
-    /**
-     * Returns the length of the longest prefix whose elements all satisfy some predicate.
-     *
-     * Note: may not terminate for infinite-sized collections.
-     *
-     * @param predicate the predicate used to test elements.
-     * @return the length of the longest prefix of this general sequence such that every
-     * element of the segment satisfies the predicate p.
-     */
     default int prefixLength(Predicate<? super T> predicate) {
-        return segmentLength(predicate, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -705,36 +535,12 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
      */
     Tuple2<? extends Seq<T>, ? extends Seq<T>> splitAtInclusive(Predicate<? super T> predicate);
 
-    /**
-     * Tests whether this list starts with the given sequence.
-     *
-     * @param that the sequence to test
-     * @return true if that is empty or that is prefix of this collection, false otherwise.
-     */
     default boolean startsWith(Iterable<? extends T> that) {
-        return startsWith(that, 0);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Tests whether this list contains the given sequence at a given index.
-     * <p>
-     * Note: If the both the receiver object this and the argument that are infinite sequences this method may not terminate.
-     *
-     * @param that   the sequence to test
-     * @param offset the index where the sequence is searched.
-     * @return true if that is empty or that is prefix of this collection starting from the given offset, false otherwise.
-     */
     default boolean startsWith(Iterable<? extends T> that, int offset) {
-        Objects.requireNonNull(that, "that is null");
-        if (offset < 0) return false;
-        Iterator<T> i = this.iterator().drop(offset);
-        java.util.Iterator<? extends T> j = that.iterator();
-        while (i.hasNext() && j.hasNext()) {
-            if (!Objects.equals(i.next(), j.next())) {
-                return false;
-            }
-        }
-        return !j.hasNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -835,7 +641,6 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
     int search(T element, Comparator<? super T> comparator);
 
     // -- Adjusted return types of Traversable methods
-
     @Override
     Seq<T> distinct();
 
@@ -865,8 +670,7 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
 
     @Override
     default <U> U foldRight(U zero, BiFunction<? super T, ? super U, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return reverse().foldLeft(zero, (xs, x) -> f.apply(x, xs));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -949,5 +753,4 @@ public interface Seq<T> extends Traversable<T>, Function1<Integer, T>, Serializa
 
     @Override
     Seq<Tuple2<T, Long>> zipWithIndex();
-
 }

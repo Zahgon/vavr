@@ -29,13 +29,7 @@ public class MatchError extends NoSuchElementException {
         this.obj = obj;
     }
 
-    /**
-     * Returns the object which could not be matched.
-     *
-     * @return An Object.
-     */
     public Object getObject() {
-        return obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

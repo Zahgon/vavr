@@ -7,7 +7,6 @@ package javaslang.collection;
 
 import javaslang.*;
 import javaslang.control.Option;
-
 import java.io.*;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -37,864 +36,430 @@ public final class LinkedHashSet<T> implements Kind1<LinkedHashSet<?>, T>, Set<T
 
     @SuppressWarnings("unchecked")
     public static <T> LinkedHashSet<T> empty() {
-        return (LinkedHashSet<T>) EMPTY;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static <T> LinkedHashSet<T> wrap(LinkedHashMap<T, Object> map) {
-        return new LinkedHashSet<>(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a {@link Collector} which may be used in conjunction with
-     * {@link java.util.stream.Stream#collect(Collector)} to obtain a {@link LinkedHashSet}.
-     *
-     * @param <T> Component type of the LinkedHashSet.
-     * @return A javaslang.collection.LinkedHashSet Collector.
-     */
     public static <T> Collector<T, ArrayList<T>, LinkedHashSet<T>> collector() {
-        final Supplier<ArrayList<T>> supplier = ArrayList::new;
-        final BiConsumer<ArrayList<T>, T> accumulator = ArrayList::add;
-        final BinaryOperator<ArrayList<T>> combiner = (left, right) -> {
-            left.addAll(right);
-            return left;
-        };
-        final Function<ArrayList<T>, LinkedHashSet<T>> finisher = LinkedHashSet::ofAll;
-        return Collector.of(supplier, accumulator, combiner, finisher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Narrows a widened {@code LinkedHashSet<? extends T>} to {@code LinkedHashSet<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param linkedHashSet A {@code LinkedHashSet}.
-     * @param <T>           Component type of the {@code linkedHashSet}.
-     * @return the given {@code linkedHashSet} instance as narrowed type {@code LinkedHashSet<T>}.
-     */
     @SuppressWarnings("unchecked")
     public static <T> LinkedHashSet<T> narrow(LinkedHashSet<? extends T> linkedHashSet) {
-        return (LinkedHashSet<T>) linkedHashSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a singleton {@code LinkedHashSet}, i.e. a {@code LinkedHashSet} of one element.
-     *
-     * @param element An element.
-     * @param <T>     The component type
-     * @return A new LinkedHashSet instance containing the given element
-     */
     public static <T> LinkedHashSet<T> of(T element) {
-        return LinkedHashSet.<T> empty().add(element);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of the given elements.
-     *
-     * <pre><code>LinkedHashSet.of(1, 2, 3, 4)</code></pre>
-     *
-     * @param <T>      Component type of the LinkedHashSet.
-     * @param elements Zero or more elements.
-     * @return A set containing the given elements.
-     * @throws NullPointerException if {@code elements} is null
-     */
     @SafeVarargs
     public static <T> LinkedHashSet<T> of(T... elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        LinkedHashMap<T, Object> map = LinkedHashMap.empty();
-        for (T element : elements) {
-            map = map.put(element, element);
-        }
-        return map.isEmpty() ? LinkedHashSet.empty() : new LinkedHashSet<>(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a LinkedHashSet containing {@code n} values of a given Function {@code f}
-     * over a range of integer values from 0 to {@code n - 1}.
-     *
-     * @param <T> Component type of the LinkedHashSet
-     * @param n   The number of elements in the LinkedHashSet
-     * @param f   The Function computing element values
-     * @return A LinkedHashSet consisting of elements {@code f(0),f(1), ..., f(n - 1)}
-     * @throws NullPointerException if {@code f} is null
-     */
     public static <T> LinkedHashSet<T> tabulate(int n, Function<? super Integer, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        return Collections.tabulate(n, f, LinkedHashSet.empty(), LinkedHashSet::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a LinkedHashSet containing {@code n} values supplied by a given Supplier {@code s}.
-     *
-     * @param <T> Component type of the LinkedHashSet
-     * @param n   The number of elements in the LinkedHashSet
-     * @param s   The Supplier computing element values
-     * @return A LinkedHashSet of size {@code n}, where each element contains the result supplied by {@code s}.
-     * @throws NullPointerException if {@code s} is null
-     */
     public static <T> LinkedHashSet<T> fill(int n, Supplier<? extends T> s) {
-        Objects.requireNonNull(s, "s is null");
-        return Collections.fill(n, s, LinkedHashSet.empty(), LinkedHashSet::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of the given elements.
-     *
-     * @param elements Set elements
-     * @param <T>      The value type
-     * @return A new LinkedHashSet containing the given entries
-     */
     @SuppressWarnings("unchecked")
     public static <T> LinkedHashSet<T> ofAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (elements instanceof LinkedHashSet) {
-            return (LinkedHashSet<T>) elements;
-        } else {
-            final LinkedHashMap<T, Object> mao = addAll(LinkedHashMap.empty(), elements);
-            return mao.isEmpty() ? empty() : new LinkedHashSet<>(mao);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a boolean array.
-     *
-     * @param array a boolean array
-     * @return A new LinkedHashSet of Boolean values
-     */
     public static LinkedHashSet<Boolean> ofAll(boolean[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a byte array.
-     *
-     * @param array a byte array
-     * @return A new LinkedHashSet of Byte values
-     */
     public static LinkedHashSet<Byte> ofAll(byte[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a char array.
-     *
-     * @param array a char array
-     * @return A new LinkedHashSet of Character values
-     */
     public static LinkedHashSet<Character> ofAll(char[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a double array.
-     *
-     * @param array a double array
-     * @return A new LinkedHashSet of Double values
-     */
     public static LinkedHashSet<Double> ofAll(double[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a float array.
-     *
-     * @param array a float array
-     * @return A new LinkedHashSet of Float values
-     */
     public static LinkedHashSet<Float> ofAll(float[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of an int array.
-     *
-     * @param array an int array
-     * @return A new LinkedHashSet of Integer values
-     */
     public static LinkedHashSet<Integer> ofAll(int[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a long array.
-     *
-     * @param array a long array
-     * @return A new LinkedHashSet of Long values
-     */
     public static LinkedHashSet<Long> ofAll(long[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet based on the elements of a short array.
-     *
-     * @param array a short array
-     * @return A new LinkedHashSet of Short values
-     */
     public static LinkedHashSet<Short> ofAll(short[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return LinkedHashSet.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of int numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.range(0, 0)  // = LinkedHashSet()
-     * LinkedHashSet.range(2, 0)  // = LinkedHashSet()
-     * LinkedHashSet.range(-2, 2) // = LinkedHashSet(-2, -1, 0, 1)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of int values as specified or the empty range if {@code from >= toExclusive}
-     */
     public static LinkedHashSet<Integer> range(int from, int toExclusive) {
-        return LinkedHashSet.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LinkedHashSet<Character> range(char from, char toExclusive) {
-        return LinkedHashSet.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of int numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.rangeBy(1, 3, 1)  // = LinkedHashSet(1, 2)
-     * LinkedHashSet.rangeBy(1, 4, 2)  // = LinkedHashSet(1, 3)
-     * LinkedHashSet.rangeBy(4, 1, -2) // = LinkedHashSet(4, 2)
-     * LinkedHashSet.rangeBy(4, 1, 2)  // = LinkedHashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or the empty range if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static LinkedHashSet<Integer> rangeBy(int from, int toExclusive, int step) {
-        return LinkedHashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LinkedHashSet<Character> rangeBy(char from, char toExclusive, int step) {
-        return LinkedHashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LinkedHashSet<Double> rangeBy(double from, double toExclusive, double step) {
-        return LinkedHashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of long numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.range(0L, 0L)  // = LinkedHashSet()
-     * LinkedHashSet.range(2L, 0L)  // = LinkedHashSet()
-     * LinkedHashSet.range(-2L, 2L) // = LinkedHashSet(-2L, -1L, 0L, 1L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of long values as specified or the empty range if {@code from >= toExclusive}
-     */
     public static LinkedHashSet<Long> range(long from, long toExclusive) {
-        return LinkedHashSet.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of long numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.rangeBy(1L, 3L, 1L)  // = LinkedHashSet(1L, 2L)
-     * LinkedHashSet.rangeBy(1L, 4L, 2L)  // = LinkedHashSet(1L, 3L)
-     * LinkedHashSet.rangeBy(4L, 1L, -2L) // = LinkedHashSet(4L, 2L)
-     * LinkedHashSet.rangeBy(4L, 1L, 2L)  // = LinkedHashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or the empty range if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static LinkedHashSet<Long> rangeBy(long from, long toExclusive, long step) {
-        return LinkedHashSet.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of int numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.rangeClosed(0, 0)  // = LinkedHashSet(0)
-     * LinkedHashSet.rangeClosed(2, 0)  // = LinkedHashSet()
-     * LinkedHashSet.rangeClosed(-2, 2) // = LinkedHashSet(-2, -1, 0, 1, 2)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of int values as specified or the empty range if {@code from > toInclusive}
-     */
     public static LinkedHashSet<Integer> rangeClosed(int from, int toInclusive) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LinkedHashSet<Character> rangeClosed(char from, char toInclusive) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of int numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.rangeClosedBy(1, 3, 1)  // = LinkedHashSet(1, 2, 3)
-     * LinkedHashSet.rangeClosedBy(1, 4, 2)  // = LinkedHashSet(1, 3)
-     * LinkedHashSet.rangeClosedBy(4, 1, -2) // = LinkedHashSet(4, 2)
-     * LinkedHashSet.rangeClosedBy(4, 1, 2)  // = LinkedHashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or the empty range if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static LinkedHashSet<Integer> rangeClosedBy(int from, int toInclusive, int step) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LinkedHashSet<Character> rangeClosedBy(char from, char toInclusive, int step) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public static LinkedHashSet<Double> rangeClosedBy(double from, double toInclusive, double step) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of long numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.rangeClosed(0L, 0L)  // = LinkedHashSet(0L)
-     * LinkedHashSet.rangeClosed(2L, 0L)  // = LinkedHashSet()
-     * LinkedHashSet.rangeClosed(-2L, 2L) // = LinkedHashSet(-2L, -1L, 0L, 1L, 2L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of long values as specified or the empty range if {@code from > toInclusive}
-     */
     public static LinkedHashSet<Long> rangeClosed(long from, long toInclusive) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a LinkedHashSet of long numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * LinkedHashSet.rangeClosedBy(1L, 3L, 1L)  // = LinkedHashSet(1L, 2L, 3L)
-     * LinkedHashSet.rangeClosedBy(1L, 4L, 2L)  // = LinkedHashSet(1L, 3L)
-     * LinkedHashSet.rangeClosedBy(4L, 1L, -2L) // = LinkedHashSet(4L, 2L)
-     * LinkedHashSet.rangeClosedBy(4L, 1L, 2L)  // = LinkedHashSet()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or the empty range if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     public static LinkedHashSet<Long> rangeClosedBy(long from, long toInclusive, long step) {
-        return LinkedHashSet.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> add(T element) {
-        return contains(element) ? this : new LinkedHashSet<>(map.put(element, element));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> addAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final LinkedHashMap<T, Object> that = addAll(map, elements);
-        if (that.size() == map.size()) {
-            return this;
-        } else {
-            return new LinkedHashSet<>(that);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean contains(T element) {
-        return map.get(element).isDefined();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> diff(Set<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty() || elements.isEmpty()) {
-            return this;
-        } else {
-            return removeAll(elements);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> distinct() {
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> distinctBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        return LinkedHashSet.ofAll(iterator().distinctBy(comparator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<T> distinctBy(Function<? super T, ? extends U> keyExtractor) {
-        Objects.requireNonNull(keyExtractor, "keyExtractor is null");
-        return LinkedHashSet.ofAll(iterator().distinctBy(keyExtractor));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> drop(long n) {
-        if (n <= 0) {
-            return this;
-        } else {
-            return LinkedHashSet.ofAll(iterator().drop(n));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> dropRight(long n) {
-        if (n <= 0) {
-            return this;
-        } else {
-            return LinkedHashSet.ofAll(iterator().dropRight(n));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> dropUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return dropWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> dropWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final LinkedHashSet<T> dropped = LinkedHashSet.ofAll(iterator().dropWhile(predicate));
-        return dropped.length() == length() ? this : dropped;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> filter(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final LinkedHashSet<T> filtered = LinkedHashSet.ofAll(iterator().filter(predicate));
-        return filtered.length() == length() ? this : filtered;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<U> flatMap(Function<? super T, ? extends Iterable<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isEmpty()) {
-            return empty();
-        } else {
-            final LinkedHashMap<U, Object> that = foldLeft(LinkedHashMap.empty(),
-                    (tree, t) -> addAll(tree, mapper.apply(t)));
-            return new LinkedHashSet<>(that);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> U foldRight(U zero, BiFunction<? super T, ? super U, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return iterator().foldRight(zero, f);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <C> Map<C, LinkedHashSet<T>> groupBy(Function<? super T, ? extends C> classifier) {
-        return foldLeft(HashMap.empty(), (map, t) -> {
-            final C key = classifier.apply(t);
-            final LinkedHashSet<T> values = map.get(key).map(ts -> ts.add(t)).getOrElse(LinkedHashSet.of(t));
-            return map.put(key, values);
-        });
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<LinkedHashSet<T>> grouped(long size) {
-        return sliding(size, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean hasDefiniteSize() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public T head() {
-        if (map.isEmpty()) {
-            throw new NoSuchElementException("head of empty set");
-        }
-        return iterator().next();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<T> headOption() {
-        return iterator().headOption();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> init() {
-        if (map.isEmpty()) {
-            throw new UnsupportedOperationException("tail of empty set");
-        } else {
-            return new LinkedHashSet<>(map.init());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<LinkedHashSet<T>> initOption() {
-        return isEmpty() ? Option.none() : Option.some(init());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> intersect(Set<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty() || elements.isEmpty()) {
-            return empty();
-        } else {
-            return retainAll(elements);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isEmpty() {
-        return map.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isTraversableAgain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<T> iterator() {
-        return map.iterator().map(t -> t._1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int length() {
-        return map.size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<U> map(Function<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isEmpty()) {
-            return empty();
-        } else {
-            final LinkedHashMap<U, Object> that = foldLeft(LinkedHashMap.empty(), (tree, t) -> {
-                final U u = mapper.apply(t);
-                return tree.put(u, u);
-            });
-            return new LinkedHashSet<>(that);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String mkString(CharSequence prefix, CharSequence delimiter, CharSequence suffix) {
-        return iterator().mkString(prefix, delimiter, suffix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuple2<LinkedHashSet<T>, LinkedHashSet<T>> partition(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final Tuple2<Iterator<T>, Iterator<T>> p = iterator().partition(predicate);
-        return Tuple.of(LinkedHashSet.ofAll(p._1), LinkedHashSet.ofAll(p._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> peek(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (!isEmpty()) {
-            action.accept(iterator().head());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> remove(T element) {
-        final LinkedHashMap<T, Object> newMap = map.remove(element);
-        return (newMap == map) ? this : new LinkedHashSet<>(newMap);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> removeAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        LinkedHashMap<T, Object> that = map;
-        for (T element : elements) {
-            that = that.remove(element);
-        }
-        return (that == map) ? this : new LinkedHashSet<>(that);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> replace(T currentElement, T newElement) {
-        if (!Objects.equals(currentElement, newElement) && contains(currentElement)) {
-            final Tuple2<T, Object> currentPair = Tuple.of(currentElement, currentElement);
-            final Tuple2<T, Object> newPair = Tuple.of(newElement, newElement);
-            final LinkedHashMap<T, Object> newMap = map.replace(currentPair, newPair);
-            return new LinkedHashSet<>(newMap);
-        } else {
-            return this;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> replaceAll(T currentElement, T newElement) {
-        return replace(currentElement, newElement);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> retainAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final LinkedHashMap<T, Object> kept = addAll(LinkedHashMap.empty(), elements);
-        LinkedHashMap<T, Object> that = LinkedHashMap.empty();
-        for (T element : this) {
-            if (kept.containsKey(element)) {
-                that = that.put(element, element);
-            }
-        }
-        return that.isEmpty() ? empty() : that.size() == size() ? this : new LinkedHashSet<>(that);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> scan(T zero, BiFunction<? super T, ? super T, ? extends T> operation) {
-        return scanLeft(zero, operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<U> scanLeft(U zero, BiFunction<? super U, ? super T, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanLeft(this, zero, operation, new java.util.ArrayList<>(), (c, u) -> {
-            c.add(u);
-            return c;
-        }, LinkedHashSet::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<U> scanRight(U zero, BiFunction<? super T, ? super U, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanRight(this, zero, operation, List.empty(), List::prepend, LinkedHashSet::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<LinkedHashSet<T>> sliding(long size) {
-        return sliding(size, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<LinkedHashSet<T>> sliding(long size, long step) {
-        return iterator().sliding(size, step).map(LinkedHashSet::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Tuple2<LinkedHashSet<T>, LinkedHashSet<T>> span(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final Tuple2<Iterator<T>, Iterator<T>> t = iterator().span(predicate);
-        return Tuple.of(LinkedHashSet.ofAll(t._1), LinkedHashSet.ofAll(t._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> tail() {
-        if (map.isEmpty()) {
-            throw new UnsupportedOperationException("tail of empty set");
-        }
-        return remove(head());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Option<LinkedHashSet<T>> tailOption() {
-        return isEmpty() ? Option.none() : Option.some(tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> take(long n) {
-        if (map.size() <= n) {
-            return this;
-        }
-        return LinkedHashSet.ofAll(() -> iterator().take(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> takeRight(long n) {
-        if (map.size() <= n) {
-            return this;
-        }
-        return LinkedHashSet.ofAll(() -> iterator().takeRight(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> takeUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return takeWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<T> takeWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        LinkedHashSet<T> taken = LinkedHashSet.ofAll(iterator().takeWhile(predicate));
-        return taken.length() == length() ? this : taken;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Transforms this {@code LinkedHashSet}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     public <U> U transform(Function<? super LinkedHashSet<T>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public java.util.LinkedHashSet<T> toJavaSet() {
-        return toJavaSet(java.util.LinkedHashSet::new);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public LinkedHashSet<T> union(Set<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (isEmpty()) {
-            if (elements instanceof LinkedHashSet) {
-                return (LinkedHashSet<T>) elements;
-            } else {
-                return LinkedHashSet.ofAll(elements);
-            }
-        } else if (elements.isEmpty()) {
-            return this;
-        } else {
-            final LinkedHashMap<T, Object> that = addAll(map, elements);
-            if (that.size() == map.size()) {
-                return this;
-            } else {
-                return new LinkedHashSet<>(that);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T1, T2> Tuple2<LinkedHashSet<T1>, LinkedHashSet<T2>> unzip(
-            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        Tuple2<Iterator<T1>, Iterator<T2>> t = iterator().unzip(unzipper);
-        return Tuple.of(LinkedHashSet.ofAll(t._1), LinkedHashSet.ofAll(t._2));
+    public <T1, T2> Tuple2<LinkedHashSet<T1>, LinkedHashSet<T2>> unzip(Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    public <T1, T2, T3> Tuple3<LinkedHashSet<T1>, LinkedHashSet<T2>, LinkedHashSet<T3>> unzip3(
-            Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        Tuple3<Iterator<T1>, Iterator<T2>, Iterator<T3>> t = iterator().unzip3(unzipper);
-        return Tuple.of(LinkedHashSet.ofAll(t._1), LinkedHashSet.ofAll(t._2), LinkedHashSet.ofAll(t._3));
+    public <T1, T2, T3> Tuple3<LinkedHashSet<T1>, LinkedHashSet<T2>, LinkedHashSet<T3>> unzip3(Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<Tuple2<T, U>> zip(Iterable<? extends U> that) {
-        Objects.requireNonNull(that, "that is null");
-        return LinkedHashSet.ofAll(iterator().zip(that));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public <U> LinkedHashSet<Tuple2<T, U>> zipAll(Iterable<? extends U> that, T thisElem, U thatElem) {
-        Objects.requireNonNull(that, "that is null");
-        return LinkedHashSet.ofAll(iterator().zipAll(that, thisElem, thatElem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LinkedHashSet<Tuple2<T, Long>> zipWithIndex() {
-        return LinkedHashSet.ofAll(iterator().zipWithIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- Object
-
     @Override
     public int hashCode() {
-        return map.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     public boolean equals(Object o) {
-        if (o == this) {
-            return true;
-        } else if (o instanceof LinkedHashSet) {
-            final LinkedHashSet<?> that = (LinkedHashSet<?>) o;
-            return this.map.equals(that.map);
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String stringPrefix() {
-        return "LinkedHashSet";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return mkString(stringPrefix() + "(", ", ", ")");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    private static <T> LinkedHashMap<T, Object> addAll(LinkedHashMap<T, Object> initial,
-            Iterable<? extends T> additional) {
+    private static <T> LinkedHashMap<T, Object> addAll(LinkedHashMap<T, Object> initial, Iterable<? extends T> additional) {
         LinkedHashMap<T, Object> that = initial;
         for (T t : additional) {
             that = that.put(t, t);
@@ -903,7 +468,6 @@ public final class LinkedHashSet<T> implements Kind1<LinkedHashSet<?>, T>, Set<T
     }
 
     // -- Serialization
-
     /**
      * {@code writeReplace} method for the serialization proxy pattern.
      * <p>

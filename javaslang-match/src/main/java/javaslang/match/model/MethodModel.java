@@ -11,7 +11,6 @@ import javax.lang.model.type.DeclaredType;
 import javax.lang.model.util.Elements;
 import java.lang.annotation.Annotation;
 import java.util.List;
-
 import static java.util.stream.Collectors.toList;
 
 /**
@@ -23,6 +22,7 @@ import static java.util.stream.Collectors.toList;
 public class MethodModel {
 
     private final Elements elementUtils;
+
     private final ExecutableElement executableElement;
 
     public MethodModel(Elements elementUtils, ExecutableElement executableElement) {
@@ -31,47 +31,41 @@ public class MethodModel {
     }
 
     public ExecutableElement getExecutableElement() {
-        return executableElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getName() {
-        return executableElement.getSimpleName().toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ParameterModel getParameter(int index) {
-        final List<? extends VariableElement> parameters = executableElement.getParameters();
-        if (index < 0 || index > parameters.size()) {
-            throw new ArrayIndexOutOfBoundsException(index);
-        }
-        return new ParameterModel(elementUtils, parameters.get(index));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ClassModel getReturnType() {
-        return new ClassModel(elementUtils, (DeclaredType) executableElement.getReturnType());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<TypeParameterModel> getTypeParameters() {
-        return executableElement.getTypeParameters().stream()
-                .map(typeParam -> new TypeParameterModel(elementUtils, typeParam.asType()))
-                .collect(toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public <A extends Annotation> boolean isAnnotatedWith(Class<A> annotationType) {
-        return executableElement.getAnnotationsByType(annotationType).length > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object o) {
-        return (o == this) || (o instanceof MethodModel && toString().equals(o.toString()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        return toString().hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toString() {
-        return executableElement.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

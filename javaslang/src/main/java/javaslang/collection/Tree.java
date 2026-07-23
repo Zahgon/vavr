@@ -13,12 +13,10 @@ import javaslang.collection.Tree.Empty;
 import javaslang.collection.Tree.Node;
 import javaslang.collection.TreeModule.*;
 import javaslang.control.Option;
-
 import java.io.*;
 import java.util.*;
 import java.util.function.*;
 import java.util.stream.Collector;
-
 import static javaslang.collection.Tree.Order.PRE_ORDER;
 
 /**
@@ -32,152 +30,50 @@ public interface Tree<T> extends Traversable<T>, Serializable {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Returns a {@link java.util.stream.Collector} which may be used in conjunction with
-     * {@link java.util.stream.Stream#collect(java.util.stream.Collector)} to obtain a {@link javaslang.collection.Tree}.
-     *
-     * @param <T> Component type of the Tree.
-     * @return A javaslang.collection.Tree Collector.
-     */
     static <T> Collector<T, ArrayList<T>, Tree<T>> collector() {
-        final Supplier<ArrayList<T>> supplier = ArrayList::new;
-        final BiConsumer<ArrayList<T>, T> accumulator = ArrayList::add;
-        final BinaryOperator<ArrayList<T>> combiner = (left, right) -> {
-            left.addAll(right);
-            return left;
-        };
-        final Function<ArrayList<T>, Tree<T>> finisher = Tree::ofAll;
-        return Collector.of(supplier, accumulator, combiner, finisher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the singleton empty tree.
-     *
-     * @param <T> Type of tree values.
-     * @return The empty tree.
-     */
     static <T> Empty<T> empty() {
-        return Empty.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Narrows a widened {@code Tree<? extends T>} to {@code Tree<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param tree An {@code Tree}.
-     * @param <T>  Component type of the {@code Tree}.
-     * @return the given {@code tree} instance as narrowed type {@code Tree<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> Tree<T> narrow(Tree<? extends T> tree) {
-        return (Tree<T>) tree;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new Node containing the given value and having no children.
-     *
-     * @param value A value
-     * @param <T>   Value type
-     * @return A new Node instance.
-     */
     static <T> Node<T> of(T value) {
-        return new Node<>(value, List.empty());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new Node containing the given value and having the given children.
-     *
-     * @param value    A value
-     * @param children The child nodes, possibly empty
-     * @param <T>      Value type
-     * @return A new Node instance.
-     */
     @SuppressWarnings("varargs")
     @SafeVarargs
     static <T> Node<T> of(T value, Node<T>... children) {
-        Objects.requireNonNull(children, "children is null");
-        return new Node<>(value, List.of(children));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a new Node containing the given value and having the given children.
-     *
-     * @param value    A value
-     * @param children The child nodes, possibly empty
-     * @param <T>      Value type
-     * @return A new Node instance.
-     */
     static <T> Node<T> of(T value, Iterable<Node<T>> children) {
-        Objects.requireNonNull(children, "children is null");
-        return new Node<>(value, List.ofAll(children));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Tree of the given elements.
-     *
-     * @param <T>    Component type of the List.
-     * @param values Zero or more values.
-     * @return A Tree containing the given values.
-     * @throws NullPointerException if {@code values} is null
-     */
     @SuppressWarnings("varargs")
     @SafeVarargs
     static <T> Tree<T> of(T... values) {
-        Objects.requireNonNull(values, "values is null");
-        List<T> list = List.of(values);
-        return list.isEmpty() ? Empty.instance() : new Node<>(list.head(), list.tail().map(Tree::of));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a Tree of the given elements.
-     * <p>
-     * If the given iterable is a tree, it is returned as result.
-     * if the iteration order of the elements is stable.
-     *
-     * @param <T>      Component type of the List.
-     * @param iterable An Iterable of elements.
-     * @return A list containing the given elements in the same order.
-     * @throws NullPointerException if {@code elements} is null
-     */
     @SuppressWarnings("unchecked")
     static <T> Tree<T> ofAll(Iterable<? extends T> iterable) {
-        Objects.requireNonNull(iterable, "iterable is null");
-        if (iterable instanceof Tree) {
-            return (Tree<T>) iterable;
-        } else {
-            final List<T> list = List.ofAll(iterable);
-            return list.isEmpty() ? Empty.instance() : new Node<>(list.head(), list.tail().map(Tree::of));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a Tree containing {@code n} values of a given Function {@code f}
-     * over a range of integer values from 0 to {@code n - 1}.
-     *
-     * @param <T> Component type of the Tree
-     * @param n   The number of elements in the Tree
-     * @param f   The Function computing element values
-     * @return A Tree consisting of elements {@code f(0),f(1), ..., f(n - 1)}
-     * @throws NullPointerException if {@code f} is null
-     */
     static <T> Tree<T> tabulate(int n, Function<? super Integer, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        return Collections.tabulate(n, f, Tree.empty(), Tree::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a Tree containing {@code n} values supplied by a given Supplier {@code s}.
-     *
-     * @param <T> Component type of the Tree
-     * @param n   The number of elements in the Tree
-     * @param s   The Supplier computing element values
-     * @return A Tree of size {@code n}, where each element contains the result supplied by {@code s}.
-     * @throws NullPointerException if {@code s} is null
-     */
     static <T> Tree<T> fill(int n, Supplier<? extends T> s) {
-        Objects.requireNonNull(s, "s is null");
-        return Collections.fill(n, s, Tree.empty(), Tree::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -203,24 +99,12 @@ public interface Tree<T> extends Traversable<T>, Serializable {
      */
     boolean isLeaf();
 
-    /**
-     * Checks if this Tree is a branch. A Tree is a branch if it is a Node which has children.
-     * Because the empty tree is not a Node, it is not a branch by definition.
-     *
-     * @return true if this tree is a branch, false otherwise.
-     */
     default boolean isBranch() {
-        return !(isEmpty() || isLeaf());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Traverses this tree values in a specific {@link javaslang.collection.Tree.Order}.
-     *
-     * @param order A traversal order
-     * @return A new Iterator
-     */
     default Iterator<T> iterator(Order order) {
-        return values(order).iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -230,460 +114,262 @@ public interface Tree<T> extends Traversable<T>, Serializable {
      */
     int size();
 
-    /**
-     * Transforms this {@code Tree}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     default <U> U transform(Function<? super Tree<T>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Traverses this tree in {@link Order#PRE_ORDER}.
-     *
-     * @return A sequence of nodes.
-     */
     default Seq<Node<T>> traverse() {
-        return traverse(PRE_ORDER);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Traverses this tree in a specific order.
-     *
-     * @param order the tree traversal order
-     * @return A sequence of nodes.
-     * @throws java.lang.NullPointerException if order is null
-     */
     default Seq<Node<T>> traverse(Order order) {
-        Objects.requireNonNull(order, "order is null");
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            final Node<T> node = (Node<T>) this;
-            switch (order) {
-                case PRE_ORDER:
-                    return Traversal.preOrder(node);
-                case IN_ORDER:
-                    return Traversal.inOrder(node);
-                case POST_ORDER:
-                    return Traversal.postOrder(node);
-                case LEVEL_ORDER:
-                    return Traversal.levelOrder(node);
-                default:
-                    throw new IllegalStateException("Unknown order: " + order.name());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Traverses this tree values in {@link Order#PRE_ORDER}.
-     * Syntactic sugar for {@code traverse().map(Node::getValue)}.
-     *
-     * @return A sequence of the tree values.
-     */
     default Seq<T> values() {
-        return traverse(PRE_ORDER).map(Node::getValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Traverses this tree values in a specific order.
-     * Syntactic sugar for {@code traverse(order).map(Node::getValue)}.
-     *
-     * @param order the tree traversal order
-     * @return A sequence of the tree values.
-     * @throws java.lang.NullPointerException if order is null
-     */
     default Seq<T> values(Order order) {
-        return traverse(order).map(Node::getValue);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Counts the number of branches of this tree. The empty tree and a leaf have no branches.
-     *
-     * @return The number of branches of this tree.
-     */
     default int branchCount() {
-        if (isEmpty() || isLeaf()) {
-            return 0;
-        } else {
-            return getChildren().foldLeft(1, (count, child) -> count + child.branchCount());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Counts the number of leaves of this tree. The empty tree has no leaves.
-     *
-     * @return The number of leaves of this tree.
-     */
     default int leafCount() {
-        if (isEmpty()) {
-            return 0;
-        } else if (isLeaf()) {
-            return 1;
-        } else {
-            return getChildren().foldLeft(0, (count, child) -> count + child.leafCount());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Counts the number of nodes (i.e. branches and leaves) of this tree. The empty tree has no nodes.
-     *
-     * @return The number of nodes of this tree.
-     */
     default int nodeCount() {
-        if (isEmpty()) {
-            return 0;
-        } else {
-            return 1 + getChildren().foldLeft(0, (count, child) -> count + child.nodeCount());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- Methods inherited from Traversable
-
     @Override
     default Seq<T> distinct() {
-        return values().distinct();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> distinctBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            return values().distinctBy(comparator);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Seq<T> distinctBy(Function<? super T, ? extends U> keyExtractor) {
-        Objects.requireNonNull(keyExtractor, "keyExtractor is null");
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            return values().distinctBy(keyExtractor);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> drop(long n) {
-        if (n >= length()) {
-            return Stream.empty();
-        } else {
-            return values().drop(n);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> dropRight(long n) {
-        if (n >= length()) {
-            return Stream.empty();
-        } else {
-            return values().dropRight(n);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> dropUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return dropWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> dropWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            return values().dropWhile(predicate);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> filter(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            return values().filter(predicate);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Tree<U> flatMap(Function<? super T, ? extends Iterable<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return isEmpty() ? Empty.instance() : FlatMap.apply((Node<T>) this, mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> U foldRight(U zero, BiFunction<? super T, ? super U, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        if (isEmpty()) {
-            return zero;
-        } else {
-            return iterator().foldRight(zero, f);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default <C> Map<C, Seq<T>> groupBy(Function<? super T, ? extends C> classifier) {
-        Objects.requireNonNull(classifier, "classifier is null");
-        if (isEmpty()) {
-            return HashMap.empty();
-        } else {
-            return (Map<C, Seq<T>>) values().groupBy(classifier);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Seq<T>> grouped(long size) {
-        return sliding(size, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean hasDefiniteSize() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default T head() {
-        if (isEmpty()) {
-            throw new NoSuchElementException("head of empty tree");
-        } else {
-            return iterator().next();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> init() {
-        if (isEmpty()) {
-            throw new UnsupportedOperationException("init of empty tree");
-        } else {
-            return values().init();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<Seq<T>> initOption() {
-        return isEmpty() ? Option.none() : Option.some(init());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean isTraversableAgain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<T> iterator() {
-        return values().iterator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int length() {
-        return size();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Tree<U> map(Function<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        return isEmpty() ? Empty.instance() : TreeModule.Map.apply((Node<T>) this, mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default Tuple2<Seq<T>, Seq<T>> partition(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isEmpty()) {
-            return Tuple.of(Stream.empty(), Stream.empty());
-        } else {
-            return (Tuple2<Seq<T>, Seq<T>>) values().partition(predicate);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tree<T> peek(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (!isEmpty()) {
-            action.accept(head());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tree<T> replace(T currentElement, T newElement) {
-        if (isEmpty()) {
-            return Empty.instance();
-        } else {
-            return Replace.apply((Node<T>) this, currentElement, newElement);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tree<T> replaceAll(T currentElement, T newElement) {
-        return map(t -> Objects.equals(t, currentElement) ? newElement : t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> retainAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        return values().retainAll(elements);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> scan(T zero, BiFunction<? super T, ? super T, ? extends T> operation) {
-        return scanLeft(zero, operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Seq<U> scanLeft(U zero, BiFunction<? super U, ? super T, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanLeft(this, zero, operation, List.empty(), List::prepend, List::reverse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Seq<U> scanRight(U zero, BiFunction<? super T, ? super U, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanRight(this, zero, operation, List.empty(), List::prepend, Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Seq<T>> sliding(long size) {
-        return sliding(size, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<Seq<T>> sliding(long size, long step) {
-        return iterator().sliding(size, step);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default Tuple2<Seq<T>, Seq<T>> span(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        if (isEmpty()) {
-            return Tuple.of(Stream.empty(), Stream.empty());
-        } else {
-            return (Tuple2<Seq<T>, Seq<T>>) values().span(predicate);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Spliterator<T> spliterator() {
-        // the focus of the Stream API is on random-access collections of *known size*
-        return Spliterators.spliterator(iterator(), length(), Spliterator.ORDERED | Spliterator.IMMUTABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default String stringPrefix() {
-        return "Tree";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> tail() {
-        if (isEmpty()) {
-            throw new UnsupportedOperationException("tail of empty tree");
-        } else {
-            return values().tail();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<Seq<T>> tailOption() {
-        return isEmpty() ? Option.none() : Option.some(tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> take(long n) {
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            return values().take(n);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> takeRight(long n) {
-        if (isEmpty()) {
-            return Stream.empty();
-        } else {
-            return values().takeRight(n);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> takeUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return values().takeUntil(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Seq<T> takeWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return values().takeWhile(predicate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    default <T1, T2> Tuple2<Tree<T1>, Tree<T2>> unzip(
-            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        if (isEmpty()) {
-            return Tuple.of(Empty.instance(), Empty.instance());
-        } else {
-            return (Tuple2<Tree<T1>, Tree<T2>>) (Object) Unzip.apply((Node<T>) this, unzipper);
-        }
+    default <T1, T2> Tuple2<Tree<T1>, Tree<T2>> unzip(Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
-    default <T1, T2, T3> Tuple3<Tree<T1>, Tree<T2>, Tree<T3>> unzip3(
-            Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        if (isEmpty()) {
-            return Tuple.of(Empty.instance(), Empty.instance(), Empty.instance());
-        } else {
-            return (Tuple3<Tree<T1>, Tree<T2>, Tree<T3>>) (Object) Unzip.apply3((Node<T>) this, unzipper);
-        }
+    default <T1, T2, T3> Tuple3<Tree<T1>, Tree<T2>, Tree<T3>> unzip3(Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Tree<Tuple2<T, U>> zip(Iterable<? extends U> that) {
-        Objects.requireNonNull(that, "that is null");
-        if (isEmpty()) {
-            return Empty.instance();
-        } else {
-            return Zip.apply((Node<T>) this, that.iterator());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> Tree<Tuple2<T, U>> zipAll(Iterable<? extends U> that, T thisElem, U thatElem) {
-        Objects.requireNonNull(that, "that is null");
-        if (isEmpty()) {
-            return Iterator.ofAll(that).map(elem -> Tuple.of(thisElem, elem)).toTree();
-        } else {
-            final java.util.Iterator<? extends U> thatIter = that.iterator();
-            final Tree<Tuple2<T, U>> tree = ZipAll.apply((Node<T>) this, thatIter, thatElem);
-            if (thatIter.hasNext()) {
-                final Iterable<Node<Tuple2<T, U>>> remainder = Iterator
-                        .ofAll(thatIter)
-                        .map(elem -> Tree.of(Tuple.of(thisElem, elem)));
-                return new Node<>(tree.getValue(), tree.getChildren().appendAll(remainder));
-            } else {
-                return tree;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tree<Tuple2<T, Long>> zipWithIndex() {
-        return zip(Iterator.from(0L));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -712,6 +398,7 @@ public interface Tree<T> extends Traversable<T>, Serializable {
         private static final long serialVersionUID = 1L;
 
         private final T value;
+
         private final List<Node<T>> children;
 
         /**
@@ -730,66 +417,54 @@ public interface Tree<T> extends Traversable<T>, Serializable {
 
         @Override
         public List<Node<T>> getChildren() {
-            return children;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public T getValue() {
-            return value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isLeaf() {
-            return children.isEmpty();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return 1 + children.foldLeft(0, (acc, child) -> acc + child.length());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (o == this) {
-                return true;
-            } else if (o instanceof Node) {
-                final Node<?> that = (Node<?>) o;
-                return Objects.equals(this.getValue(), that.getValue())
-                        && Objects.equals(this.getChildren(), that.getChildren());
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(value, children);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return stringPrefix() + (isLeaf() ? "(" + value + ")" : toLispString(this));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String draw() {
-            StringBuilder builder = new StringBuilder();
-            drawAux("", builder);
-            return builder.toString();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void drawAux(String indent, StringBuilder builder) {
             builder.append(value);
             for (List<Node<T>> it = children; !it.isEmpty(); it = it.tail()) {
                 final boolean isLast = it.tail().isEmpty();
-                builder.append('\n')
-                        .append(indent)
-                        .append(isLast ? "└──" : "├──");
+                builder.append('\n').append(indent).append(isLast ? "└──" : "├──");
                 it.head().drawAux(indent + (isLast ? "   " : "│  "), builder);
             }
         }
@@ -804,7 +479,6 @@ public interface Tree<T> extends Traversable<T>, Serializable {
         }
 
         // -- Serializable implementation
-
         /**
          * {@code writeReplace} method for the serialization proxy pattern.
          * <p>
@@ -915,54 +589,55 @@ public interface Tree<T> extends Traversable<T>, Serializable {
 
         @SuppressWarnings("unchecked")
         public static <T> Empty<T> instance() {
-            return (Empty<T>) INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<Node<T>> getChildren() {
-            return Nil.instance();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public T getValue() {
-            throw new UnsupportedOperationException("getValue of empty Tree");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isLeaf() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int size() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            return o == this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return stringPrefix() + "()";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
-        public String draw() { return "▣"; }
+        public String draw() {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
 
         // -- Serializable implementation
-
         /**
          * Instance control for object serialization.
          *
@@ -1005,17 +680,14 @@ public interface Tree<T> extends Traversable<T>, Serializable {
          * 1 2 4 7 5 3 6 8 9 (= depth-first)
          */
         PRE_ORDER,
-
         /**
          * 7 4 2 5 1 8 6 9 3
          */
         IN_ORDER,
-
         /**
          * 7 4 5 2 8 9 6 3 1
          */
         POST_ORDER,
-
         /**
          * 1 2 3 4 5 6 7 8 9 (= breadth-first)
          */
@@ -1034,25 +706,14 @@ interface TreeModule {
 
         @SuppressWarnings("unchecked")
         static <T, U> Tree<U> apply(Node<T> node, Function<? super T, ? extends Iterable<? extends U>> mapper) {
-            final Tree<U> mapped = Tree.ofAll(mapper.apply(node.getValue()));
-            if (mapped.isEmpty()) {
-                return Tree.empty();
-            } else {
-                final List<Node<U>> children = (List<Node<U>>) (Object) node
-                        .getChildren()
-                        .map(child -> FlatMap.apply(child, mapper))
-                        .filter(Tree::nonEmpty);
-                return Tree.of(mapped.getValue(), children.prependAll(mapped.getChildren()));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     final class Map {
 
         static <T, U> Node<U> apply(Node<T> node, Function<? super T, ? extends U> mapper) {
-            final U value = mapper.apply(node.getValue());
-            final List<Node<U>> children = node.getChildren().map(child -> Map.apply(child, mapper));
-            return new Node<>(value, children);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1062,84 +723,37 @@ interface TreeModule {
         // Traverse (depth-first) until a match is found, then stop and rebuild relevant parts of the tree.
         // If not found, return the same tree instance.
         static <T> Node<T> apply(Node<T> node, T currentElement, T newElement) {
-            if (Objects.equals(node.getValue(), currentElement)) {
-                return new Node<>(newElement, node.getChildren());
-            } else {
-                for (Node<T> child : node.getChildren()) {
-                    final Node<T> newChild = Replace.apply(child, currentElement, newElement);
-                    final boolean found = newChild != child;
-                    if (found) {
-                        final List<Node<T>> newChildren = node.getChildren().replace(child, newChild);
-                        return new Node<>(node.getValue(), newChildren);
-                    }
-                }
-                return node;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     final class Traversal {
 
         static <T> Stream<Node<T>> preOrder(Node<T> node) {
-            return node.getChildren().foldLeft(Stream.of(node),
-                    (acc, child) -> acc.appendAll(preOrder(child)));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static <T> Stream<Node<T>> inOrder(Node<T> node) {
-            if (node.isLeaf()) {
-                return Stream.of(node);
-            } else {
-                final List<Node<T>> children = node.getChildren();
-                return children
-                        .tail()
-                        .foldLeft(Stream.<Node<T>> empty(), (acc, child) -> acc.appendAll(inOrder(child)))
-                        .prepend(node)
-                        .prependAll(inOrder(children.head()));
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static <T> Stream<Node<T>> postOrder(Node<T> node) {
-            return node
-                    .getChildren()
-                    .foldLeft(Stream.<Node<T>> empty(), (acc, child) -> acc.appendAll(postOrder(child)))
-                    .append(node);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         static <T> Stream<Node<T>> levelOrder(Node<T> node) {
-            Stream<Node<T>> result = Stream.empty();
-            final java.util.Queue<Node<T>> queue = new java.util.LinkedList<>();
-            queue.add(node);
-            while (!queue.isEmpty()) {
-                final Node<T> next = queue.remove();
-                result = result.prepend(next);
-                queue.addAll(next.getChildren().toJavaList());
-            }
-            return result.reverse();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     final class Unzip {
 
-        static <T, T1, T2> Tuple2<Node<T1>, Node<T2>> apply(Node<T> node,
-                                                            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
-            final Tuple2<? extends T1, ? extends T2> value = unzipper.apply(node.getValue());
-            final List<Tuple2<Node<T1>, Node<T2>>> children = node
-                    .getChildren()
-                    .map(child -> Unzip.apply(child, unzipper));
-            final Node<T1> node1 = new Node<>(value._1, children.map(t -> t._1));
-            final Node<T2> node2 = new Node<>(value._2, children.map(t -> t._2));
-            return Tuple.of(node1, node2);
+        static <T, T1, T2> Tuple2<Node<T1>, Node<T2>> apply(Node<T> node, Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        static <T, T1, T2, T3> Tuple3<Node<T1>, Node<T2>, Node<T3>> apply3(Node<T> node,
-                                                                           Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-            final Tuple3<? extends T1, ? extends T2, ? extends T3> value = unzipper.apply(node.getValue());
-            final List<Tuple3<Node<T1>, Node<T2>, Node<T3>>> children = node.getChildren()
-                    .map(child -> Unzip.apply3(child, unzipper));
-            final Node<T1> node1 = new Node<>(value._1, children.map(t -> t._1));
-            final Node<T2> node2 = new Node<>(value._2, children.map(t -> t._2));
-            final Node<T3> node3 = new Node<>(value._3, children.map(t -> t._3));
-            return Tuple.of(node1, node2, node3);
+        static <T, T1, T2, T3> Tuple3<Node<T1>, Node<T2>, Node<T3>> apply3(Node<T> node, Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1147,16 +761,7 @@ interface TreeModule {
 
         @SuppressWarnings("unchecked")
         static <T, U> Tree<Tuple2<T, U>> apply(Node<T> node, java.util.Iterator<? extends U> that) {
-            if (!that.hasNext()) {
-                return Empty.instance();
-            } else {
-                final Tuple2<T, U> value = Tuple.of(node.getValue(), that.next());
-                final List<Node<Tuple2<T, U>>> children = (List<Node<Tuple2<T, U>>>) (Object) node
-                        .getChildren()
-                        .map(child -> Zip.apply(child, that))
-                        .filter(Tree::nonEmpty);
-                return new Node<>(value, children);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -1164,16 +769,7 @@ interface TreeModule {
 
         @SuppressWarnings("unchecked")
         static <T, U> Tree<Tuple2<T, U>> apply(Node<T> node, java.util.Iterator<? extends U> that, U thatElem) {
-            if (!that.hasNext()) {
-                return node.map(value -> Tuple.of(value, thatElem));
-            } else {
-                final Tuple2<T, U> value = Tuple.of(node.getValue(), that.next());
-                final List<Node<Tuple2<T, U>>> children = (List<Node<Tuple2<T, U>>>) (Object) node
-                        .getChildren()
-                        .map(child -> ZipAll.apply(child, that, thatElem))
-                        .filter(Tree::nonEmpty);
-                return new Node<>(value, children);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

@@ -6,7 +6,6 @@
 package javaslang;
 
 import javaslang.collection.List;
-
 import java.util.Objects;
 import java.util.function.Predicate;
 
@@ -33,22 +32,11 @@ public final class Predicates {
      */
     // DEV-NOTE: We need Class<? extends T> instead of Class<T>, see {@link TryTest#shouldRecoverSuccessUsingCase()}
     public static <T> Predicate<T> instanceOf(Class<? extends T> type) {
-        Objects.requireNonNull(type, "type is null");
-        return obj -> obj != null && type.isAssignableFrom(obj.getClass());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a {@code Predicate} that tests, if an object is equal to the specified {@code value} using
-     * {@link Objects#equals(Object, Object)} for comparison.
-     * <p>
-     * Hint: Use {@code is(null)} instead of introducing a new predicate {@code isNull()}
-     *
-     * @param value A value, may be null
-     * @param <T> value type
-     * @return A new {@code Predicate}
-     */
     public static <T> Predicate<T> is(T value) {
-        return obj -> Objects.equals(obj, value);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -64,12 +52,10 @@ public final class Predicates {
     @SuppressWarnings({ "unchecked", "varargs" })
     @SafeVarargs
     public static <T> Predicate<T> isIn(T... values) {
-        Objects.requireNonNull(values, "values is null");
-        return obj -> List.of(values).find(value -> Objects.equals(value, obj)).isDefined();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     // -- Predicate combinators
-
     /**
      * A combinator that checks if <strong>all</strong> of the given {@code predicates} are satisfied.
      * <p>
@@ -83,8 +69,7 @@ public final class Predicates {
     @SuppressWarnings({ "unchecked", "varargs" })
     @SafeVarargs
     public static <T> Predicate<T> allOf(Predicate<T>... predicates) {
-        Objects.requireNonNull(predicates, "predicates is null");
-        return t -> List.of(predicates).foldLeft(true, (bool, pred) -> bool && pred.test(t));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -98,8 +83,7 @@ public final class Predicates {
     @SuppressWarnings({ "unchecked", "varargs" })
     @SafeVarargs
     public static <T> Predicate<T> anyOf(Predicate<T>... predicates) {
-        Objects.requireNonNull(predicates, "predicates is null");
-        return t -> List.of(predicates).find(pred -> pred.test(t)).isDefined();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -115,7 +99,6 @@ public final class Predicates {
     @SuppressWarnings({ "unchecked", "varargs" })
     @SafeVarargs
     public static <T> Predicate<T> noneOf(Predicate<T>... predicates) {
-        Objects.requireNonNull(predicates, "predicates is null");
-        return anyOf(predicates).negate();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

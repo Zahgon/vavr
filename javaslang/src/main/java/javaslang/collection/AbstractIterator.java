@@ -21,16 +21,13 @@ public abstract class AbstractIterator<T> implements Iterator<T> {
 
     @Override
     public String toString() {
-        return stringPrefix() + "(" + (isEmpty() ? "" : "?") + ")";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract T getNext();
 
     @Override
     public final T next() {
-        if (!hasNext()) {
-            throw new NoSuchElementException("next() on empty iterator");
-        }
-        return getNext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

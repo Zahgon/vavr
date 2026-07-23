@@ -62,30 +62,17 @@ public interface λ<R> extends Serializable {
      */
     λ<R> memoized();
 
-    /**
-     * Checks if this function is memoizing (= caching) computed values.
-     *
-     * @return true, if this function is memoizing, false otherwise
-     */
     default boolean isMemoized() {
-        return this instanceof Memoized;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Zero Abstract Method (ZAM) interface for marking functions as memoized using intersection types.
      */
     interface Memoized {
-        static <T extends Tuple, R> R of(Map<T, R> cache, T key, Function1<T, R> tupled) {
-            synchronized (cache) {
-                if (cache.containsKey(key)) {
-                    return cache.get(key);
-                } else {
-                    final R value = tupled.apply(key);
-                    cache.put(key, value);
-                    return value;
-                }
-            }
-        }
 
+        static <T extends Tuple, R> R of(Map<T, R> cache, T key, Function1<T, R> tupled) {
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     }
 }

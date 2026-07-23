@@ -8,7 +8,6 @@ package javaslang.collection;
 import javaslang.Tuple2;
 import javaslang.Tuple3;
 import javaslang.control.Option;
-
 import java.util.Comparator;
 import java.util.NoSuchElementException;
 import java.util.function.BiFunction;
@@ -36,20 +35,9 @@ public interface SortedSet<T> extends Set<T> {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Narrows a widened {@code SortedSet<? extends T>} to {@code SortedSet<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     * <p>
-     * CAUTION: The underlying {@code Comparator} might fail!
-     *
-     * @param sortedSet A {@code SortedSet}.
-     * @param <T>       Component type of the {@code SortedSet}.
-     * @return the given {@code sortedSet} instance as narrowed type {@code SortedSet<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> SortedSet<T> narrow(SortedSet<? extends T> sortedSet) {
-        return (SortedSet<T>) sortedSet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -82,7 +70,6 @@ public interface SortedSet<T> extends Set<T> {
     <U> SortedSet<U> map(Comparator<? super U> comparator, Function<? super T, ? extends U> mapper);
 
     // -- Adjusted return types of Set methods
-
     @Override
     SortedSet<T> add(T element);
 
@@ -136,7 +123,7 @@ public interface SortedSet<T> extends Set<T> {
 
     @Override
     default T last() {
-        return max().getOrElseThrow(() -> new NoSuchElementException("last on empty SortedSet"));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -221,5 +208,4 @@ public interface SortedSet<T> extends Set<T> {
 
     @Override
     SortedSet<Tuple2<T, Long>> zipWithIndex();
-
 }

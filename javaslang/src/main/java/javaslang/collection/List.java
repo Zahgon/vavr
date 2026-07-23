@@ -10,7 +10,6 @@ import javaslang.collection.List.Nil;
 import javaslang.collection.ListModule.Combinations;
 import javaslang.collection.ListModule.SplitAt;
 import javaslang.control.Option;
-
 import java.io.*;
 import java.util.*;
 import java.util.function.*;
@@ -90,621 +89,235 @@ public interface List<T> extends Kind1<List<?>, T>, LinearSeq<T>, Stack<T> {
 
     long serialVersionUID = 1L;
 
-    /**
-     * Returns a {@link java.util.stream.Collector} which may be used in conjunction with
-     * {@link java.util.stream.Stream#collect(java.util.stream.Collector)} to obtain a {@link javaslang.collection.List}.
-     *
-     * @param <T> Component type of the List.
-     * @return A javaslang.collection.List Collector.
-     */
     static <T> Collector<T, ArrayList<T>, List<T>> collector() {
-        final Supplier<ArrayList<T>> supplier = ArrayList::new;
-        final BiConsumer<ArrayList<T>, T> accumulator = ArrayList::add;
-        final BinaryOperator<ArrayList<T>> combiner = (left, right) -> {
-            left.addAll(right);
-            return left;
-        };
-        final Function<ArrayList<T>, List<T>> finisher = List::ofAll;
-        return Collector.of(supplier, accumulator, combiner, finisher);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the single instance of Nil. Convenience method for {@code Nil.instance()} .
-     * <p>
-     * Note: this method intentionally returns type {@code List} and not {@code Nil}. This comes handy when folding.
-     * If you explicitly need type {@code Nil} use {@linkplain Nil#instance()}.
-     *
-     * @param <T> Component type of Nil, determined by type inference in the particular context.
-     * @return The empty list.
-     */
     static <T> List<T> empty() {
-        return Nil.instance();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     boolean isEmpty();
 
-    /**
-     * Narrows a widened {@code List<? extends T>} to {@code List<T>}
-     * by performing a type safe-cast. This is eligible because immutable/read-only
-     * collections are covariant.
-     *
-     * @param list A {@code List}.
-     * @param <T>  Component type of the {@code List}.
-     * @return the given {@code list} instance as narrowed type {@code List<T>}.
-     */
     @SuppressWarnings("unchecked")
     static <T> List<T> narrow(List<? extends T> list) {
-        return (List<T>) list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a singleton {@code List}, i.e. a {@code List} of one element.
-     *
-     * @param element An element.
-     * @param <T>     The component type
-     * @return A new List instance containing the given element
-     */
     static <T> List<T> of(T element) {
-        return new Cons<>(element, Nil.instance());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of the given elements.
-     * <pre>
-     * <code>
-     *   List.of(1, 2, 3, 4)
-     * = Nil.instance().prepend(4).prepend(3).prepend(2).prepend(1)
-     * = new Cons(1, new Cons(2, new Cons(3, new Cons(4, Nil.instance()))))
-     * </code>
-     * </pre>
-     *
-     * @param <T>      Component type of the List.
-     * @param elements Zero or more elements.
-     * @return A list containing the given elements in the same order.
-     * @throws NullPointerException if {@code elements} is null
-     */
     @SafeVarargs
     static <T> List<T> of(T... elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        List<T> result = Nil.<T> instance();
-        for (int i = elements.length - 1; i >= 0; i--) {
-            result = result.prepend(elements[i]);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of the given elements.
-     * <p>
-     * The resulting list has the same iteration order as the given iterable of elements
-     * if the iteration order of the elements is stable.
-     *
-     * @param <T>      Component type of the List.
-     * @param elements An Iterable of elements.
-     * @return A list containing the given elements in the same order.
-     * @throws NullPointerException if {@code elements} is null
-     */
     @SuppressWarnings("unchecked")
     static <T> List<T> ofAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (elements instanceof List) {
-            return (List<T>) elements;
-        } else if (elements instanceof java.util.List) {
-            List<T> result = Nil.instance();
-            final java.util.List<T> list = (java.util.List<T>) elements;
-            final ListIterator<T> iterator = list.listIterator(list.size());
-            while (iterator.hasPrevious()) {
-                result = result.prepend(iterator.previous());
-            }
-            return result;
-        } else if (elements instanceof NavigableSet) {
-            List<T> result = Nil.instance();
-            final java.util.Iterator<T> iterator = ((NavigableSet<T>) elements).descendingIterator();
-            while (iterator.hasNext()) {
-                result = result.prepend(iterator.next());
-            }
-            return result;
-        } else {
-            List<T> result = Nil.instance();
-            for (T element : elements) {
-                result = result.prepend(element);
-            }
-            return result.reverse();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a boolean array.
-     *
-     * @param array a boolean array
-     * @return A new List of Boolean values
-     */
     static List<Boolean> ofAll(boolean[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a byte array.
-     *
-     * @param array a byte array
-     * @return A new List of Byte values
-     */
     static List<Byte> ofAll(byte[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a char array.
-     *
-     * @param array a char array
-     * @return A new List of Character values
-     */
     static List<Character> ofAll(char[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a double array.
-     *
-     * @param array a double array
-     * @return A new List of Double values
-     */
     static List<Double> ofAll(double[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a float array.
-     *
-     * @param array a float array
-     * @return A new List of Float values
-     */
     static List<Float> ofAll(float[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of an int array.
-     *
-     * @param array an int array
-     * @return A new List of Integer values
-     */
     static List<Integer> ofAll(int[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a long array.
-     *
-     * @param array a long array
-     * @return A new List of Long values
-     */
     static List<Long> ofAll(long[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List based on the elements of a short array.
-     *
-     * @param array a short array
-     * @return A new List of Short values
-     */
     static List<Short> ofAll(short[] array) {
-        Objects.requireNonNull(array, "array is null");
-        return List.ofAll(Iterator.ofAll(array));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a List containing {@code n} values of a given Function {@code f}
-     * over a range of integer values from 0 to {@code n - 1}.
-     *
-     * @param <T> Component type of the List
-     * @param n   The number of elements in the List
-     * @param f   The Function computing element values
-     * @return A List consisting of elements {@code f(0),f(1), ..., f(n - 1)}
-     * @throws NullPointerException if {@code f} is null
-     */
     static <T> List<T> tabulate(int n, Function<? super Integer, ? extends T> f) {
-        Objects.requireNonNull(f, "f is null");
-        return Collections.tabulate(n, f, List.empty(), List::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a List containing {@code n} values supplied by a given Supplier {@code s}.
-     *
-     * @param <T> Component type of the List
-     * @param n   The number of elements in the List
-     * @param s   The Supplier computing element values
-     * @return A List of size {@code n}, where each element contains the result supplied by {@code s}.
-     * @throws NullPointerException if {@code s} is null
-     */
     static <T> List<T> fill(int n, Supplier<? extends T> s) {
-        Objects.requireNonNull(s, "s is null");
-        return Collections.fill(n, s, List.empty(), List::of);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<Character> range(char from, char toExclusive) {
-        return List.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<Character> rangeBy(char from, char toExclusive, int step) {
-        return List.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<Double> rangeBy(double from, double toExclusive, double step) {
-        return List.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of int numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.range(0, 0)  // = List()
-     * List.range(2, 0)  // = List()
-     * List.range(-2, 2) // = List(-2, -1, 0, 1)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of int values as specified or the empty range if {@code from >= toExclusive}
-     */
     static List<Integer> range(int from, int toExclusive) {
-        return List.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of int numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.rangeBy(1, 3, 1)  // = List(1, 2)
-     * List.rangeBy(1, 4, 2)  // = List(1, 3)
-     * List.rangeBy(4, 1, -2) // = List(4, 2)
-     * List.rangeBy(4, 1, 2)  // = List()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or the empty range if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static List<Integer> rangeBy(int from, int toExclusive, int step) {
-        return List.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of long numbers starting from {@code from}, extending to {@code toExclusive - 1}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.range(0L, 0L)  // = List()
-     * List.range(2L, 0L)  // = List()
-     * List.range(-2L, 2L) // = List(-2L, -1L, 0L, 1L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @return a range of long values as specified or the empty range if {@code from >= toExclusive}
-     */
     static List<Long> range(long from, long toExclusive) {
-        return List.ofAll(Iterator.range(from, toExclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of long numbers starting from {@code from}, extending to {@code toExclusive - 1},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.rangeBy(1L, 3L, 1L)  // = List(1L, 2L)
-     * List.rangeBy(1L, 4L, 2L)  // = List(1L, 3L)
-     * List.rangeBy(4L, 1L, -2L) // = List(4L, 2L)
-     * List.rangeBy(4L, 1L, 2L)  // = List()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toExclusive the last number + 1
-     * @param step        the step
-     * @return a range of long values as specified or the empty range if<br>
-     * {@code from >= toInclusive} and {@code step > 0} or<br>
-     * {@code from <= toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static List<Long> rangeBy(long from, long toExclusive, long step) {
-        return List.ofAll(Iterator.rangeBy(from, toExclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<Character> rangeClosed(char from, char toInclusive) {
-        return List.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<Character> rangeClosedBy(char from, char toInclusive, int step) {
-        return List.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static List<Double> rangeClosedBy(double from, double toInclusive, double step) {
-        return List.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of int numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.rangeClosed(0, 0)  // = List(0)
-     * List.rangeClosed(2, 0)  // = List()
-     * List.rangeClosed(-2, 2) // = List(-2, -1, 0, 1, 2)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of int values as specified or the empty range if {@code from > toInclusive}
-     */
     static List<Integer> rangeClosed(int from, int toInclusive) {
-        return List.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of int numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.rangeClosedBy(1, 3, 1)  // = List(1, 2, 3)
-     * List.rangeClosedBy(1, 4, 2)  // = List(1, 3)
-     * List.rangeClosedBy(4, 1, -2) // = List(4, 2)
-     * List.rangeClosedBy(4, 1, 2)  // = List()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or the empty range if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static List<Integer> rangeClosedBy(int from, int toInclusive, int step) {
-        return List.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of long numbers starting from {@code from}, extending to {@code toInclusive}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.rangeClosed(0L, 0L)  // = List(0L)
-     * List.rangeClosed(2L, 0L)  // = List()
-     * List.rangeClosed(-2L, 2L) // = List(-2L, -1L, 0L, 1L, 2L)
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @return a range of long values as specified or the empty range if {@code from > toInclusive}
-     */
     static List<Long> rangeClosed(long from, long toInclusive) {
-        return List.ofAll(Iterator.rangeClosed(from, toInclusive));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Creates a List of long numbers starting from {@code from}, extending to {@code toInclusive},
-     * with {@code step}.
-     * <p>
-     * Examples:
-     * <pre>
-     * <code>
-     * List.rangeClosedBy(1L, 3L, 1L)  // = List(1L, 2L, 3L)
-     * List.rangeClosedBy(1L, 4L, 2L)  // = List(1L, 3L)
-     * List.rangeClosedBy(4L, 1L, -2L) // = List(4L, 2L)
-     * List.rangeClosedBy(4L, 1L, 2L)  // = List()
-     * </code>
-     * </pre>
-     *
-     * @param from        the first number
-     * @param toInclusive the last number
-     * @param step        the step
-     * @return a range of int values as specified or the empty range if<br>
-     * {@code from > toInclusive} and {@code step > 0} or<br>
-     * {@code from < toInclusive} and {@code step < 0}
-     * @throws IllegalArgumentException if {@code step} is zero
-     */
     static List<Long> rangeClosedBy(long from, long toInclusive, long step) {
-        return List.ofAll(Iterator.rangeClosedBy(from, toInclusive, step));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> append(T element) {
-        return foldRight(List.of(element), (x, xs) -> xs.prepend(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> appendAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        return foldRight(List.ofAll(elements), (x, xs) -> xs.prepend(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<List<T>> combinations() {
-        return List.rangeClosed(0, length()).map(this::combinations).flatMap(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<List<T>> combinations(int k) {
-        return Combinations.apply(this, Math.max(k, 0));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<List<T>> crossProduct(int power) {
-        return Collections.crossProduct(List.empty(), this, power);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> distinct() {
-        return distinctBy(Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> distinctBy(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        final java.util.Set<T> seen = new java.util.TreeSet<>(comparator);
-        return filter(seen::add);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<T> distinctBy(Function<? super T, ? extends U> keyExtractor) {
-        Objects.requireNonNull(keyExtractor, "keyExtractor is null");
-        final java.util.Set<U> seen = new java.util.HashSet<>();
-        return filter(t -> seen.add(keyExtractor.apply(t)));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> drop(long n) {
-        if (n <= 0) {
-            return this;
-        }
-        if (n >= size()) {
-            return empty();
-        }
-        List<T> list = this;
-        for (long i = n; i > 0 && !list.isEmpty(); i--) {
-            list = list.tail();
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> dropRight(long n) {
-        if (n <= 0) {
-            return this;
-        }
-        if (n >= length()) {
-            return empty();
-        }
-        return List.ofAll(iterator().dropRight(n));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> dropUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return dropWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> dropWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        List<T> list = this;
-        while (!list.isEmpty() && predicate.test(list.head())) {
-            list = list.tail();
-        }
-        return list;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> filter(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final List<T> filtered = foldLeft(List.<T> empty(), (xs, x) -> predicate.test(x) ? xs.prepend(x) : xs);
-        return this.length() == filtered.length() ? this : filtered.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<U> flatMap(Function<? super T, ? extends Iterable<? extends U>> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        if (isEmpty()) {
-            return empty();
-        } else {
-            List<U> list = empty();
-            for (T t : this) {
-                for (U u : mapper.apply(t)) {
-                    list = list.prepend(u);
-                }
-            }
-            return list.reverse();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default T get(int index) {
-        if (isEmpty()) {
-            throw new IndexOutOfBoundsException("get(" + index + ") on Nil");
-        }
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("get(" + index + ")");
-        }
-        List<T> list = this;
-        for (int i = index - 1; i >= 0; i--) {
-            list = list.tail();
-            if (list.isEmpty()) {
-                throw new IndexOutOfBoundsException(String.format("get(%s) on List of length %s", index, index - i));
-            }
-        }
-        return list.head();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <C> Map<C, List<T>> groupBy(Function<? super T, ? extends C> classifier) {
-        return Collections.groupBy(this, classifier, List::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<List<T>> grouped(long size) {
-        return sliding(size, size);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean hasDefiniteSize() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int indexOf(T element, int from) {
-        int index = 0;
-        for (List<T> list = this; !list.isEmpty(); list = list.tail(), index++) {
-            if (index >= from && Objects.equals(list.head(), element)) {
-                return index;
-            }
-        }
-        return -1;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> init() {
-        if (isEmpty()) {
-            throw new UnsupportedOperationException("init of empty list");
-        } else {
-            return dropRight(1);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<List<T>> initOption() {
-        return isEmpty() ? Option.none() : Option.some(init());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -712,531 +325,253 @@ public interface List<T> extends Kind1<List<?>, T>, LinearSeq<T>, Stack<T> {
 
     @Override
     default List<T> insert(int index, T element) {
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("insert(" + index + ", e)");
-        }
-        List<T> preceding = Nil.instance();
-        List<T> tail = this;
-        for (int i = index; i > 0; i--, tail = tail.tail()) {
-            if (tail.isEmpty()) {
-                throw new IndexOutOfBoundsException("insert(" + index + ", e) on List of length " + length());
-            }
-            preceding = preceding.prepend(tail.head());
-        }
-        List<T> result = tail.prepend(element);
-        for (T next : preceding) {
-            result = result.prepend(next);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> insertAll(int index, Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("insertAll(" + index + ", elements)");
-        }
-        List<T> preceding = Nil.instance();
-        List<T> tail = this;
-        for (int i = index; i > 0; i--, tail = tail.tail()) {
-            if (tail.isEmpty()) {
-                throw new IndexOutOfBoundsException("insertAll(" + index + ", elements) on List of length " + length());
-            }
-            preceding = preceding.prepend(tail.head());
-        }
-        List<T> result = tail.prependAll(elements);
-        for (T next : preceding) {
-            result = result.prepend(next);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> intersperse(T element) {
-        return isEmpty()
-                ? Nil.instance()
-                : foldRight(empty(), (x, xs) -> xs.isEmpty() ? xs.prepend(x) : xs.prepend(element).prepend(x));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default boolean isTraversableAgain() {
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default int lastIndexOf(T element, int end) {
-        int result = -1, index = 0;
-        for (List<T> list = this; index <= end && !list.isEmpty(); list = list.tail(), index++) {
-            if (Objects.equals(list.head(), element)) {
-                result = index;
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<U> map(Function<? super T, ? extends U> mapper) {
-        Objects.requireNonNull(mapper, "mapper is null");
-        List<U> list = empty();
-        for (T t : this) {
-            list = list.prepend(mapper.apply(t));
-        }
-        return list.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> padTo(int length, T element) {
-        if (length <= length()) {
-            return this;
-        } else {
-            return appendAll(Iterator.continually(element).take(length - length()));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> patch(int from, Iterable<? extends T> that, int replaced) {
-        from = from < 0 ? 0 : from;
-        replaced = replaced < 0 ? 0 : replaced;
-        List<T> result = take(from).appendAll(that);
-        from += replaced;
-        result = result.appendAll(drop(from));
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<List<T>, List<T>> partition(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final java.util.List<T> left = new ArrayList<>(), right = new ArrayList<>();
-        for (T t : this) {
-            (predicate.test(t) ? left : right).add(t);
-        }
-        return Tuple.of(List.ofAll(left), List.ofAll(right));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default T peek() {
-        if (isEmpty()) {
-            throw new NoSuchElementException("peek of empty list");
-        }
-        return head();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<T> peekOption() {
-        return isEmpty() ? Option.none() : Option.some(head());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Performs an action on the head element of this {@code List}.
-     *
-     * @param action A {@code Consumer}
-     * @return this {@code List}
-     */
     @Override
     default List<T> peek(Consumer<? super T> action) {
-        Objects.requireNonNull(action, "action is null");
-        if (!isEmpty()) {
-            action.accept(head());
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<List<T>> permutations() {
-        if (isEmpty()) {
-            return Nil.instance();
-        } else {
-            final List<T> tail = tail();
-            if (tail.isEmpty()) {
-                return List.of(this);
-            } else {
-                final List<List<T>> zero = Nil.instance();
-                return distinct().foldLeft(zero, (xs, x) -> {
-                    final Function<List<T>, List<T>> prepend = l -> l.prepend(x);
-                    return xs.appendAll(remove(x).permutations().map(prepend));
-                });
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> pop() {
-        if (isEmpty()) {
-            throw new NoSuchElementException("pop of empty list");
-        }
-        return tail();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<List<T>> popOption() {
-        return isEmpty() ? Option.none() : Option.some(tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<T, List<T>> pop2() {
-        if (isEmpty()) {
-            throw new NoSuchElementException("pop2 of empty list");
-        }
-        return Tuple.of(head(), tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Option<Tuple2<T, List<T>>> pop2Option() {
-        return isEmpty() ? Option.none() : Option.some(Tuple.of(head(), tail()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> prepend(T element) {
-        return new Cons<>(element, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> prependAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        return isEmpty() ? List.ofAll(elements) : List.ofAll(elements).reverse().foldLeft(this, List::prepend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> push(T element) {
-        return new Cons<>(element, this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings("unchecked")
     @Override
     default List<T> push(T... elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        List<T> result = this;
-        for (T element : elements) {
-            result = result.prepend(element);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> pushAll(Iterable<T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        List<T> result = this;
-        for (T element : elements) {
-            result = result.prepend(element);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> remove(T element) {
-        List<T> preceding = Nil.instance();
-        List<T> tail = this;
-        boolean found = false;
-        while (!found && !tail.isEmpty()) {
-            final T head = tail.head();
-            if (Objects.equals(head, element)) {
-                found = true;
-            } else {
-                preceding = preceding.prepend(head);
-            }
-            tail = tail.tail();
-        }
-        if (!found) {
-            return this;
-        }
-        List<T> result = tail;
-        for (T next : preceding) {
-            result = result.prepend(next);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> removeFirst(Predicate<T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        List<T> init = List.empty();
-        List<T> tail = this;
-        while (!tail.isEmpty() && !predicate.test(tail.head())) {
-            init = init.prepend(tail.head());
-            tail = tail.tail();
-        }
-        if (tail.isEmpty()) {
-            return this;
-        } else {
-            return init.foldLeft(tail.tail(), List::prepend);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> removeLast(Predicate<T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final List<T> removedAndReversed = reverse().removeFirst(predicate);
-        return removedAndReversed.length() == length() ? this : removedAndReversed.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> removeAt(int index) {
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("removeAt(" + index + ")");
-        }
-        if (isEmpty()) {
-            throw new IndexOutOfBoundsException("removeAt(" + index + ") on Nil");
-        }
-        List<T> init = Nil.instance();
-        List<T> tail = this;
-        while (index > 0 && !tail.isEmpty()) {
-            init = init.prepend(tail.head());
-            tail = tail.tail();
-            index--;
-        }
-        if (index > 0) {
-            throw new IndexOutOfBoundsException("removeAt() on Nil");
-        }
-        return init.reverse().appendAll(tail.tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> removeAll(T removed) {
-        List<T> result = Nil.instance();
-        boolean found = false;
-        for (T element : this) {
-            if (element.equals(removed)) {
-                found = true;
-            } else {
-                result = result.prepend(element);
-            }
-        }
-        return found ? result.reverse() : this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> removeAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final List<T> removed = List.<T> ofAll(elements).distinct();
-        List<T> result = Nil.instance();
-        boolean found = false;
-        for (T element : this) {
-            if (removed.contains(element)) {
-                found = true;
-            } else {
-                result = result.prepend(element);
-            }
-        }
-        return found ? result.reverse() : this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> replace(T currentElement, T newElement) {
-        List<T> preceding = Nil.instance();
-        List<T> tail = this;
-        while (!tail.isEmpty() && !Objects.equals(tail.head(), currentElement)) {
-            preceding = preceding.prepend(tail.head());
-            tail = tail.tail();
-        }
-        if (tail.isEmpty()) {
-            return this;
-        }
-        // skip the current head element because it is replaced
-        List<T> result = tail.tail().prepend(newElement);
-        for (T next : preceding) {
-            result = result.prepend(next);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> replaceAll(T currentElement, T newElement) {
-        List<T> result = Nil.instance();
-        boolean changed = false;
-        for (List<T> list = this; !list.isEmpty(); list = list.tail()) {
-            final T head = list.head();
-            if (Objects.equals(head, currentElement)) {
-                result = result.prepend(newElement);
-                changed = true;
-            } else {
-                result = result.prepend(head);
-            }
-        }
-        return changed ? result.reverse() : this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> retainAll(Iterable<? extends T> elements) {
-        Objects.requireNonNull(elements, "elements is null");
-        final List<T> kept = List.<T> ofAll(elements).distinct();
-        List<T> result = Nil.instance();
-        for (T element : this) {
-            if (kept.contains(element)) {
-                result = result.prepend(element);
-            }
-        }
-        return result.size() == size() ? this : result.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> reverse() {
-        return isEmpty() ? this : foldLeft(empty(), List::prepend);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> scan(T zero, BiFunction<? super T, ? super T, ? extends T> operation) {
-        return scanLeft(zero, operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<U> scanLeft(U zero, BiFunction<? super U, ? super T, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanLeft(this, zero, operation, List.empty(), List::prepend, List::reverse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<U> scanRight(U zero, BiFunction<? super T, ? super U, ? extends U> operation) {
-        Objects.requireNonNull(operation, "operation is null");
-        return Collections.scanRight(this, zero, operation, List.empty(), List::prepend, Function.identity());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> slice(long beginIndex, long endIndex) {
-        if (beginIndex >= endIndex || beginIndex >= length() || isEmpty()) {
-            return empty();
-        } else {
-            List<T> result = Nil.instance();
-            List<T> list = this;
-            final long lowerBound = Math.max(beginIndex, 0);
-            final long upperBound = Math.min(endIndex, length());
-            for (int i = 0; i < upperBound; i++) {
-                if (i >= lowerBound) {
-                    result = result.prepend(list.head());
-                }
-                list = list.tail();
-            }
-            return result.reverse();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<List<T>> sliding(long size) {
-        return sliding(size, 1);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Iterator<List<T>> sliding(long size, long step) {
-        return iterator().sliding(size, step).map(List::ofAll);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> sorted() {
-        return isEmpty() ? this : toJavaStream().sorted().collect(List.collector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> sorted(Comparator<? super T> comparator) {
-        Objects.requireNonNull(comparator, "comparator is null");
-        return isEmpty() ? this : toJavaStream().sorted(comparator).collect(List.collector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U extends Comparable<? super U>> List<T> sortBy(Function<? super T, ? extends U> mapper) {
-        return sortBy(U::compareTo, mapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<T> sortBy(Comparator<? super U> comparator, Function<? super T, ? extends U> mapper) {
-        final Function<? super T, ? extends U> domain = Function1.of(mapper::apply).memoized();
-        return toJavaStream()
-                .sorted((e1, e2) -> comparator.compare(domain.apply(e1), domain.apply(e2)))
-                .collect(collector());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<List<T>, List<T>> span(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        final Tuple2<Iterator<T>, Iterator<T>> itt = iterator().span(predicate);
-        return Tuple.of(List.ofAll(itt._1), List.ofAll(itt._2));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<List<T>, List<T>> splitAt(long n) {
-        if (isEmpty()) {
-            return Tuple.of(empty(), empty());
-        } else {
-            List<T> init = Nil.instance();
-            List<T> tail = this;
-            while (n > 0 && !tail.isEmpty()) {
-                init = init.prepend(tail.head());
-                tail = tail.tail();
-                n--;
-            }
-            return Tuple.of(init.reverse(), tail);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<List<T>, List<T>> splitAt(Predicate<? super T> predicate) {
-        if (isEmpty()) {
-            return Tuple.of(empty(), empty());
-        } else {
-            final Tuple2<List<T>, List<T>> t = SplitAt.splitByPredicateReversed(this, predicate);
-            if (t._2.isEmpty()) {
-                return Tuple.of(this, empty());
-            } else {
-                return Tuple.of(t._1.reverse(), t._2);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Tuple2<List<T>, List<T>> splitAtInclusive(Predicate<? super T> predicate) {
-        if (isEmpty()) {
-            return Tuple.of(empty(), empty());
-        } else {
-            final Tuple2<List<T>, List<T>> t = SplitAt.splitByPredicateReversed(this, predicate);
-            if (t._2.isEmpty() || t._2.tail().isEmpty()) {
-                return Tuple.of(this, empty());
-            } else {
-                return Tuple.of(t._1.prepend(t._2.head()).reverse(), t._2.tail());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default Spliterator<T> spliterator() {
-        return Spliterators.spliterator(iterator(), length(), Spliterator.ORDERED | Spliterator.IMMUTABLE);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default String stringPrefix() {
-        return "List";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> subSequence(int beginIndex) {
-        if (beginIndex < 0) {
-            throw new IndexOutOfBoundsException("subSequence(" + beginIndex + ")");
-        }
-        List<T> result = this;
-        for (int i = 0; i < beginIndex; i++, result = result.tail()) {
-            if (result.isEmpty()) {
-                throw new IndexOutOfBoundsException(
-                        String.format("subSequence(%s) on List of length %s", beginIndex, i));
-            }
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> subSequence(int beginIndex, int endIndex) {
-        if (beginIndex < 0 || beginIndex > endIndex) {
-            throw new IndexOutOfBoundsException(
-                    String.format("subSequence(%s, %s) on List of length %s", beginIndex, endIndex, length()));
-        }
-        List<T> result = Nil.instance();
-        List<T> list = this;
-        for (int i = 0; i < endIndex; i++, list = list.tail()) {
-            if (list.isEmpty()) {
-                throw new IndexOutOfBoundsException(
-                        String.format("subSequence(%s, %s) on List of length %s", beginIndex, endIndex, i));
-            }
-            if (i >= beginIndex) {
-                result = result.prepend(list.head());
-            }
-        }
-        return result.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
@@ -1244,142 +579,66 @@ public interface List<T> extends Kind1<List<?>, T>, LinearSeq<T>, Stack<T> {
 
     @Override
     default Option<List<T>> tailOption() {
-        return isEmpty() ? Option.none() : Option.some(tail());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> take(long n) {
-        if (n <= 0) {
-            return empty();
-        }
-        if (n >= length()) {
-            return this;
-        }
-        List<T> result = Nil.instance();
-        List<T> list = this;
-        for (int i = 0; i < n; i++, list = list.tail()) {
-            result = result.prepend(list.head());
-        }
-        return result.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> takeRight(long n) {
-        if (n <= 0) {
-            return empty();
-        }
-        if (n >= length()) {
-            return this;
-        }
-        return reverse().take(n).reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> takeUntil(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        return takeWhile(predicate.negate());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> takeWhile(Predicate<? super T> predicate) {
-        Objects.requireNonNull(predicate, "predicate is null");
-        List<T> result = Nil.instance();
-        for (List<T> list = this; !list.isEmpty() && predicate.test(list.head()); list = list.tail()) {
-            result = result.prepend(list.head());
-        }
-        return result.length() == length() ? this : result.reverse();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Transforms this {@code List}.
-     *
-     * @param f   A transformation
-     * @param <U> Type of transformation result
-     * @return An instance of type {@code U}
-     * @throws NullPointerException if {@code f} is null
-     */
     default <U> U transform(Function<? super List<T>, ? extends U> f) {
-        Objects.requireNonNull(f, "f is null");
-        return f.apply(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<U> unit(Iterable<? extends U> iterable) {
-        return List.ofAll(iterable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default <T1, T2> Tuple2<List<T1>, List<T2>> unzip(
-            Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        List<T1> xs = Nil.instance();
-        List<T2> ys = Nil.instance();
-        for (T element : this) {
-            final Tuple2<? extends T1, ? extends T2> t = unzipper.apply(element);
-            xs = xs.prepend(t._1);
-            ys = ys.prepend(t._2);
-        }
-        return Tuple.of(xs.reverse(), ys.reverse());
+    default <T1, T2> Tuple2<List<T1>, List<T2>> unzip(Function<? super T, Tuple2<? extends T1, ? extends T2>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
-    default <T1, T2, T3> Tuple3<List<T1>, List<T2>, List<T3>> unzip3(
-            Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
-        Objects.requireNonNull(unzipper, "unzipper is null");
-        List<T1> xs = Nil.instance();
-        List<T2> ys = Nil.instance();
-        List<T3> zs = Nil.instance();
-        for (T element : this) {
-            final Tuple3<? extends T1, ? extends T2, ? extends T3> t = unzipper.apply(element);
-            xs = xs.prepend(t._1);
-            ys = ys.prepend(t._2);
-            zs = zs.prepend(t._3);
-        }
-        return Tuple.of(xs.reverse(), ys.reverse(), zs.reverse());
+    default <T1, T2, T3> Tuple3<List<T1>, List<T2>, List<T3>> unzip3(Function<? super T, Tuple3<? extends T1, ? extends T2, ? extends T3>> unzipper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<T> update(int index, T element) {
-        if (isEmpty()) {
-            throw new IndexOutOfBoundsException("update(" + index + ", e) on Nil");
-        }
-        if (index < 0) {
-            throw new IndexOutOfBoundsException("update(" + index + ", e)");
-        }
-        List<T> preceding = Nil.instance();
-        List<T> tail = this;
-        for (int i = index; i > 0; i--, tail = tail.tail()) {
-            if (tail.isEmpty()) {
-                throw new IndexOutOfBoundsException("update(" + index + ", e) on List of length " + length());
-            }
-            preceding = preceding.prepend(tail.head());
-        }
-        if (tail.isEmpty()) {
-            throw new IndexOutOfBoundsException("update(" + index + ", e) on List of length " + length());
-        }
-        // skip the current head element because it is replaced
-        List<T> result = tail.tail().prepend(element);
-        for (T next : preceding) {
-            result = result.prepend(next);
-        }
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<Tuple2<T, U>> zip(Iterable<? extends U> that) {
-        Objects.requireNonNull(that, "that is null");
-        return List.ofAll(iterator().zip(that));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default <U> List<Tuple2<T, U>> zipAll(Iterable<? extends U> that, T thisElem, U thatElem) {
-        Objects.requireNonNull(that, "that is null");
-        return List.ofAll(iterator().zipAll(that, thisElem, thatElem));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     default List<Tuple2<T, Long>> zipWithIndex() {
-        return List.ofAll(iterator().zipWithIndex());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1398,50 +657,44 @@ public interface List<T> extends Kind1<List<?>, T>, LinearSeq<T>, Stack<T> {
         private Nil() {
         }
 
-        /**
-         * Returns the singleton instance of the liked list.
-         *
-         * @param <T> Component type of the List
-         * @return the singleton instance of the linked list.
-         */
         @SuppressWarnings("unchecked")
         public static <T> Nil<T> instance() {
-            return (Nil<T>) INSTANCE;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public T head() {
-            throw new NoSuchElementException("head of empty list");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int length() {
-            return 0;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<T> tail() {
-            throw new UnsupportedOperationException("tail of empty list");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            return o == this;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return 1;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return stringPrefix() + "()";
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1467,7 +720,9 @@ public interface List<T> extends Kind1<List<?>, T>, LinearSeq<T>, Stack<T> {
         private static final long serialVersionUID = 1L;
 
         private final T head;
+
         private final List<T> tail;
+
         private final int length;
 
         /**
@@ -1484,53 +739,37 @@ public interface List<T> extends Kind1<List<?>, T>, LinearSeq<T>, Stack<T> {
 
         @Override
         public T head() {
-            return head;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int length() {
-            return length;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public List<T> tail() {
-            return tail;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean isEmpty() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (o == this) {
-                return true;
-            } else if (o instanceof List) {
-                List<?> list1 = this;
-                List<?> list2 = (List<?>) o;
-                while (!list1.isEmpty() && !list2.isEmpty()) {
-                    final boolean isEqual = Objects.equals(list1.head(), list2.head());
-                    if (!isEqual) {
-                        return false;
-                    }
-                    list1 = list1.tail();
-                    list2 = list2.tail();
-                }
-                return list1.isEmpty() && list2.isEmpty();
-            } else {
-                return false;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Collections.hash(this);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String toString() {
-            return mkString(stringPrefix() + "(", ", ", ")");
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         /**
@@ -1642,27 +881,14 @@ interface ListModule {
     interface Combinations {
 
         static <T> List<List<T>> apply(List<T> elements, int k) {
-            if (k == 0) {
-                return List.of(List.empty());
-            } else {
-                return elements.zipWithIndex().flatMap(
-                        t -> apply(elements.drop(t._2 + 1), (k - 1)).map(c -> c.prepend(t._1))
-                );
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     interface SplitAt {
 
         static <T> Tuple2<List<T>, List<T>> splitByPredicateReversed(List<T> source, Predicate<? super T> predicate) {
-            Objects.requireNonNull(predicate, "predicate is null");
-            List<T> init = Nil.instance();
-            List<T> tail = source;
-            while (!tail.isEmpty() && !predicate.test(tail.head())) {
-                init = init.prepend(tail.head());
-                tail = tail.tail();
-            }
-            return Tuple.of(init, tail);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

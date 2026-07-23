@@ -15,53 +15,128 @@ import javaslang.control.Validation;
 import javaslang.match.annotation.Unapply;
 import javaslang.match.annotation.Patterns;
 
-@Patterns class $ {
+@Patterns
+class $ {
 
     // -- javaslang
-
     // Tuple0-N
-    @Unapply static Tuple0 Tuple0(Tuple0 tuple0) { return tuple0; }
-    @Unapply static <T1> Tuple1<T1> Tuple1(Tuple1<T1> tuple1) { return tuple1; }
-    @Unapply static <T1, T2> Tuple2<T1, T2> Tuple2(Tuple2<T1, T2> tuple2) { return tuple2; }
-    @Unapply static <T1, T2, T3> Tuple3<T1, T2, T3> Tuple3(Tuple3<T1, T2, T3> tuple3) { return tuple3; }
-    @Unapply static <T1, T2, T3, T4> Tuple4<T1, T2, T3, T4> Tuple4(Tuple4<T1, T2, T3, T4> tuple4) { return tuple4; }
-    @Unapply static <T1, T2, T3, T4, T5> Tuple5<T1, T2, T3, T4, T5> Tuple5(Tuple5<T1, T2, T3, T4, T5> tuple5) { return tuple5; }
-    @Unapply static <T1, T2, T3, T4, T5, T6> Tuple6<T1, T2, T3, T4, T5, T6> Tuple6(Tuple6<T1, T2, T3, T4, T5, T6> tuple6) { return tuple6; }
-    @Unapply static <T1, T2, T3, T4, T5, T6, T7> Tuple7<T1, T2, T3, T4, T5, T6, T7> Tuple7(Tuple7<T1, T2, T3, T4, T5, T6, T7> tuple7) { return tuple7; }
-    @Unapply static <T1, T2, T3, T4, T5, T6, T7, T8> Tuple8<T1, T2, T3, T4, T5, T6, T7, T8> Tuple8(Tuple8<T1, T2, T3, T4, T5, T6, T7, T8> tuple8) { return tuple8; }
+    @Unapply
+    static Tuple0 Tuple0(Tuple0 tuple0) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1> Tuple1<T1> Tuple1(Tuple1<T1> tuple1) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2> Tuple2<T1, T2> Tuple2(Tuple2<T1, T2> tuple2) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2, T3> Tuple3<T1, T2, T3> Tuple3(Tuple3<T1, T2, T3> tuple3) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2, T3, T4> Tuple4<T1, T2, T3, T4> Tuple4(Tuple4<T1, T2, T3, T4> tuple4) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2, T3, T4, T5> Tuple5<T1, T2, T3, T4, T5> Tuple5(Tuple5<T1, T2, T3, T4, T5> tuple5) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2, T3, T4, T5, T6> Tuple6<T1, T2, T3, T4, T5, T6> Tuple6(Tuple6<T1, T2, T3, T4, T5, T6> tuple6) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2, T3, T4, T5, T6, T7> Tuple7<T1, T2, T3, T4, T5, T6, T7> Tuple7(Tuple7<T1, T2, T3, T4, T5, T6, T7> tuple7) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T1, T2, T3, T4, T5, T6, T7, T8> Tuple8<T1, T2, T3, T4, T5, T6, T7, T8> Tuple8(Tuple8<T1, T2, T3, T4, T5, T6, T7, T8> tuple8) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // -- javaslang.collection
-
     // List
-    @Unapply static <T> Tuple2<T, List<T>> List(List.Cons<T> cons) { return Tuple.of(cons.head(), cons.tail()); }
-    @Unapply static <T> Tuple0 List(List.Nil<T> nil) { return Tuple.empty(); }
+    @Unapply
+    static <T> Tuple2<T, List<T>> List(List.Cons<T> cons) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T> Tuple0 List(List.Nil<T> nil) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // Stream
-    @Unapply static <T> Tuple2<T, Stream<T>> Stream(Stream.Cons<T> cons) { return Tuple.of(cons.head(), cons.tail()); }
-    @Unapply static <T> Tuple0 Stream(Stream.Empty<T> empty) { return Tuple.empty(); }
+    @Unapply
+    static <T> Tuple2<T, Stream<T>> Stream(Stream.Cons<T> cons) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T> Tuple0 Stream(Stream.Empty<T> empty) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // TODO: Tree
-
     // -- javaslang.concurrent
-
-    @Unapply static <T> Tuple1<Option<Try<T>>> Future(Future<T> future) { return Tuple.of(future.getValue()); }
+    @Unapply
+    static <T> Tuple1<Option<Try<T>>> Future(Future<T> future) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // -- javaslang.control
-
     // Either
-    @Unapply static <L, R> Tuple1<R> Right(Either.Right<L, R> right) { return Tuple.of(right.get()); }
-    @Unapply static <L, R> Tuple1<L> Left(Either.Left<L, R> left) { return Tuple.of(left.getLeft()); }
+    @Unapply
+    static <L, R> Tuple1<R> Right(Either.Right<L, R> right) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <L, R> Tuple1<L> Left(Either.Left<L, R> left) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // Option
-    @Unapply static <T> Tuple1<T> Some(Option.Some<T> some) { return Tuple.of(some.get()); }
-    @Unapply static <T> Tuple0 None(Option.None<T> none) { return Tuple.empty(); }
+    @Unapply
+    static <T> Tuple1<T> Some(Option.Some<T> some) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T> Tuple0 None(Option.None<T> none) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // Try
-    @Unapply static <T> Tuple1<T> Success(Try.Success<T> success) { return Tuple.of(success.get()); }
-    @Unapply static <T> Tuple1<Throwable> Failure(Try.Failure<T> failure) { return Tuple.of(failure.getCause()); }
+    @Unapply
+    static <T> Tuple1<T> Success(Try.Success<T> success) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Unapply
+    static <T> Tuple1<Throwable> Failure(Try.Failure<T> failure) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     // Validation
-    @Unapply static <E, T> Tuple1<T> Valid(Validation.Valid<E, T> valid) { return Tuple.of(valid.get()); }
-    @Unapply static <E, T> Tuple1<E> Invalid(Validation.Invalid<E, T> invalid) { return Tuple.of(invalid.getError()); }
+    @Unapply
+    static <E, T> Tuple1<T> Valid(Validation.Valid<E, T> valid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
+    @Unapply
+    static <E, T> Tuple1<E> Invalid(Validation.Invalid<E, T> invalid) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
